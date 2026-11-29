@@ -368,7 +368,7 @@
   /* Réglages d’une évaluation pour une classe : durée, seuil de sorties, ouverture, plage horaire */
   function carteAffectation(ev, c) {
     const a = etat.affectations.find(x => x.evaluation_id === ev.id && x.classe_id === c.id);
-    const duree = el("input", { class: "champ", id: "d-" + ev.id + c.id, type: "number", min: "5", max: "240", value: String(a ? a.duree_min : 55), autocomplete: "off" });
+    const duree = el("input", { class: "champ", id: "d-" + ev.id + c.id, type: "number", min: "5", max: "240", value: String(a ? a.duree_min : (ev.duree_conseillee || 55)), autocomplete: "off" });
     const seuil = el("input", { class: "champ", id: "u-" + ev.id + c.id, type: "number", min: "0", max: "20", value: String(a ? a.seuil_sorties : 3), autocomplete: "off" });
     const ouv = el("input", { type: "checkbox", id: "o-" + ev.id + c.id }); ouv.checked = !!(a && a.ouverte);
     const du = el("input", { class: "champ", id: "du-" + ev.id + c.id, type: "datetime-local", value: versChampDate(a && a.ouvre_le), autocomplete: "off" });
@@ -376,7 +376,7 @@
     const info = el("span", { class: "doux", role: "status" });
     return el("details", { class: "carte" }, el("summary", {}, el("b", {}, c.nom), a ? (a.ouverte ? " · ouverte" : " · fermée") : " · non affectée"),
       el("div", { class: "grille" },
-        el("div", {}, el("label", { class: "etiq", for: duree.id }, "Durée (minutes)"), duree),
+        el("div", {}, el("label", { class: "etiq", for: duree.id }, "Durée (minutes)"), duree, ev.duree_conseillee ? el("p", { class: "doux" }, "Durée conseillée : " + ev.duree_conseillee + " min (estimée d’après les " + ev.nb + " questions). Modifiable.") : null),
         el("div", {}, el("label", { class: "etiq", for: seuil.id }, "Sorties tolérées"), seuil),
         el("div", {}, el("label", { class: "etiq", for: du.id }, "Ouvre le (facultatif)"), du),
         el("div", {}, el("label", { class: "etiq", for: au.id }, "Ferme le (facultatif)"), au)),

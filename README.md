@@ -37,3 +37,8 @@ Tom Rougeaud · Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic
 - **Suivi en direct** (espace enseignant(e)) : questions validées, progression en %, temps restant, sorties, élèves bloqués ; actualisation toutes les 4 s, alerte (titre de l’onglet, son et notification facultatifs).
 - **Blocage** : au dépassement du nombre de sorties, la copie est mise en pause (plus rendue d’office). L’élève voit « Appelle ton professeur(e) ». Déblocage depuis le suivi, ou par un code réservé saisi sur le téléphone de l’élève. Le code est vérifié par le serveur et n’apparaît que dans l’espace enseignant(e) connecté(e), jamais dans les fichiers du site.
 - L’ouverture d’une évaluation place toujours en haut de page.
+
+## Nombre de questions, notes et durée (v2.5.0)
+- Une évaluation peut avoir autant de questions que nécessaire (pas forcément 20). Chaque question vaut `pts` points (1 par défaut) ; la note est toujours ramenée sur 20 : `points obtenus ÷ total des points × 20`.
+- Durée conseillée, calculée automatiquement à la publication puis proposée dans l’onglet « Évaluations » (modifiable par classe) : QCM 1,5 min, question à valeur 2,5 min, marge de 25 %, arrondi aux 5 minutes supérieures. Pour imposer une autre valeur, ajouter `"duree_min": 60` dans le fichier JSON du chapitre.
+- Accueil élève : après avoir rendu une copie, l’élève retrouve sa note (sur 20 et en points) sur la carte de l’évaluation, un tableau « Mes notes » avec la moyenne, et le bouton « Voir ma correction ».

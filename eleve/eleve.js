@@ -116,9 +116,17 @@
       else if (ev.etat === "en_cours") action = el("button", { class: "btn marque", type: "button", onclick: () => demarrer(ev, true) }, "Reprendre");
       else if (ev.ouverte) action = el("button", { class: "btn marque", type: "button", onclick: () => ecranInfo(ev) }, "Commencer");
       else action = el("span", { class: "etiquette doux" }, "Pas encore ouverte");
-      return el("div", { class: "carte accent" }, el("h2", {}, ev.titre), el("p", { class: "doux" }, "Durée : " + ev.duree_min + " minutes · Niveau " + ev.niveau.toUpperCase()), el("p", {}, action));
+      const note = ev.etat === "rendue" && ev.note != null ? el("p", { class: "ma-note" }, el("b", {}, "Ta note : " + String(ev.note).replace(".", ",") + " / 20"), el("span", { class: "doux" }, " (" + String(ev.points).replace(".", ",") + " sur " + String(ev.total).replace(".", ",") + " points)")) : null;
+      return el("div", { class: "carte accent" }, el("h2", {}, ev.titre), el("p", { class: "doux" }, "Durée : " + ev.duree_min + " minutes · Niveau " + ev.niveau.toUpperCase()), note, el("p", {}, action));
     });
-    remplir(app, titrePage("Bonjour", vue.eleve.prenom + " " + vue.eleve.nom), msg ? message(msg, "info") : null, el("p", { class: "doux" }, "Classe : " + vue.eleve.classe),
+    /* Récapitulatif des notes : visible dès qu’une copie est rendue, à chaque retour sur l’accueil */
+    const rendues = vue.evaluations.filter(ev => ev.etat === "rendue" && ev.note != null);
+    const moy = rendues.length ? Math.round(10 * rendues.reduce((t, ev) => t + Number(ev.note), 0) / rendues.length) / 10 : null;
+    const recap = rendues.length ? el("div", { class: "carte", id: "mes-notes" }, el("h2", {}, "Mes notes"),
+      el("table", { class: "doc" }, el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Évaluation"), el("th", { scope: "col" }, "Note"))),
+        el("tbody", {}, rendues.map(ev => el("tr", {}, el("td", {}, ev.titre), el("td", {}, String(ev.note).replace(".", ",") + " / 20"))))),
+      rendues.length > 1 ? el("p", { class: "doux" }, "Moyenne : " + String(moy).replace(".", ",") + " / 20") : null) : null;
+    remplir(app, titrePage("Bonjour", vue.eleve.prenom + " " + vue.eleve.nom), msg ? message(msg, "info") : null, el("p", { class: "doux" }, "Classe : " + vue.eleve.classe), recap,
       cartes.length ? cartes : el("p", { class: "info" }, "Aucune évaluation n’est prévue pour ta classe pour le moment."),
       el("p", { class: "ligne" }, el("button", { class: "btn clair", type: "button", onclick: () => window.Commun.ouvrirInstallation() }, "Installer l’appli"),
         el("button", { class: "btn clair", type: "button", onclick: () => deconnecter("Tu es déconnecté(e).", true) }, "Me déconnecter (oublier mon code)")));
