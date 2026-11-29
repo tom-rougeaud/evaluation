@@ -11,7 +11,7 @@ const NOM_CACHE = "evaluation-v2.0.0";
 /* Fichiers gardés pour le mode hors ligne (chemins relatifs : l’appli vit dans un sous-dossier GitHub Pages) */
 const FICHIERS = [
   "./", "index.html", "accueil.js", "commun.js", "config.js", "style.css", "manifest.webmanifest",
-  "eleve/index.html", "eleve/eleve.js", "admin/index.html", "admin/admin.js", "3pm/diviseurs/index.html", "contenus/3pm-diviseurs.json",
+  "eleve/", "eleve/index.html", "eleve/eleve.js", "admin/", "admin/index.html", "admin/admin.js", "3pm/diviseurs/", "3pm/diviseurs/index.html", "contenus/3pm-diviseurs.json",
   "polices/NunitoSans-400.woff2", "polices/NunitoSans-400i.woff2", "polices/NunitoSans-600.woff2", "polices/NunitoSans-700.woff2",
   "polices/NunitoSans-800.woff2", "polices/Outfit-800.woff2", "icon-192.png", "icon-512.png", "icon-maskable-512.png"
 ];
