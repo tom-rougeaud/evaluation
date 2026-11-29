@@ -1,0 +1,357 @@
+{
+ "version": 2,
+ "id": "3pm-proportionnalite",
+ "titre": "Chapitre 4 · Proportionnalité, pourcentages et grandeurs composées",
+ "niveau": "3pm",
+ "chapitre": "nombre",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "num",
+   "partie": "Partie A · Automatismes",
+   "enonce": "3 places de cinéma coûtent 24 €. Combien coûtent 5 places au même prix ?",
+   "valeur": 40,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Une place coûte 24 ÷ 3 = 8 €. Cinq places coûtent 8 × 5 = 40 €.",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "num",
+   "enonce": "Calcule 20 % de 50.",
+   "valeur": 10,
+   "unites": [],
+   "expl": "20 % de 50 = 20 ÷ 100 × 50 = 0,2 × 50 = 10. On peut aussi dire : 10 % de 50 vaut 5, donc 20 % vaut 10.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "qcm",
+   "enonce": "Augmenter un prix de 5 %, c’est le multiplier par :",
+   "choix": [
+    "1,05",
+    "0,05",
+    "1,5",
+    "0,95"
+   ],
+   "ok": 0,
+   "expl": "Augmenter de 5 %, c’est ajouter 5 % : le prix devient 100 % + 5 % = 105 % du prix de départ, donc on le multiplie par 1,05. 0,05 ne garde que la hausse. 1,5 correspond à + 50 %. 0,95 correspond à une baisse de 5 %.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "num",
+   "enonce": "Convertis 2 h 30 min en minutes.",
+   "valeur": 150,
+   "unites": [
+    "min",
+    "minute",
+    "minutes"
+   ],
+   "expl": "1 h = 60 min, donc 2 h = 120 min. Puis 120 + 30 = 150 min.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "num",
+   "enonce": "Un car parcourt 120 km en 2 h. Quelle est sa vitesse moyenne ?",
+   "valeur": 60,
+   "unites": [
+    "km/h",
+    "kmh"
+   ],
+   "expl": "Vitesse moyenne = distance ÷ durée = 120 ÷ 2 = 60 km/h.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "qcm",
+   "enonce": "On partage 25 dans le ratio 2 : 3. Quelles sont les deux parts ?",
+   "choix": [
+    "12 et 13",
+    "2 et 3",
+    "5 et 20",
+    "10 et 15"
+   ],
+   "ok": 3,
+   "expl": "Le ratio 2 : 3 fait 2 + 3 = 5 parts. Une part vaut 25 ÷ 5 = 5. Les deux parts valent 2 × 5 = 10 et 3 × 5 = 15 (10 + 15 = 25). « 2 et 3 » sont les nombres de parts, pas les montants. « 12 et 13 » est un partage presque égal. « 5 et 20 » correspond au ratio 1 : 4.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "qcm",
+   "enonce": "Dans quelle situation les deux grandeurs sont-elles proportionnelles ?",
+   "choix": [
+    "Le prix de x places à 8 €, plus 5 € de frais de réservation",
+    "L’âge d’une personne et sa taille",
+    "Le prix de x places à 8 € la place",
+    "Le prix de x places à 8 €, avec 2 € de réduction sur la commande"
+   ],
+   "ok": 2,
+   "expl": "Deux grandeurs sont proportionnelles si on passe de l’une à l’autre en multipliant toujours par le même nombre. Avec 8 € la place, le prix est 8 × x : on multiplie toujours par 8. Avec les frais de réservation (8x + 5) ou la réduction (8x − 2), ce n’est plus un produit par un nombre fixe. L’âge et la taille ne sont pas liés par un coefficient fixe.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "qcm",
+   "enonce": "36 km/h, c’est combien en m/s ?",
+   "choix": [
+    "36 m/s",
+    "10 m/s",
+    "129,6 m/s",
+    "1 m/s"
+   ],
+   "ok": 1,
+   "expl": "36 km/h = 36 000 m en 3 600 s = 10 m/s. Pour passer de km/h à m/s, on divise par 3,6. 129,6 vient d’une multiplication par 3,6. 36 oublie la conversion. 1 est une erreur d’un facteur 10.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "qcm",
+   "enonce": "Un prix passe de 40 € à 46 €. Quel est le taux d’évolution ?",
+   "choix": [
+    "+ 15 %",
+    "+ 6 %",
+    "+ 10 %",
+    "+ 115 %"
+   ],
+   "ok": 0,
+   "expl": "La hausse est 46 − 40 = 6 €. On divise par le prix de départ : 6 ÷ 40 = 0,15, soit + 15 %. « + 6 % » confond la hausse en euros avec un pourcentage. + 10 % donnerait 44 €. + 115 % donnerait 86 €.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "qcm",
+   "enonce": "Un scooter roule à 50 km/h pendant 3 h. Quelle distance parcourt-il ?",
+   "choix": [
+    "53 km",
+    "16,7 km",
+    "150 km",
+    "47 km"
+   ],
+   "ok": 2,
+   "expl": "Distance = vitesse × durée = 50 × 3 = 150 km. 53 et 47 additionnent ou soustraient les nombres. 16,7 divise 50 par 3.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "num",
+   "partie": "Partie B · Exercice 1",
+   "contexte": {
+    "titre": "Les ramen de la cantine",
+    "texte": "Une recette de ramen pour 4 personnes demande 300 g de nouilles. Le bouillon se prépare avec de l’eau et de la sauce dans le ratio 4 : 1 (4 parts d’eau pour 1 part de sauce). Les nouilles coûtent 2,40 € les 500 g.",
+    "tableau": {
+     "entetes": [
+      "Ingrédient",
+      "Quantité pour 4 personnes"
+     ],
+     "lignes": [
+      [
+       "Nouilles",
+       "300 g"
+      ],
+      [
+       "Bouillon : eau et sauce",
+       "ratio 4 : 1"
+      ]
+     ]
+    },
+    "source": "Recette et prix fictifs, inventés pour l’exercice."
+   },
+   "enonce": "Quelle masse de nouilles faut-il pour 10 personnes ?",
+   "valeur": 750,
+   "unites": [
+    "g",
+    "gramme",
+    "grammes"
+   ],
+   "expl": "300 g pour 4 personnes : 300 ÷ 4 = 75 g par personne. Pour 10 personnes : 75 × 10 = 750 g.",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "qcm",
+   "enonce": "La masse de nouilles est-elle proportionnelle au nombre de personnes ? Choisis la bonne réponse.",
+   "choix": [
+    "Oui : on multiplie le nombre de personnes par 300 pour obtenir la masse en grammes",
+    "Non, car 300 n’est pas un multiple de 4",
+    "Oui : on multiplie le nombre de personnes par 4 pour obtenir la masse en grammes",
+    "Oui : on multiplie le nombre de personnes par 75 pour obtenir la masse en grammes"
+   ],
+   "ok": 3,
+   "expl": "Chaque personne reçoit la même masse : 300 ÷ 4 = 75 g. On passe donc du nombre de personnes à la masse en multipliant toujours par 75 : c’est une situation de proportionnalité, de coefficient 75. Le coefficient n’est ni 4 ni 300. Et 300 est bien un multiple de 4 (300 = 4 × 75).",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "num",
+   "enonce": "On prépare 1,5 L de bouillon. Quel volume d’eau faut-il ?",
+   "valeur": 1.2,
+   "unites": [
+    "L",
+    "litre",
+    "litres"
+   ],
+   "expl": "Le ratio 4 : 1 fait 4 + 1 = 5 parts. Une part vaut 1,5 ÷ 5 = 0,3 L. L’eau représente 4 parts : 4 × 0,3 = 1,2 L.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "num",
+   "enonce": "Quel est le prix des 300 g de nouilles d’une recette pour 4 personnes ?",
+   "valeur": 1.44,
+   "tol": 0.005,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "500 g coûtent 2,40 €, donc 1 g coûte 2,40 ÷ 500 = 0,0048 €. Les 300 g coûtent 0,0048 × 300 = 1,44 €.",
+   "pts": 1
+  },
+  {
+   "id": "c1",
+   "type": "num",
+   "partie": "Partie C · Exercice 2",
+   "contexte": {
+    "titre": "La hausse des abonnements",
+    "texte": "Le 18 avril 2025, Netflix a augmenté ses tarifs mensuels.",
+    "tableau": {
+     "entetes": [
+      "Formule",
+      "Avant (€ par mois)",
+      "Après (€ par mois)"
+     ],
+     "lignes": [
+      [
+       "Standard avec pub",
+       "5,99",
+       "7,99"
+      ],
+      [
+       "Standard",
+       "13,49",
+       "14,99"
+      ],
+      [
+       "Premium",
+       "19,99",
+       "21,99"
+      ]
+     ]
+    },
+    "source": "Source des données : JeChange, tarifs Netflix (2026)."
+   },
+   "enonce": "Calcule le taux d’évolution du prix de la formule Standard, en pourcentage, arrondi au dixième.",
+   "valeur": 11.1,
+   "tol": 0.05,
+   "unites": [
+    "%",
+    "pour cent"
+   ],
+   "expl": "La hausse est 14,99 − 13,49 = 1,50 €. On divise par le prix de départ : 1,50 ÷ 13,49 ≈ 0,111, soit une hausse d’environ 11,1 %.",
+   "pts": 1
+  },
+  {
+   "id": "c2",
+   "type": "qcm",
+   "enonce": "Par quel coefficient multiplie-t-on le prix de la formule Standard avec pub (5,99 € → 7,99 €) pour obtenir le nouveau prix ?",
+   "choix": [
+    "environ 0,334",
+    "environ 1,334",
+    "environ 2,000",
+    "environ 0,750"
+   ],
+   "ok": 1,
+   "expl": "Le coefficient multiplicateur est le prix d’arrivée divisé par le prix de départ : 7,99 ÷ 5,99 ≈ 1,334 (une hausse d’environ 33,4 %). 0,334 est la hausse sans le « 1 + ». 2,000 est la hausse en euros. 0,750 est le calcul à l’envers, 5,99 ÷ 7,99.",
+   "pts": 1
+  },
+  {
+   "id": "c3",
+   "type": "num",
+   "enonce": "Le prix de la formule Standard est 14,99 €. Il augmente encore de 10 %. Quel est le nouveau prix, arrondi au centime ?",
+   "valeur": 16.49,
+   "tol": 0.005,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Une hausse de 10 % revient à multiplier par 1 + 10 ÷ 100 = 1,1. Donc 14,99 × 1,1 = 16,489, soit 16,49 € au centime près.",
+   "pts": 1
+  },
+  {
+   "id": "c4",
+   "type": "qcm",
+   "enonce": "Léa affirme : « Une hausse de 10 % suivie d’une baisse de 10 % ramène au prix de départ. » Que peut-on répondre ?",
+   "choix": [
+    "Oui : + 10 % et − 10 % s’annulent",
+    "Non : le prix final est 1 % plus haut",
+    "Non : on multiplie par 1,1 puis par 0,9, soit par 0,99 ; le prix final est 1 % plus bas",
+    "Oui : on enlève ensuite le même montant que celui qu’on a ajouté"
+   ],
+   "ok": 2,
+   "expl": "Une hausse de 10 % revient à multiplier par 1,1, et une baisse de 10 % à multiplier par 0,9. Au total, on multiplie par 1,1 × 0,9 = 0,99 : le prix final est 1 % plus bas que le prix de départ. Exemple avec 100 € : on ajoute 10 € (110 €), puis on enlève 10 % de 110 €, soit 11 € (99 €). Le montant enlevé n’est pas le même, car les 10 % ne portent pas sur le même prix.",
+   "pts": 1
+  },
+  {
+   "id": "d1",
+   "type": "num",
+   "partie": "Partie D · Exercice 3",
+   "contexte": {
+    "titre": "Un film en Ultra HD",
+    "texte": "Le film Avengers : Endgame dure 181 minutes. En Ultra HD, Netflix recommande un débit de 15 Mbit/s (15 mégabits par seconde). Pour le regarder en entier, on utilise ce débit pendant toute la durée du film.",
+    "tableau": {
+     "entetes": [
+      "Donnée",
+      "Valeur"
+     ],
+     "lignes": [
+      [
+       "Durée du film",
+       "181 minutes"
+      ],
+      [
+       "Débit en Ultra HD",
+       "15 Mbit/s"
+      ]
+     ]
+    },
+    "source": "Source des données : CNC, visa n° 150633 (2019) ; centre d’aide Netflix (2026)."
+   },
+   "enonce": "Convertis la durée du film en secondes.",
+   "valeur": 10860,
+   "unites": [
+    "s",
+    "seconde",
+    "secondes"
+   ],
+   "expl": "1 minute = 60 secondes. Donc 181 min = 181 × 60 = 10 860 s.",
+   "pts": 1
+  },
+  {
+   "id": "d2",
+   "type": "qcm",
+   "enonce": "Quelle quantité de données, en mégabits (Mbit), faut-il pour regarder tout le film en Ultra HD ?",
+   "choix": [
+    "2 715 Mbit",
+    "162 900 Mbit",
+    "20 362,5 Mbit",
+    "1 303 200 Mbit"
+   ],
+   "ok": 1,
+   "expl": "Données = débit × durée en secondes = 15 × 10 860 = 162 900 Mbit. 2 715 vient de 15 × 181 : la durée doit être en secondes, pas en minutes. 20 362,5 est une valeur en mégaoctets (162 900 ÷ 8), pas en mégabits. 1 303 200 multiplie par 8 au lieu de garder les mégabits.",
+   "pts": 1
+  }
+ ]
+}

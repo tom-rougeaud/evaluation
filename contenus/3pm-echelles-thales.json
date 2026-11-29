@@ -1,0 +1,285 @@
+{
+ "version": 2,
+ "id": "3pm-echelles-thales",
+ "titre": "Chapitre 9 · Échelles, agrandissements et Thalès",
+ "niveau": "3pm",
+ "chapitre": "geo",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "num",
+   "enonce": "Un plan est à l’échelle 1/100. Une longueur de 2 cm sur le plan représente combien de centimètres dans la réalité ?",
+   "valeur": 200,
+   "unites": [
+    "cm"
+   ],
+   "expl": "L’échelle 1/100 signifie que 1 cm sur le plan représente 100 cm dans la réalité. Donc 2 cm représentent 2 × 100 = 200 cm.",
+   "partie": "Partie A · Automatismes (sans calculatrice)",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "qcm",
+   "enonce": "Toutes les longueurs d’une figure sont multipliées par 3. Son aire est multipliée par :",
+   "choix": [
+    "3",
+    "6",
+    "9",
+    "27"
+   ],
+   "ok": 2,
+   "expl": "Une aire dépend de deux longueurs : elle est multipliée par 3² = 9. Multiplier par 3 est la règle des longueurs, 6 est un calcul faux (3 × 2), et 27 = 3³ est la règle des volumes.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "qcm",
+   "enonce": "Toutes les longueurs d’un solide sont multipliées par 2. Son volume est multiplié par :",
+   "choix": [
+    "8",
+    "2",
+    "4",
+    "6"
+   ],
+   "ok": 0,
+   "expl": "Un volume dépend de trois longueurs : il est multiplié par 2³ = 8. Multiplier par 2 est la règle des longueurs, 4 = 2² est la règle des aires, et 6 est un calcul faux.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "num",
+   "enonce": "Une statue mesure 288 cm. Quelle est la hauteur de sa figurine à l’échelle 1/144, en centimètres ?",
+   "valeur": 2,
+   "unites": [
+    "cm"
+   ],
+   "expl": "L’échelle 1/144 divise les longueurs par 144 : 288 ÷ 144 = 2. La figurine mesure 2 cm.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "num",
+   "enonce": "Une longueur de 6 cm est agrandie avec un coefficient 1,5. Quelle est sa nouvelle longueur ?",
+   "valeur": 9,
+   "unites": [
+    "cm"
+   ],
+   "expl": "Dans un agrandissement de coefficient k, les longueurs sont multipliées par k : 6 × 1,5 = 9. La nouvelle longueur est 9 cm.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "qcm",
+   "enonce": "Dans le triangle ABC, M est un point de [AB], N est un point de [AC], et les droites (MN) et (BC) sont parallèles. Quelle égalité est vraie ?",
+   "choix": [
+    "AM/MB = MN/BC",
+    "AB/AM = MN/BC",
+    "AM/AC = MN/BC",
+    "AM/AB = MN/BC"
+   ],
+   "ok": 3,
+   "expl": "Le théorème de Thalès donne AM/AB = AN/AC = MN/BC. Tous les rapports partent du sommet commun A : la longueur AM est au numérateur et AB au dénominateur, comme MN et BC. « AM/MB » mélange AM et MB. « AB/AM » est inversé. « AM/AC » mélange un côté de chaque triangle.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "num",
+   "enonce": "Dans le triangle ABC, M est un point de [AB], N est un point de [AC] et les droites (MN) et (BC) sont parallèles. On a AM = 3 cm, AB = 9 cm et BC = 12 cm. Calcule MN.",
+   "valeur": 4,
+   "unites": [
+    "cm"
+   ],
+   "expl": "D’après Thalès : AM/AB = MN/BC, donc 3/9 = MN/12. Comme 3/9 = 1/3, MN = 12 ÷ 3 = 4 cm.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "num",
+   "enonce": "Sur un plan à l’échelle 1/50, une longueur de 3 cm représente combien de mètres dans la réalité ?",
+   "valeur": 1.5,
+   "unites": [
+    "m"
+   ],
+   "expl": "Dans la réalité : 3 × 50 = 150 cm. Comme 100 cm = 1 m, on obtient 1,5 m.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "qcm",
+   "enonce": "Un projecteur S éclaire un mur. Les rayons partent de S. À 4 m de S, puis à 10 m de S, on obtient deux images parallèles. Pourquoi peut-on utiliser le théorème de Thalès pour comparer les largeurs des deux images ?",
+   "choix": [
+    "Parce que le projecteur est plus petit que le mur",
+    "Parce que les rayons partent du même point S et que les deux images sont parallèles",
+    "Parce que les distances 4 m et 10 m sont des nombres entiers",
+    "Parce que le triangle formé est rectangle"
+   ],
+   "ok": 1,
+   "expl": "Thalès s’applique quand deux droites parallèles coupent deux droites qui se coupent en un même point. Ici, les rayons se coupent en S et les deux images sont parallèles. La taille du projecteur, le fait que les distances soient entières ou l’angle droit ne sont pas des conditions du théorème.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "qcm",
+   "enonce": "Sur un plan, une longueur réelle de 5 m est représentée par 2 cm. Quelle est l’échelle du plan ?",
+   "choix": [
+    "1/25",
+    "2/5",
+    "1/2,5",
+    "1/250"
+   ],
+   "ok": 3,
+   "expl": "On met les deux longueurs dans la même unité : 5 m = 500 cm. Échelle = longueur sur le plan ÷ longueur réelle = 2/500 = 1/250. « 1/25 » vient d’une erreur d’unité, et « 2/5 » compare 2 cm à 5 m sans convertir.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "num",
+   "enonce": "Calcule la hauteur d’une maquette à l’échelle 1/144, en centimètres. Arrondis au dixième.",
+   "valeur": 13.7,
+   "unites": [
+    "cm"
+   ],
+   "expl": "Une maquette au 1/144 a des longueurs divisées par 144 : 1 970 ÷ 144 ≈ 13,68 cm, soit 13,7 cm au dixième.",
+   "partie": "Partie B · Exercice 1",
+   "contexte": {
+    "titre": "Les maquettes de la statue",
+    "texte": "La statue géante d’Odaiba, à Tokyo, mesure 19,7 m de haut, soit 1 970 cm. Des maquettes existent à plusieurs échelles. La calculatrice est autorisée.",
+    "source": "Source des données : Wikipédia, Unicorn Gundam (2026)."
+   },
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "qcm",
+   "enonce": "Quelle est la hauteur d’une maquette à l’échelle 1/100 ?",
+   "choix": [
+    "1,97 cm",
+    "197 cm",
+    "19,7 cm",
+    "0,197 cm"
+   ],
+   "ok": 2,
+   "expl": "Au 1/100, on divise les longueurs par 100 : 1 970 cm ÷ 100 = 19,7 cm. 197 cm vient d’une division par 10, et 1,97 cm d’une division par 1 000. Si on oublie de convertir 19,7 m en cm, on obtient 0,197.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "qcm",
+   "enonce": "Une maquette de la statue mesure 32,8 cm de haut. À quelle échelle est-elle ?",
+   "choix": [
+    "1/6",
+    "1/60",
+    "1/600",
+    "1/32,8"
+   ],
+   "ok": 1,
+   "expl": "Échelle = hauteur de la maquette ÷ hauteur réelle, dans la même unité : 32,8 ÷ 1 970 ≈ 1/60. Vérification : 1 970 ÷ 60 ≈ 32,8 cm. Les échelles 1/6 et 1/600 donneraient 328 cm et 3,3 cm.",
+   "pts": 1
+  },
+  {
+   "id": "c1",
+   "type": "qcm",
+   "enonce": "Quel est le coefficient d’agrandissement k de l’affiche à la fresque ?",
+   "choix": [
+    "0,04",
+    "4",
+    "1/4",
+    "2,4"
+   ],
+   "ok": 1,
+   "expl": "On compare les hauteurs dans la même unité : 2,4 m = 240 cm, et 240 ÷ 60 = 4. Donc k = 4. « 1/4 » est le rapport inversé (réduction), et 0,04 vient de 2,4 ÷ 60 sans conversion.",
+   "partie": "Partie C · Exercice 2",
+   "contexte": {
+    "titre": "La fresque murale",
+    "texte": "Un peintre en décors reproduit une affiche de 40 cm de large sur 60 cm de haut en une fresque sur un mur. La fresque conserve les proportions de l’affiche et mesure 2,4 m de haut. Un litre de peinture couvre 8 m² (une couche)."
+   },
+   "pts": 1
+  },
+  {
+   "id": "c2",
+   "type": "num",
+   "enonce": "Calcule la largeur de la fresque, en mètres.",
+   "valeur": 1.6,
+   "unites": [
+    "m"
+   ],
+   "expl": "La largeur de l’affiche est multipliée par k = 4 : 40 × 4 = 160 cm, soit 1,6 m.",
+   "pts": 1
+  },
+  {
+   "id": "c3",
+   "type": "num",
+   "enonce": "Quelle quantité de peinture, en litres, faut-il pour recouvrir toute la fresque d’une couche ?",
+   "valeur": 0.48,
+   "unites": [
+    "L",
+    "l",
+    "litre",
+    "litres"
+   ],
+   "expl": "La fresque mesure 2,4 m sur 1,6 m : son aire est 2,4 × 1,6 = 3,84 m². Un litre couvre 8 m², donc il faut 3,84 ÷ 8 = 0,48 L.",
+   "pts": 1
+  },
+  {
+   "id": "c4",
+   "type": "qcm",
+   "enonce": "Le client demande une fresque semblable mais deux fois plus grande (toutes les longueurs sont doublées). Que dire de la quantité de peinture ?",
+   "choix": [
+    "Il faut 2 fois plus de peinture, car les longueurs sont doublées",
+    "Il faut 8 fois plus de peinture, car l’aire est multipliée par 2³",
+    "Il faut autant de peinture, car la couche reste identique",
+    "Il faut 4 fois plus de peinture, car l’aire est multipliée par 2²"
+   ],
+   "ok": 3,
+   "expl": "La peinture couvre une surface : elle dépend de l’aire. Quand les longueurs sont multipliées par 2, l’aire est multipliée par 2² = 4, donc il faut 4 fois plus de peinture. 2³ = 8 est la règle des volumes. Il faut davantage de peinture car la surface est plus grande.",
+   "pts": 1
+  },
+  {
+   "id": "d1",
+   "type": "num",
+   "enonce": "Quelle est la largeur de l’image quand le projecteur est à 10 m du mur ?",
+   "valeur": 3.75,
+   "unites": [
+    "m"
+   ],
+   "expl": "Les largeurs sont proportionnelles aux distances au projecteur : 4/10 = 1,5/L. Donc L = 1,5 × 10 ÷ 4 = 3,75 m.",
+   "partie": "Partie D · Exercice 3",
+   "contexte": {
+    "titre": "Le projecteur du ciné-club",
+    "texte": "Un ciné-club utilise un vidéoprojecteur. À 4 m du mur, l’image mesure 1,5 m de large. Les rayons partent du projecteur, et les images obtenues à des distances différentes sont parallèles entre elles. Le théorème de Thalès s’applique."
+   },
+   "pts": 1
+  },
+  {
+   "id": "d2",
+   "type": "num",
+   "enonce": "À quelle distance du mur faut-il placer le projecteur pour obtenir une image de 3 m de large ?",
+   "valeur": 8,
+   "unites": [
+    "m"
+   ],
+   "expl": "Les largeurs sont proportionnelles aux distances : 4/d = 1,5/3. Donc d = 4 × 3 ÷ 1,5 = 8 m. (La largeur double, donc la distance double aussi : 2 × 4 = 8.)",
+   "pts": 1
+  },
+  {
+   "id": "d3",
+   "type": "qcm",
+   "enonce": "Quand le projecteur passe de 4 m à 10 m du mur, par combien l’aire de l’image est-elle multipliée ?",
+   "choix": [
+    "2,5",
+    "5",
+    "6,25",
+    "12,5"
+   ],
+   "ok": 2,
+   "expl": "Les longueurs sont multipliées par k = 10 ÷ 4 = 2,5. Les aires sont multipliées par k² = 2,5² = 6,25. « 2,5 » est le coefficient des longueurs, « 5 » vient de 2,5 × 2 et « 12,5 » de 2,5 × 5.",
+   "pts": 1
+  }
+ ]
+}

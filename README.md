@@ -23,7 +23,7 @@
 - Il faut une connexion internet pour passer l’évaluation.
 
 ## Fichiers
-`index.html` (accueil) · `eleve/` · `admin/` · `contenus/3pm-diviseurs.json` (contenu, publié vers la base) · `commun.js` · `style.css` · `polices/` · `sw.js` · `supabase/`.
+`index.html` (accueil) · `eleve/` · `admin/` · `contenus/` (un fichier JSON par chapitre + `index.json`, publiés vers la base depuis l’onglet « Évaluations ») · `commun.js` · `style.css` · `polices/` · `sw.js` · `supabase/`.
 
 Tom Rougeaud · Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic) · licence CC BY-NC 4.0.
 
@@ -42,3 +42,6 @@ Tom Rougeaud · Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic
 - Une évaluation peut avoir autant de questions que nécessaire (pas forcément 20). Chaque question vaut `pts` points (1 par défaut) ; la note est toujours ramenée sur 20 : `points obtenus ÷ total des points × 20`.
 - Durée conseillée, calculée automatiquement à la publication puis proposée dans l’onglet « Évaluations » (modifiable par classe) : QCM 0,75 min, question à valeur 1,5 min, marge de 10 %, arrondi aux 5 minutes supérieures (calé sur le chapitre 1 : 20 questions en 25 min). Pour imposer une autre valeur, ajouter `"duree_min": 60` dans le fichier JSON du chapitre.
 - Accueil élève : après avoir rendu une copie, l’élève retrouve sa note (sur 20 et en points) sur la carte de l’évaluation, un tableau « Mes notes » avec la moyenne, et le bouton « Voir ma correction ».
+
+## Évaluations de 3PM (10 chapitres)
+Un fichier par chapitre dans `contenus/` : `3pm-diviseurs` (ch. 1), `3pm-fractions-puissances`, `3pm-calcul-litteral`, `3pm-proportionnalite`, `3pm-fonctions`, `3pm-statistiques`, `3pm-probabilites`, `3pm-pythagore-trigo`, `3pm-echelles-thales`, `3pm-espace-transformations`. Chacun : 20 questions (10 QCM, 10 valeurs), 25 minutes, note sur 20. L’identifiant du fichier sert dans l’adresse du tag NFC : `…/eleve/#3pm-fonctions`.

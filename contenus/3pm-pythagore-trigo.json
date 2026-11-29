@@ -1,0 +1,296 @@
+{
+ "version": 2,
+ "id": "3pm-pythagore-trigo",
+ "titre": "Chapitre 8 · Pythagore et trigonométrie",
+ "niveau": "3pm",
+ "chapitre": "geo",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "num",
+   "enonce": "Dans un triangle rectangle, les deux côtés de l’angle droit mesurent 3 et 4. Combien mesure l’hypoténuse ?",
+   "valeur": 5,
+   "unites": [],
+   "expl": "On applique le théorème de Pythagore : hypoténuse² = 3² + 4² = 9 + 16 = 25. L’hypoténuse vaut √25 = 5.",
+   "partie": "Partie A · Automatismes (sans calculatrice)",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "qcm",
+   "enonce": "Dans un triangle rectangle, l’hypoténuse est :",
+   "choix": [
+    "Le plus petit côté du triangle",
+    "L’un des deux côtés de l’angle droit",
+    "Le côté opposé à l’angle droit",
+    "Le côté de longueur intermédiaire"
+   ],
+   "ok": 2,
+   "expl": "L’hypoténuse est le côté opposé à l’angle droit, et c’est toujours le plus long côté. Les deux côtés de l’angle droit sont plus courts qu’elle, donc ce n’est ni le plus petit, ni un côté de longueur intermédiaire.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "qcm",
+   "enonce": "Dans un triangle rectangle, le cosinus d’un angle aigu est égal à :",
+   "choix": [
+    "opposé ÷ hypoténuse",
+    "opposé ÷ adjacent",
+    "hypoténuse ÷ adjacent",
+    "adjacent ÷ hypoténuse"
+   ],
+   "ok": 3,
+   "expl": "On retient CAH SOH TOA : cosinus = adjacent ÷ hypoténuse. « opposé ÷ hypoténuse » est le sinus, « opposé ÷ adjacent » est la tangente. « hypoténuse ÷ adjacent » n’est pas un rapport de trigonométrie utilisé.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "qcm",
+   "enonce": "Un triangle a pour côtés 6 cm, 8 cm et 10 cm. Est-il rectangle ?",
+   "choix": [
+    "Non, car 6 + 8 = 14 et 14 ≠ 10",
+    "Oui, car 6² + 8² = 36 + 64 = 100 = 10²",
+    "Oui, car 6 + 8 est plus grand que 10",
+    "Non, car les trois côtés sont des nombres pairs"
+   ],
+   "ok": 1,
+   "expl": "On compare le carré du plus grand côté à la somme des carrés des deux autres : 6² + 8² = 36 + 64 = 100 et 10² = 100. Il y a égalité : d’après la réciproque du théorème de Pythagore, le triangle est rectangle. Additionner les longueurs ne sert à rien ici, et la parité des côtés n’intervient pas.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "num",
+   "enonce": "Dans un triangle rectangle, un angle aigu x vérifie tan x = 1. Combien mesure x ?",
+   "valeur": 45,
+   "unites": [
+    "°",
+    "degré",
+    "degrés"
+   ],
+   "expl": "tan x = 1 signifie que le côté opposé et le côté adjacent ont la même longueur : le triangle rectangle est isocèle et ses deux angles aigus sont égaux. Comme 90° ÷ 2 = 45°, x = 45°.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "num",
+   "enonce": "L’hypoténuse d’un triangle rectangle mesure 13 et un côté de l’angle droit mesure 5. Combien mesure l’autre côté de l’angle droit ?",
+   "valeur": 12,
+   "unites": [],
+   "expl": "Pour un côté de l’angle droit, on soustrait : côté² = 13² − 5² = 169 − 25 = 144. Le côté vaut √144 = 12.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "qcm",
+   "enonce": "Le triangle ABC est rectangle en B. Quelle égalité est vraie ?",
+   "choix": [
+    "AC² = AB² + BC²",
+    "AB² = AC² + BC²",
+    "AC = AB + BC",
+    "BC² = AB² + AC²"
+   ],
+   "ok": 0,
+   "expl": "L’angle droit est en B, donc l’hypoténuse est le côté opposé : [AC]. Le théorème de Pythagore s’écrit AC² = AB² + BC². Les autres égalités ne placent pas [AC] seul d’un côté, ou additionnent les longueurs au lieu des carrés.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "num",
+   "enonce": "Le triangle ABC est rectangle en B. On a AC = 8 et l’angle en A mesure 60°. On rappelle que cos 60° = 0,5. Calcule AB.",
+   "valeur": 4,
+   "unites": [],
+   "expl": "AB est le côté adjacent à l’angle en A et AC est l’hypoténuse. cos 60° = AB ÷ AC, donc AB = AC × cos 60° = 8 × 0,5 = 4.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "qcm",
+   "enonce": "Un triangle a pour côtés 5 cm, 7 cm et 9 cm. Est-il rectangle ?",
+   "choix": [
+    "Oui, car 5 + 7 est plus grand que 9",
+    "Non, car 9 est un nombre impair",
+    "Non, car 5² + 7² = 74 alors que 9² = 81",
+    "Oui, car 5² + 7² = 9²"
+   ],
+   "ok": 2,
+   "expl": "Le plus grand côté est 9 : 9² = 81. Les deux autres : 5² + 7² = 25 + 49 = 74. Comme 74 ≠ 81, le triangle n’est pas rectangle. La proposition « 5² + 7² = 9² » est fausse, et la parité d’un côté ne décide rien.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "qcm",
+   "enonce": "On connaît l’hypoténuse et un côté de l’angle droit d’un triangle rectangle. Pour calculer l’autre côté de l’angle droit, on calcule :",
+   "choix": [
+    "√(hypoténuse² + côté²)",
+    "√(hypoténuse² − côté²)",
+    "hypoténuse − côté",
+    "√(hypoténuse − côté)"
+   ],
+   "ok": 1,
+   "expl": "D’après Pythagore, hypoténuse² = côté² + autre côté². Donc autre côté² = hypoténuse² − côté², et l’autre côté vaut √(hypoténuse² − côté²). Additionner les carrés donnerait une longueur plus grande que l’hypoténuse, ce qui est impossible. Il faut aussi soustraire les carrés, pas les longueurs.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "num",
+   "enonce": "Convertis la diagonale annoncée, 65 pouces, en centimètres.",
+   "valeur": 165.1,
+   "unites": [
+    "cm"
+   ],
+   "expl": "1 pouce = 2,54 cm, donc 65 pouces = 65 × 2,54 = 165,1 cm.",
+   "partie": "Partie B · Exercice 1",
+   "contexte": {
+    "titre": "L’écran de 65 pouces",
+    "texte": "La taille d’un écran est la longueur de sa diagonale, en pouces. Un téléviseur « 65 pouces » a un écran rectangulaire de 143,9 cm de large et de 80,9 cm de haut. On rappelle que 1 pouce = 2,54 cm. Le triangle formé par la largeur, la hauteur et la diagonale est rectangle. La calculatrice est autorisée.",
+    "tableau": {
+     "entetes": [
+      "Largeur",
+      "Hauteur",
+      "Diagonale annoncée"
+     ],
+     "lignes": [
+      [
+       "143,9 cm",
+       "80,9 cm",
+       "65 pouces"
+      ]
+     ]
+    }
+   },
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "qcm",
+   "enonce": "Quelle égalité permet de calculer la diagonale d de l’écran, en centimètres ?",
+   "choix": [
+    "d² = 143,9² − 80,9²",
+    "d = 143,9 + 80,9",
+    "143,9² = d² + 80,9²",
+    "d² = 143,9² + 80,9²"
+   ],
+   "ok": 3,
+   "expl": "La diagonale est l’hypoténuse du triangle rectangle : d² = 143,9² + 80,9². La soustraction servirait à calculer un côté de l’angle droit, pas l’hypoténuse. Additionner les longueurs (143,9 + 80,9) ne respecte pas le théorème de Pythagore.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "num",
+   "enonce": "Calcule la diagonale de l’écran avec le théorème de Pythagore. Arrondis le résultat au dixième.",
+   "valeur": 165.1,
+   "unites": [
+    "cm"
+   ],
+   "expl": "d² = 143,9² + 80,9² = 20 707,21 + 6 544,81 = 27 252,02. d = √27 252,02 ≈ 165,1 cm. On retrouve bien la valeur de la conversion de 65 pouces.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "qcm",
+   "enonce": "Un meuble TV mesure 140 cm de large. Le téléviseur de 65 pouces (143,9 cm de large) tient-il sur ce meuble ?",
+   "choix": [
+    "Oui, car 143,9 cm est plus petit que 140 cm",
+    "Oui, car 80,9 cm est plus petit que 140 cm",
+    "Non, car 143,9 cm est plus grand que 140 cm",
+    "Oui, car la diagonale est plus petite que 140 cm"
+   ],
+   "ok": 2,
+   "expl": "Il faut comparer la largeur de l’écran à celle du meuble : 143,9 cm est plus grand que 140 cm, donc l’écran dépasse du meuble. La hauteur (80,9 cm) ne compte pas pour la largeur. La diagonale (environ 165 cm) est plus grande que 140 cm, et 143,9 n’est pas plus petit que 140.",
+   "pts": 1
+  },
+  {
+   "id": "b5",
+   "type": "num",
+   "enonce": "Un téléviseur de 55 pouces a une diagonale de 139,7 cm et une largeur de 121,8 cm. Calcule sa hauteur. Arrondis au dixième.",
+   "valeur": 68.4,
+   "unites": [
+    "cm"
+   ],
+   "expl": "La diagonale est l’hypoténuse. Pour un côté de l’angle droit, on soustrait : h² = 139,7² − 121,8² = 19 516,09 − 14 835,24 = 4 680,85. h = √4 680,85 ≈ 68,4 cm.",
+   "pts": 1
+  },
+  {
+   "id": "c1",
+   "type": "qcm",
+   "enonce": "Quelle égalité permet de calculer x ?",
+   "choix": [
+    "tan x = 30 ÷ 19,7",
+    "sin x = 19,7 ÷ 30",
+    "cos x = 19,7 ÷ 30",
+    "tan x = 19,7 ÷ 30"
+   ],
+   "ok": 3,
+   "expl": "Par rapport à l’angle x, la statue (19,7 m) est le côté opposé et la distance au sol (30 m) est le côté adjacent. Opposé et adjacent : on utilise la tangente, tan x = 19,7 ÷ 30. Le sinus et le cosinus utiliseraient l’hypoténuse, qui n’est pas donnée ici. Le rapport 30 ÷ 19,7 est inversé.",
+   "partie": "Partie C · Exercice 2",
+   "contexte": {
+    "titre": "La statue géante d’Odaiba",
+    "texte": "La statue géante de robot d’Odaiba, à Tokyo, mesure 19,7 m de haut. Mika est sur le sol, à 30 m du pied de la statue, et regarde son sommet. On néglige la taille de Mika. La statue est verticale et le sol est horizontal : la statue, le sol et la ligne de visée de Mika forment un triangle rectangle, avec l’angle droit au pied de la statue. On note x l’angle sous lequel Mika voit le sommet. La calculatrice est autorisée et réglée en degrés.",
+    "source": "Source des données : Wikipédia, Unicorn Gundam (2026)."
+   },
+   "pts": 1
+  },
+  {
+   "id": "c2",
+   "type": "num",
+   "enonce": "Calcule x, arrondi au dixième de degré.",
+   "valeur": 33.3,
+   "unites": [
+    "°",
+    "degré",
+    "degrés"
+   ],
+   "expl": "tan x = 19,7 ÷ 30 ≈ 0,6567. Avec la touche tan⁻¹ de la calculatrice (sans arrondir 0,6567 trop tôt), x ≈ 33,3°.",
+   "pts": 1
+  },
+  {
+   "id": "c3",
+   "type": "num",
+   "enonce": "Calcule la distance entre Mika et le sommet de la statue. Arrondis au dixième.",
+   "valeur": 35.9,
+   "unites": [
+    "m"
+   ],
+   "expl": "Cette distance est l’hypoténuse du triangle rectangle : d² = 30² + 19,7² = 900 + 388,09 = 1 288,09. d = √1 288,09 ≈ 35,9 m.",
+   "pts": 1
+  },
+  {
+   "id": "d1",
+   "type": "num",
+   "enonce": "La longueur au sol est 2,5 m. Calcule l’angle entre la rampe et le sol, arrondi au dixième de degré.",
+   "valeur": 25.6,
+   "unites": [
+    "°",
+    "degré",
+    "degrés"
+   ],
+   "expl": "Par rapport à cet angle, 1,2 m est le côté opposé et 2,5 m le côté adjacent : tan x = 1,2 ÷ 2,5 = 0,48. Avec tan⁻¹, x ≈ 25,6°.",
+   "partie": "Partie D · Exercice 3",
+   "contexte": {
+    "titre": "La rampe de skate",
+    "texte": "Un club construit une rampe de skate. Vue de profil, la rampe est la longue planche d’un triangle rectangle : le sol est horizontal, le mur est vertical, et la hauteur de la rampe est 1,2 m. La règle du club : l’angle entre la rampe et le sol ne doit pas dépasser 30°. La calculatrice est autorisée et réglée en degrés."
+   },
+   "pts": 1
+  },
+  {
+   "id": "d2",
+   "type": "qcm",
+   "enonce": "La longueur au sol est maintenant 2 m, avec la même hauteur de 1,2 m. La rampe respecte-t-elle la règle du club ?",
+   "choix": [
+    "Oui, car 1,2 est plus petit que 2",
+    "Oui, car l’angle mesure environ 21°",
+    "Non, car l’angle mesure environ 59°",
+    "Non, car l’angle mesure environ 31°, plus de 30°"
+   ],
+   "ok": 3,
+   "expl": "tan x = 1,2 ÷ 2 = 0,6, donc x ≈ 31,0°. C’est plus que 30° : la règle n’est pas respectée. 59° est l’angle obtenu en inversant les côtés (2 ÷ 1,2). 21° ne correspond à aucun calcul correct. Comparer 1,2 et 2 ne permet pas de conclure sur l’angle.",
+   "pts": 1
+  }
+ ]
+}

@@ -1,0 +1,308 @@
+{
+ "version": 2,
+ "id": "3pm-fractions-puissances",
+ "titre": "Chapitre 2 · Fractions, puissances et écriture scientifique",
+ "niveau": "3pm",
+ "chapitre": "nombre",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "qcm",
+   "partie": "Partie A · Automatismes",
+   "enonce": "Combien vaut 1/2 + 1/4 ?",
+   "choix": [
+    "2/6",
+    "3/4",
+    "1/8",
+    "2/4"
+   ],
+   "ok": 1,
+   "expl": "On écrit 1/2 = 2/4. Donc 1/2 + 1/4 = 2/4 + 1/4 = 3/4. Pour 2/6, on a additionné les numérateurs et les dénominateurs : c’est faux. 1/8 est le produit 1/2 × 1/4. 2/4 oublie le second terme (2/4 = 1/2).",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "num",
+   "enonce": "Calcule 2/3 de 30.",
+   "valeur": 20,
+   "unites": [],
+   "expl": "30 ÷ 3 = 10, puis 10 × 2 = 20. Les deux tiers de 30 valent 20.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "qcm",
+   "enonce": "10³ × 10² est égal à :",
+   "choix": [
+    "10⁶",
+    "10⁵",
+    "10¹",
+    "100⁵"
+   ],
+   "ok": 1,
+   "expl": "Pour multiplier des puissances de 10, on additionne les exposants : 10³ × 10² = 10³⁺² = 10⁵ (1 000 × 100 = 100 000). 10⁶ vient d’une multiplication des exposants (3 × 2). 10¹ vient d’une soustraction. 100⁵ est un nombre bien trop grand.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "num",
+   "enonce": "Écris 4,2 × 10³ sous la forme d’un nombre entier.",
+   "valeur": 4200,
+   "unites": [],
+   "expl": "10³ = 1 000. Donc 4,2 × 10³ = 4,2 × 1 000 = 4 200 (la virgule avance de 3 rangs).",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "qcm",
+   "enonce": "10⁻² est égal à :",
+   "choix": [
+    "−100",
+    "0,1",
+    "100",
+    "0,01"
+   ],
+   "ok": 3,
+   "expl": "10⁻² = 1 ÷ 10² = 1 ÷ 100 = 0,01. 0,1 est 10⁻¹ et 100 est 10². −100 confond exposant négatif et nombre négatif.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "qcm",
+   "enonce": "Quelle écriture est l’écriture scientifique de 35 000 ?",
+   "choix": [
+    "35 × 10³",
+    "3,5 × 10³",
+    "3,5 × 10⁴",
+    "0,35 × 10⁵"
+   ],
+   "ok": 2,
+   "expl": "35 000 = 3,5 × 10 000 = 3,5 × 10⁴. Les écritures 35 × 10³ et 0,35 × 10⁵ valent aussi 35 000, mais ce ne sont pas des écritures scientifiques : 35 et 0,35 ne sont pas compris entre 1 et 10. 3,5 × 10³ ne vaut que 3 500.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "num",
+   "enonce": "Calcule 1 − 3/8. Écris le résultat sous la forme d’une fraction irréductible a/b.",
+   "valeur": 0.625,
+   "tol": 1e-06,
+   "forme": "frac_irred",
+   "unites": [],
+   "attendu": "5/8",
+   "expl": "On écrit 1 = 8/8. Donc 1 − 3/8 = 8/8 − 3/8 = 5/8. 5 et 8 n’ont aucun diviseur commun autre que 1 : la fraction est irréductible.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "qcm",
+   "enonce": "Combien vaut 2/7 × 3/4 ? (donne la fraction simplifiée)",
+   "choix": [
+    "3/14",
+    "5/11",
+    "8/21",
+    "29/28"
+   ],
+   "ok": 0,
+   "expl": "On multiplie les numérateurs entre eux et les dénominateurs entre eux : 2/7 × 3/4 = 6/28 = 3/14 (on simplifie par 2). 5/11 additionne numérateurs et dénominateurs. 8/21 est le quotient 2/7 ÷ 3/4. 29/28 est la somme 2/7 + 3/4.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "qcm",
+   "enonce": "Le préfixe « méga » signifie un million. Combien de bits y a-t-il dans 15 Mbit (15 mégabits) ?",
+   "choix": [
+    "1 500 000",
+    "15 000 000",
+    "150 000",
+    "15 000"
+   ],
+   "ok": 1,
+   "expl": "1 Mbit = 10⁶ bits = 1 000 000 bits. Donc 15 Mbit = 15 × 10⁶ = 15 000 000 bits. Les autres propositions ont trop peu ou trop de zéros.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "num",
+   "enonce": "On sait que 10⁸ ÷ 10⁵ s’écrit 10ⁿ. Quelle est la valeur de n ?",
+   "valeur": 3,
+   "unites": [],
+   "expl": "Pour diviser des puissances de 10, on soustrait les exposants : 10⁸ ÷ 10⁵ = 10⁸⁻⁵ = 10³ (100 000 000 ÷ 100 000 = 1 000). Donc n = 3.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "qcm",
+   "partie": "Partie B · Exercice 1",
+   "contexte": {
+    "titre": "Les cartes produites",
+    "texte": "Plus de 85 milliards de cartes Pokémon ont été produites depuis le début, dont environ 10 milliards entre avril 2025 et mars 2026. Le manga One Piece compte plus de 600 millions d’exemplaires imprimés. Pour les calculs, on prend exactement 85 milliards, 10 milliards et 600 millions.",
+    "tableau": {
+     "entetes": [
+      "Quantité",
+      "Valeur"
+     ],
+     "lignes": [
+      [
+       "Cartes Pokémon produites en tout",
+       "85 milliards"
+      ],
+      [
+       "Dont entre avril 2025 et mars 2026",
+       "10 milliards"
+      ],
+      [
+       "Exemplaires de One Piece imprimés",
+       "600 millions"
+      ]
+     ]
+    },
+    "source": "Source des données : The Pokémon Company (mars 2026) ; Shueisha, tome 114 (mars 2026)."
+   },
+   "enonce": "Quelle est l’écriture scientifique de 85 milliards (85 000 000 000) ?",
+   "choix": [
+    "85 × 10⁹",
+    "8,5 × 10⁹",
+    "8,5 × 10¹⁰",
+    "8,5 × 10¹¹"
+   ],
+   "ok": 2,
+   "expl": "85 milliards = 85 × 10⁹ = 8,5 × 10 × 10⁹ = 8,5 × 10¹⁰ (la virgule recule de 10 rangs). 85 × 10⁹ est juste mais n’est pas une écriture scientifique (85 est plus grand que 10). 8,5 × 10⁹ vaut seulement 8,5 milliards, et 8,5 × 10¹¹ vaut 850 milliards.",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "num",
+   "enonce": "Quelle fraction des 85 milliards de cartes a été produite avant avril 2025 ? Écris-la sous la forme d’une fraction irréductible a/b.",
+   "valeur": 0.8823529411764706,
+   "tol": 1e-06,
+   "forme": "frac_irred",
+   "unites": [],
+   "attendu": "15/17",
+   "expl": "Avant avril 2025, il y a eu 85 − 10 = 75 milliards de cartes. La fraction est 75/85. On divise en haut et en bas par 5 : 75/85 = 15/17. 15 et 17 n’ont aucun diviseur commun autre que 1.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "num",
+   "enonce": "En moyenne, combien de millions de cartes ont été produites par semaine entre avril 2025 et mars 2026 ? Une année compte 52 semaines. Arrondis à l’unité.",
+   "valeur": 192,
+   "tol": 0.31,
+   "unites": [
+    "million",
+    "millions",
+    "M"
+   ],
+   "expl": "10 milliards = 10 000 millions. On divise par 52 semaines : 10 000 ÷ 52 ≈ 192,3. Il y a eu environ 192 millions de cartes par semaine.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "qcm",
+   "enonce": "Environ combien de fois 10 milliards est-il plus grand que 600 millions ?",
+   "choix": [
+    "environ 0,06 fois",
+    "environ 170 fois",
+    "environ 1,7 fois",
+    "environ 17 fois"
+   ],
+   "ok": 3,
+   "expl": "10 milliards = 10 000 millions. 10 000 ÷ 600 ≈ 16,7, soit environ 17 fois. 1,7 et 170 se trompent d’un facteur 10. 0,06 est l’inverse : 600 ÷ 10 000.",
+   "pts": 1
+  },
+  {
+   "id": "c1",
+   "type": "num",
+   "partie": "Partie C · Exercice 2",
+   "contexte": {
+    "titre": "Le booster de 20 cartes",
+    "texte": "Un booster contient 20 cartes. Les 3/5 des cartes sont communes, 1/4 des cartes sont peu communes, et toutes les autres sont rares."
+   },
+   "enonce": "Combien de cartes communes contient un booster ?",
+   "valeur": 12,
+   "unites": [
+    "carte",
+    "cartes"
+   ],
+   "expl": "20 ÷ 5 = 4, puis 4 × 3 = 12. Un booster contient 12 cartes communes.",
+   "pts": 1
+  },
+  {
+   "id": "c2",
+   "type": "qcm",
+   "enonce": "Quelle fraction du booster représentent ensemble les cartes communes et les cartes peu communes ?",
+   "choix": [
+    "17/20",
+    "4/9",
+    "7/20",
+    "13/20"
+   ],
+   "ok": 0,
+   "expl": "On écrit 3/5 = 12/20 et 1/4 = 5/20. Donc 3/5 + 1/4 = 12/20 + 5/20 = 17/20. 4/9 additionne numérateurs et dénominateurs. 7/20 est la différence 3/5 − 1/4. 13/20 vient d’une erreur de conversion de 1/4.",
+   "pts": 1
+  },
+  {
+   "id": "c3",
+   "type": "num",
+   "enonce": "Combien de cartes rares contient un booster ?",
+   "valeur": 3,
+   "unites": [
+    "carte",
+    "cartes"
+   ],
+   "expl": "Les cartes communes et peu communes font 17/20 du booster. Les cartes rares font donc 1 − 17/20 = 3/20 du booster, soit 20 ÷ 20 × 3 = 3 cartes.",
+   "pts": 1
+  },
+  {
+   "id": "d1",
+   "type": "qcm",
+   "partie": "Partie D · Exercice 3",
+   "contexte": {
+    "titre": "One Piece : les tomes de Léa",
+    "texte": "La série One Piece compte 114 tomes. Léa possède les 2/3 de la série, et elle a lu les 3/4 de ses tomes. La série compte aussi plus de 600 millions d’exemplaires imprimés (on prend 600 millions).",
+    "source": "Source des données : Shueisha, tome 114 (mars 2026)."
+   },
+   "enonce": "Quelle fraction de la série entière Léa a-t-elle lue ?",
+   "choix": [
+    "17/12",
+    "1/2",
+    "5/7",
+    "1/12"
+   ],
+   "ok": 1,
+   "expl": "Léa a lu les 3/4 des 2/3 de la série : 3/4 × 2/3 = 6/12 = 1/2. 17/12 est la somme 3/4 + 2/3 (plus grand que 1 : impossible pour une partie de la série). 5/7 additionne numérateurs et dénominateurs. 1/12 est la différence 3/4 − 2/3.",
+   "pts": 1
+  },
+  {
+   "id": "d2",
+   "type": "num",
+   "enonce": "Combien de tomes Léa a-t-elle lus ?",
+   "valeur": 57,
+   "unites": [
+    "tome",
+    "tomes"
+   ],
+   "expl": "Léa possède 114 ÷ 3 × 2 = 76 tomes. Elle en a lu 76 ÷ 4 × 3 = 57. Vérification : 57 est bien la moitié de 114.",
+   "pts": 1
+  },
+  {
+   "id": "d3",
+   "type": "num",
+   "enonce": "En moyenne, combien de millions d’exemplaires de One Piece ont été imprimés par tome ? Arrondis au dixième.",
+   "valeur": 5.3,
+   "tol": 0.05,
+   "unites": [
+    "million",
+    "millions",
+    "M"
+   ],
+   "expl": "On divise le nombre d’exemplaires par le nombre de tomes : 600 ÷ 114 ≈ 5,26, soit environ 5,3 millions d’exemplaires par tome.",
+   "pts": 1
+  }
+ ]
+}

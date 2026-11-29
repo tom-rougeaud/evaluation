@@ -1,0 +1,391 @@
+{
+ "version": 2,
+ "id": "3pm-statistiques",
+ "titre": "Chapitre 6 · Statistiques",
+ "niveau": "3pm",
+ "chapitre": "stat",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "num",
+   "partie": "Partie A · Automatismes",
+   "enonce": "Calcule la moyenne des nombres 10 ; 12 ; 14 ; 16.",
+   "valeur": 13,
+   "unites": [],
+   "expl": "On additionne : 10 + 12 + 14 + 16 = 52. On divise par le nombre de valeurs, 4 : 52 ÷ 4 = 13. La moyenne est 13.",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "num",
+   "enonce": "Calcule la médiane de la série 3 ; 8 ; 5 ; 9 ; 1.",
+   "valeur": 5,
+   "unites": [],
+   "expl": "On range la série dans l’ordre croissant : 1 ; 3 ; 5 ; 8 ; 9. Il y a 5 valeurs : la médiane est la valeur du milieu, la 3e, soit 5.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "num",
+   "enonce": "Calcule l’étendue de la série 2 ; 15 ; 7.",
+   "valeur": 13,
+   "unites": [],
+   "expl": "L’étendue est la plus grande valeur moins la plus petite : 15 − 2 = 13.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "num",
+   "enonce": "Sur 36 saisons d’une série, on en a regardé 9. Quelle est la fréquence des saisons regardées, en pourcentage ?",
+   "valeur": 25,
+   "unites": [
+    "%"
+   ],
+   "expl": "La fréquence est 9 ÷ 36 = 1/4 = 0,25. En pourcentage : 0,25 × 100 = 25 %.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "qcm",
+   "enonce": "Dans un tableur, quelle formule calcule la moyenne des nombres écrits dans les cellules A1 à A5 ?",
+   "choix": [
+    "=MOYENNE(A1:A5)",
+    "=SOMME(A1:A5)",
+    "=MEDIANE(A1:A5)",
+    "=MAX(A1:A5)"
+   ],
+   "ok": 0,
+   "expl": "La fonction MOYENNE calcule la moyenne. SOMME additionne seulement, MEDIANE donne la médiane et MAX donne la plus grande valeur.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "qcm",
+   "enonce": "Pour une série de 6 valeurs rangées dans l’ordre croissant, la médiane est :",
+   "choix": [
+    "la 3e valeur",
+    "la 4e valeur",
+    "la moyenne de la 3e et de la 4e valeur",
+    "la moyenne de la 1re et de la 6e valeur"
+   ],
+   "ok": 2,
+   "expl": "Avec un nombre pair de valeurs, la médiane est entre les deux valeurs du milieu : la 3e et la 4e. On calcule leur moyenne. Exemple : 4 ; 7 → (4 + 7) ÷ 2 = 5,5. La 3e seule ou la 4e seule ne coupent pas la série en deux groupes égaux.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "qcm",
+   "enonce": "L’étendue d’une série de nombres est :",
+   "choix": [
+    "la valeur du milieu de la série",
+    "la valeur qui apparaît le plus souvent",
+    "la somme des valeurs divisée par leur nombre",
+    "la plus grande valeur moins la plus petite"
+   ],
+   "ok": 3,
+   "expl": "L’étendue mesure l’écart entre les valeurs extrêmes : plus grande valeur − plus petite valeur. La valeur du milieu est la médiane, la somme divisée par le nombre de valeurs est la moyenne.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "qcm",
+   "enonce": "Dans un diagramme circulaire, un secteur d’angle 90° représente quelle part du total ?",
+   "choix": [
+    "90 %",
+    "25 %",
+    "50 %",
+    "10 %"
+   ],
+   "ok": 1,
+   "expl": "Le cercle entier mesure 360° et représente 100 %. 90° ÷ 360° = 1/4 = 25 %. Le nombre 90 est un angle, pas un pourcentage.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "qcm",
+   "enonce": "Une série de 5 valeurs a pour moyenne 12. Quelle est la somme de ces 5 valeurs ?",
+   "choix": [
+    "60",
+    "17",
+    "12",
+    "2,4"
+   ],
+   "ok": 0,
+   "expl": "Moyenne = somme ÷ nombre de valeurs, donc somme = moyenne × nombre de valeurs = 12 × 5 = 60. 17 = 12 + 5 et 2,4 = 12 ÷ 5 viennent d’opérations qui n’ont pas de sens ici.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "qcm",
+   "enonce": "Laquelle de ces valeurs ne peut pas être une fréquence ?",
+   "choix": [
+    "0,35",
+    "0",
+    "1,2",
+    "1"
+   ],
+   "ok": 2,
+   "expl": "Une fréquence est toujours comprise entre 0 et 1 (entre 0 % et 100 %), car c’est une part du total. 1,2 est supérieur à 1 : c’est impossible. 0 (aucune valeur) et 1 (toutes les valeurs) sont possibles.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "num",
+   "partie": "Partie B · Exercice 1",
+   "contexte": {
+    "titre": "Une année de cinéma",
+    "texte": "Entrées au cinéma en France en 2025, mois par mois, en millions.",
+    "tableau": {
+     "entetes": [
+      "Mois",
+      "J",
+      "F",
+      "M",
+      "A",
+      "M",
+      "J",
+      "J",
+      "A",
+      "S",
+      "O",
+      "N",
+      "D"
+     ],
+     "lignes": [
+      [
+       "Entrées (M)",
+       "13,83",
+       "14,30",
+       "12,72",
+       "11,83",
+       "11,23",
+       "11,37",
+       "14,29",
+       "9,94",
+       "9,46",
+       "12,84",
+       "14,12",
+       "20,73"
+      ]
+     ]
+    },
+    "source": "Source des données : CNC (2025, estimations)."
+   },
+   "enonce": "Calcule le total des entrées du premier trimestre (janvier, février et mars).",
+   "valeur": 40.85,
+   "tol": 0.001,
+   "unites": [
+    "million",
+    "millions",
+    "M",
+    "million d’entrées",
+    "millions d’entrées"
+   ],
+   "expl": "On additionne les trois premiers mois : 13,83 + 14,30 + 12,72 = 40,85. Le total du premier trimestre est 40,85 millions d’entrées.",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "num",
+   "enonce": "Le total des entrées de juillet à décembre est 81,38 millions. Calcule leur moyenne mensuelle, arrondie au centième.",
+   "valeur": 13.56,
+   "tol": 0.006,
+   "unites": [
+    "million",
+    "millions",
+    "M",
+    "million d’entrées",
+    "millions d’entrées"
+   ],
+   "expl": "On divise le total par le nombre de mois : 81,38 ÷ 6 ≈ 13,563… soit 13,56 millions d’entrées par mois, arrondi au centième.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "num",
+   "enonce": "Détermine la médiane des entrées des six derniers mois (de juillet à décembre).",
+   "valeur": 13.48,
+   "tol": 0.001,
+   "unites": [
+    "million",
+    "millions",
+    "M",
+    "million d’entrées",
+    "millions d’entrées"
+   ],
+   "expl": "On range les 6 valeurs : 9,46 ; 9,94 ; 12,84 ; 14,12 ; 14,29 ; 20,73. Avec 6 valeurs, la médiane est entre la 3e et la 4e : (12,84 + 14,12) ÷ 2 = 13,48 millions.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "qcm",
+   "enonce": "Quel mois compte le plus d’entrées, et combien de plus que le mois qui en compte le moins ?",
+   "choix": [
+    "Décembre, avec 10,79 millions de plus qu’en août",
+    "Décembre, avec 11,27 millions de plus qu’en septembre",
+    "Janvier, avec 4,37 millions de plus qu’en septembre",
+    "Décembre, avec 30,19 millions de plus qu’en septembre"
+   ],
+   "ok": 1,
+   "expl": "Le plus grand nombre est 20,73 (décembre) et le plus petit est 9,46 (septembre). L’écart est 20,73 − 9,46 = 11,27 millions. Août (9,94) n’est pas le mois le plus faible ; janvier (13,83) n’est pas le plus fort ; 30,19 vient d’une addition au lieu d’une soustraction.",
+   "pts": 1
+  },
+  {
+   "id": "b5",
+   "type": "qcm",
+   "enonce": "Le total des entrées de 2025 est 156,66 millions ; celui de 2024 était 181,54 millions. Quel est le taux d’évolution entre 2024 et 2025, arrondi au dixième ?",
+   "choix": [
+    "+ 13,7 %",
+    "− 13,7 %",
+    "− 15,9 %",
+    "86,3 %"
+   ],
+   "ok": 1,
+   "expl": "Taux d’évolution = (valeur finale − valeur initiale) ÷ valeur initiale × 100 = (156,66 − 181,54) ÷ 181,54 × 100 ≈ − 13,7 %. Le signe est négatif car les entrées ont baissé. − 15,9 % vient d’une division par 156,66 au lieu de 181,54 ; 86,3 % est le rapport 156,66 ÷ 181,54 × 100, pas un taux d’évolution.",
+   "pts": 1
+  },
+  {
+   "id": "c1",
+   "type": "num",
+   "partie": "Partie C · Exercice 2",
+   "contexte": {
+    "titre": "Le top 10 de l’année 2025",
+    "texte": "Voici les dix films qui ont fait le plus d’entrées en France en 2025. Le total des entrées de ces dix films est 35,40 millions.",
+    "tableau": {
+     "entetes": [
+      "Rang",
+      "Film",
+      "Entrées (M)"
+     ],
+     "lignes": [
+      [
+       "1",
+       "Zootopie 2",
+       "6,18"
+      ],
+      [
+       "2",
+       "Lilo & Stitch",
+       "5,10"
+      ],
+      [
+       "3",
+       "Avatar : De feu et de cendres",
+       "4,58"
+      ],
+      [
+       "4",
+       "F1 le film",
+       "3,31"
+      ],
+      [
+       "5",
+       "Jurassic World : Renaissance",
+       "2,97"
+      ],
+      [
+       "6",
+       "God save the Tuche",
+       "2,95"
+      ],
+      [
+       "7",
+       "Minecraft, le film",
+       "2,66"
+      ],
+      [
+       "8",
+       "Mufasa : Le roi lion",
+       "2,64"
+      ],
+      [
+       "9",
+       "Dragons",
+       "2,55"
+      ],
+      [
+       "10",
+       "Mission : Impossible – The Final Reckoning",
+       "2,46"
+      ]
+     ]
+    },
+    "source": "Source des données : CNC, données Comscore (2025)."
+   },
+   "enonce": "Calcule le total des entrées des trois premiers films du classement.",
+   "valeur": 15.86,
+   "tol": 0.001,
+   "unites": [
+    "million",
+    "millions",
+    "M",
+    "million d’entrées",
+    "millions d’entrées"
+   ],
+   "expl": "On additionne : 6,18 + 5,10 + 4,58 = 15,86. Les trois premiers films totalisent 15,86 millions d’entrées.",
+   "pts": 1
+  },
+  {
+   "id": "c2",
+   "type": "num",
+   "enonce": "Quelle part des entrées du top 10 les trois premiers films représentent-ils ? Donne le résultat en pourcentage, arrondi au dixième.",
+   "valeur": 44.8,
+   "tol": 0.05,
+   "unites": [
+    "%"
+   ],
+   "expl": "Part = entrées des trois premiers films ÷ entrées du top 10 × 100 = 15,86 ÷ 35,40 × 100 ≈ 44,8 %.",
+   "pts": 1
+  },
+  {
+   "id": "c3",
+   "type": "num",
+   "enonce": "Détermine la médiane des entrées des cinq derniers films du classement (du 6e au 10e).",
+   "valeur": 2.64,
+   "tol": 0.001,
+   "unites": [
+    "million",
+    "millions",
+    "M",
+    "million d’entrées",
+    "millions d’entrées"
+   ],
+   "expl": "On range les 5 valeurs : 2,46 ; 2,55 ; 2,64 ; 2,66 ; 2,95. Avec 5 valeurs, la médiane est la 3e : 2,64 millions.",
+   "pts": 1
+  },
+  {
+   "id": "c4",
+   "type": "qcm",
+   "enonce": "Pour comparer les entrées de ces 10 films, quel diagramme choisir, et pourquoi ?",
+   "choix": [
+    "Un diagramme circulaire : il permet de lire directement le nombre d’entrées en millions de chaque film",
+    "Un diagramme circulaire : plus il y a de parts, plus il est lisible",
+    "Aucun des deux : un diagramme ne peut pas représenter des nombres à virgule",
+    "Un diagramme en barres : on compare facilement 10 valeurs d’après la hauteur des barres"
+   ],
+   "ok": 3,
+   "expl": "Un diagramme en barres permet de comparer facilement 10 valeurs. Un diagramme circulaire montre des parts d’un total et devient illisible avec 10 petites parts ; on n’y lit pas directement les valeurs. Les nombres à virgule se représentent très bien.",
+   "pts": 1
+  },
+  {
+   "id": "c5",
+   "type": "qcm",
+   "enonce": "Un journaliste écrit : « En moyenne, un film du top 10 fait 3,54 millions d’entrées. » La médiane vaut 2,96 millions. Pourquoi la médiane décrit-elle mieux un film « typique » ?",
+   "choix": [
+    "La médiane est toujours plus petite que la moyenne",
+    "Les trois films de tête tirent la moyenne vers le haut : 7 films sur 10 font moins que 3,54 millions, et la médiane n’est pas influencée par ces grandes valeurs",
+    "La moyenne ne tient pas compte des films les moins vus",
+    "La médiane utilise toutes les valeurs alors que la moyenne n’en utilise que quelques-unes"
+   ],
+   "ok": 1,
+   "expl": "Avec 6,18 ; 5,10 et 4,58, trois films ont beaucoup plus d’entrées que les autres : ils tirent la moyenne vers le haut (7 films sur 10 sont en dessous de 3,54). La médiane (2,96) partage la série en deux groupes de 5 films et reste proche des valeurs courantes. La médiane n’est pas toujours plus petite que la moyenne, et la moyenne utilise bien toutes les valeurs.",
+   "pts": 1
+  }
+ ]
+}

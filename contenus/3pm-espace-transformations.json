@@ -1,0 +1,311 @@
+{
+ "version": 2,
+ "id": "3pm-espace-transformations",
+ "titre": "Chapitre 10 · Espace, transformations et programmes",
+ "niveau": "3pm",
+ "chapitre": "geo",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "num",
+   "enonce": "Quel est le volume d’un pavé droit de 2 cm sur 3 cm sur 4 cm ?",
+   "valeur": 24,
+   "unites": [
+    "cm³",
+    "cm3"
+   ],
+   "expl": "Volume d’un pavé droit = longueur × largeur × hauteur = 2 × 3 × 4 = 24 cm³.",
+   "partie": "Partie A · Automatismes (sans calculatrice)",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "num",
+   "enonce": "Un cube a un volume de 27 cm³. Combien mesure son arête, en centimètres ?",
+   "valeur": 3,
+   "unites": [
+    "cm"
+   ],
+   "expl": "Le volume d’un cube d’arête a est a × a × a = a³. On cherche le nombre qui, multiplié trois fois par lui-même, donne 27 : 3 × 3 × 3 = 27. L’arête mesure 3 cm.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "qcm",
+   "enonce": "Le volume d’un cylindre de rayon r et de hauteur h est :",
+   "choix": [
+    "2 × π × r × h",
+    "π × r² × h",
+    "π × r × h²",
+    "π × r² × h ÷ 3"
+   ],
+   "ok": 1,
+   "expl": "Le volume d’un cylindre est l’aire du disque de base (π × r²) multipliée par la hauteur : π × r² × h. « π × r² × h ÷ 3 » est la formule du cône. Les deux autres propositions mélangent r et h.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "qcm",
+   "enonce": "Quelle transformation change la taille d’une figure ?",
+   "choix": [
+    "La translation",
+    "La rotation",
+    "L’homothétie",
+    "La symétrie axiale"
+   ],
+   "ok": 2,
+   "expl": "L’homothétie agrandit ou réduit une figure : toutes les longueurs sont multipliées par le rapport. La translation, la rotation et la symétrie axiale déplacent ou retournent la figure sans changer ses longueurs.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "num",
+   "enonce": "Pour tracer un carré, le lutin de Scratch tourne de combien de degrés à chaque coin ?",
+   "valeur": 90,
+   "unites": [
+    "°",
+    "degré",
+    "degrés"
+   ],
+   "expl": "Un tour complet fait 360°. Un carré a 4 coins : 360 ÷ 4 = 90°. Le lutin tourne de 90° à chaque coin.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "qcm",
+   "enonce": "La latitude de l’équateur est :",
+   "choix": [
+    "90°",
+    "0°",
+    "180°",
+    "45°"
+   ],
+   "ok": 1,
+   "expl": "La latitude se mesure à partir de l’équateur, qui est le point de départ : 0°. Les pôles sont à 90° de latitude (Nord ou Sud). 180° est une valeur de longitude, et 45° est une latitude intermédiaire.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "qcm",
+   "enonce": "Paris a pour coordonnées 48,9° N ; 2,3° E et Tokyo 35,7° N ; 139,7° E (latitude, puis longitude). Quelle ville est la plus au nord ?",
+   "choix": [
+    "Paris, car sa latitude 48,9° N est plus grande",
+    "Tokyo, car sa latitude 35,7° N est plus grande",
+    "Tokyo, car 139,7 est plus grand que 48,9",
+    "Les deux villes sont à la même latitude"
+   ],
+   "ok": 0,
+   "expl": "Le nord se lit avec la latitude : plus la latitude Nord est grande, plus on est près du pôle Nord. 48,9° N est plus grand que 35,7° N, donc Paris est plus au nord. La longitude (2,3° E ou 139,7° E) mesure la position vers l’est ou l’ouest, pas vers le nord.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "num",
+   "enonce": "Un aquarium a la forme d’un pavé droit de 50 cm de long, 20 cm de large et 30 cm de haut. Quel est son volume, en cm³ ?",
+   "valeur": 30000,
+   "unites": [
+    "cm³",
+    "cm3"
+   ],
+   "expl": "Volume = 50 × 20 × 30. Calcul : 50 × 20 = 1 000, puis 1 000 × 30 = 30 000. Le volume est 30 000 cm³.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "qcm",
+   "enonce": "Quelle transformation fait glisser une figure sans la tourner, ni la retourner, ni changer sa taille ?",
+   "choix": [
+    "La rotation",
+    "L’homothétie de rapport 2",
+    "La symétrie axiale",
+    "La translation"
+   ],
+   "ok": 3,
+   "expl": "La translation déplace toute la figure dans la même direction et de la même distance, sans la tourner. La rotation la fait pivoter, la symétrie axiale la retourne comme dans un miroir, et l’homothétie de rapport 2 l’agrandit.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "qcm",
+   "enonce": "Quelle unité convient pour mesurer un volume ?",
+   "choix": [
+    "cm³",
+    "cm",
+    "cm²",
+    "m²"
+   ],
+   "ok": 0,
+   "expl": "Un volume dépend de trois longueurs : son unité est une unité de longueur au cube, comme le cm³. Le cm mesure une longueur, le cm² et le m² mesurent des aires.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "num",
+   "enonce": "Calcule le volume du seau, arrondi au cm³.",
+   "valeur": 7854,
+   "unites": [
+    "cm³",
+    "cm3"
+   ],
+   "expl": "V = π × r² × h = π × 10² × 25 = π × 2 500 ≈ 7 854 cm³.",
+   "partie": "Partie B · Exercice 1",
+   "contexte": {
+    "titre": "Le seau de pop-corn",
+    "texte": "Un seau de pop-corn est un cylindre de rayon 10 cm et de hauteur 25 cm. Un cornet conique a le même rayon et la même hauteur. La calculatrice est autorisée, avec la touche π."
+   },
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "num",
+   "enonce": "Convertis le volume du seau en litres, arrondi au dixième (1 L = 1 000 cm³).",
+   "valeur": 7.9,
+   "unites": [
+    "L",
+    "l",
+    "litre",
+    "litres"
+   ],
+   "expl": "7 854 cm³ = 7 854 ÷ 1 000 = 7,854 L, soit 7,9 L au dixième.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "num",
+   "enonce": "Calcule le volume du cornet, arrondi au cm³.",
+   "valeur": 2618,
+   "unites": [
+    "cm³",
+    "cm3"
+   ],
+   "expl": "Le volume d’un cône est le tiers du volume du cylindre de même base et de même hauteur : V = (π × 10² × 25) ÷ 3 ≈ 7 854 ÷ 3 ≈ 2 618 cm³.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "qcm",
+   "enonce": "Le seau et le cornet ont le même rayon et la même hauteur. Que peut-on dire de leurs volumes ?",
+   "choix": [
+    "Le volume du seau est le double de celui du cornet",
+    "Le volume du cornet est le triple de celui du seau",
+    "Les deux volumes sont égaux",
+    "Le volume du seau est le triple de celui du cornet"
+   ],
+   "ok": 3,
+   "expl": "Le cône a un volume égal au tiers de celui du cylindre de même base et de même hauteur. Le seau (cylindre) contient donc 3 fois plus que le cornet. Les autres propositions inversent le rapport ou utilisent un mauvais coefficient.",
+   "pts": 1
+  },
+  {
+   "id": "c1",
+   "type": "num",
+   "enonce": "Calcule le volume du seau, arrondi au cm³.",
+   "valeur": 5089,
+   "unites": [
+    "cm³",
+    "cm3"
+   ],
+   "expl": "V = π × r² × h = π × 9² × 20 = π × 1 620 ≈ 5 089 cm³.",
+   "partie": "Partie C · Exercice 2",
+   "contexte": {
+    "titre": "Seau ou cornet ?",
+    "texte": "Au cinéma, le pop-corn est vendu en seau cylindrique à 8 € ou en cornet conique à 3 €. Les deux contenants ont un rayon de 9 cm et une hauteur de 20 cm. La calculatrice est autorisée, avec la touche π."
+   },
+   "pts": 1
+  },
+  {
+   "id": "c2",
+   "type": "qcm",
+   "enonce": "Quelle formule est la plus avantageuse, c’est-à-dire la moins chère au litre ?",
+   "choix": [
+    "Le cornet, car il coûte moins cher (3 € contre 8 €)",
+    "Le seau : environ 1,57 € le litre contre 1,77 € pour le cornet",
+    "Le cornet : environ 1,57 € le litre contre 1,77 € pour le seau",
+    "Les deux sont aussi avantageux : 0,50 € le litre"
+   ],
+   "ok": 1,
+   "expl": "Volume du seau ≈ 5,089 L et volume du cornet ≈ 1,696 L (le tiers). Prix au litre : seau 8 ÷ 5,089 ≈ 1,57 € ; cornet 3 ÷ 1,696 ≈ 1,77 €. Le seau est donc le moins cher au litre. Comparer seulement 3 € et 8 € est trompeur car les volumes sont différents.",
+   "pts": 1
+  },
+  {
+   "id": "d1",
+   "type": "num",
+   "enonce": "Calcule le périmètre de la figure tracée.",
+   "valeur": 300,
+   "unites": [
+    "pas"
+   ],
+   "expl": "Le lutin avance de 50 pas à chacune des 6 répétitions : 6 × 50 = 300 pas. La figure est un hexagone régulier (6 côtés égaux, 6 × 60° = 360°).",
+   "partie": "Partie D · Exercice 3",
+   "contexte": {
+    "titre": "Le programme du logo",
+    "texte": "Dans un jeu programmé avec Scratch, le lutin dessine le logo d’un tournoi avec le programme ci-dessous. Le lutin avance dans la direction où il regarde. À la fin du programme, la figure est fermée.",
+    "tableau": {
+     "entetes": [
+      "Étape",
+      "Instruction"
+     ],
+     "lignes": [
+      [
+       "1",
+       "quand ⚑ est cliqué"
+      ],
+      [
+       "2",
+       "stylo en position d’écriture"
+      ],
+      [
+       "3",
+       "répéter 6 fois : avancer de 50 pas, puis tourner de 60 degrés"
+      ]
+     ]
+    }
+   },
+   "pts": 1
+  },
+  {
+   "id": "d2",
+   "type": "qcm",
+   "enonce": "Quel programme trace un triangle équilatéral de côté 50 pas ?",
+   "choix": [
+    "répéter 3 fois : avancer de 50 pas, tourner de 60 degrés",
+    "répéter 3 fois : avancer de 50 pas, tourner de 120 degrés",
+    "répéter 6 fois : avancer de 50 pas, tourner de 120 degrés",
+    "répéter 3 fois : avancer de 150 pas, tourner de 60 degrés"
+   ],
+   "ok": 1,
+   "expl": "Un triangle a 3 côtés : on répète 3 fois. Pour fermer la figure, le lutin fait un tour complet en 3 rotations : 360° ÷ 3 = 120° à chaque coin. Avec 60° il ne se refermerait pas, avec 6 répétitions il dessinerait plus de côtés, et 150 pas donnerait un côté trois fois trop long.",
+   "pts": 1
+  },
+  {
+   "id": "d3",
+   "type": "num",
+   "enonce": "Le jeu agrandit la figure du programme par une homothétie de rapport 2. Quel est le nouveau périmètre ?",
+   "valeur": 600,
+   "unites": [
+    "pas"
+   ],
+   "expl": "Dans une homothétie de rapport 2, les longueurs sont multipliées par 2. Le périmètre est donc multiplié par 2 : 300 × 2 = 600 pas. (Attention : seules les aires sont multipliées par 2² = 4.)",
+   "pts": 1
+  },
+  {
+   "id": "d4",
+   "type": "qcm",
+   "enonce": "Dans le jeu, la position d’un vaisseau est donnée par (abscisse ; ordonnée), l’abscisse augmentant vers la droite. Le vaisseau est en (−100 ; 50). Il avance de 150 pas vers la droite (translation). Quelle est sa nouvelle position ?",
+   "choix": [
+    "(50 ; 50)",
+    "(−250 ; 50)",
+    "(−100 ; 200)",
+    "(50 ; 200)"
+   ],
+   "ok": 0,
+   "expl": "Aller vers la droite change seulement l’abscisse : −100 + 150 = 50. L’ordonnée ne change pas : elle reste 50. La position est (50 ; 50). (−250 ; 50) viendrait d’un déplacement vers la gauche, et les propositions avec 200 modifieraient l’ordonnée.",
+   "pts": 1
+  }
+ ]
+}

@@ -1,0 +1,331 @@
+{
+ "version": 2,
+ "id": "3pm-probabilites",
+ "titre": "Chapitre 7 · Probabilités",
+ "niveau": "3pm",
+ "chapitre": "proba",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "qcm",
+   "partie": "Partie A · Automatismes",
+   "enonce": "On lance un dé équilibré à 6 faces. Quelle est la probabilité d’obtenir 6 ?",
+   "choix": [
+    "1/6",
+    "6",
+    "1/2",
+    "1/3"
+   ],
+   "ok": 0,
+   "expl": "Il y a 6 issues possibles, toutes équiprobables, et une seule favorable (le 6). La probabilité est 1/6. Une probabilité n’est jamais supérieure à 1, donc « 6 » est impossible.",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "num",
+   "enonce": "On lance un dé équilibré à 6 faces. Quelle est la probabilité d’obtenir un nombre pair ?",
+   "valeur": 0.5,
+   "tol": 1e-06,
+   "unites": [],
+   "expl": "Les nombres pairs sont 2, 4 et 6 : 3 issues favorables sur 6. La probabilité est 3/6 = 1/2 = 0,5.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "num",
+   "enonce": "La probabilité d’un événement A est 0,2. Quelle est la probabilité de l’événement contraire (« non A ») ?",
+   "valeur": 0.8,
+   "tol": 1e-06,
+   "unites": [],
+   "expl": "Les événements A et « non A » se partagent toutes les issues : P(non A) = 1 − P(A) = 1 − 0,2 = 0,8.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "qcm",
+   "enonce": "On lance un dé à 6 faces. Obtenir 7 est un événement :",
+   "choix": [
+    "certain",
+    "impossible",
+    "très probable",
+    "de probabilité 1/7"
+   ],
+   "ok": 1,
+   "expl": "Aucune face du dé ne porte le numéro 7 : il n’y a aucune issue favorable. L’événement est impossible, sa probabilité est 0. Il n’est ni certain (probabilité 1) ni probable.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "num",
+   "enonce": "On lance deux pièces de monnaie. Combien y a-t-il de résultats possibles ?",
+   "valeur": 4,
+   "unites": [],
+   "expl": "On écrit toutes les issues : PP, PF, FP, FF (P pour pile, F pour face). Cela fait 2 × 2 = 4 résultats possibles.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "num",
+   "enonce": "Une expérience est répétée 120 fois et réussit 30 fois. Quelle est la fréquence de réussite ?",
+   "valeur": 0.25,
+   "tol": 1e-06,
+   "unites": [],
+   "expl": "Fréquence = nombre de réussites ÷ nombre d’essais = 30 ÷ 120 = 0,25.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "qcm",
+   "enonce": "Laquelle de ces valeurs peut être une probabilité ?",
+   "choix": [
+    "1,3",
+    "− 0,2",
+    "150 %",
+    "0,75"
+   ],
+   "ok": 3,
+   "expl": "Une probabilité est toujours comprise entre 0 et 1 (entre 0 % et 100 %). 0,75 convient. 1,3 et 150 % (= 1,5) dépassent 1 ; − 0,2 est négatif.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "num",
+   "enonce": "Un sac contient 3 billes rouges et 7 billes bleues, indiscernables au toucher. On tire une bille au hasard. Quelle est la probabilité de tirer une bille rouge ?",
+   "valeur": 0.3,
+   "tol": 1e-06,
+   "unites": [],
+   "expl": "Il y a 3 + 7 = 10 billes, toutes avec la même chance d’être tirées. 3 sont rouges : la probabilité est 3/10 = 0,3.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "qcm",
+   "enonce": "La somme des probabilités de toutes les issues d’une expérience aléatoire est égale à :",
+   "choix": [
+    "1",
+    "0",
+    "2",
+    "0,5"
+   ],
+   "ok": 0,
+   "expl": "Toutes les issues possibles forment l’ensemble de l’expérience : on est sûr que l’une d’elles se réalise. La somme de leurs probabilités vaut donc 1 (par exemple pour un dé : 6 × 1/6 = 1).",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "qcm",
+   "enonce": "On tire au hasard une carte parmi 8 cartes numérotées de 1 à 8. Quelle est la probabilité d’obtenir un multiple de 3 ?",
+   "choix": [
+    "2/3",
+    "1/4",
+    "3/8",
+    "1/8"
+   ],
+   "ok": 1,
+   "expl": "Les multiples de 3 entre 1 et 8 sont 3 et 6 : 2 issues favorables sur 8. La probabilité est 2/8 = 1/4. 1/8 ne compte qu’une carte et 3/8 compterait un multiple de trop.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "num",
+   "partie": "Partie B · Exercice 1",
+   "contexte": {
+    "titre": "Le dé à 20 faces",
+    "texte": "Dans une partie de jeu de rôle, on lance un dé équilibré à 20 faces, numérotées de 1 à 20."
+   },
+   "enonce": "Calcule la probabilité d’obtenir 20.",
+   "valeur": 0.05,
+   "tol": 1e-06,
+   "unites": [],
+   "expl": "Le dé est équilibré : les 20 faces ont la même probabilité. Une seule face porte 20 : la probabilité est 1/20 = 0,05.",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "num",
+   "enonce": "Calcule la probabilité d’obtenir 16 ou plus.",
+   "valeur": 0.25,
+   "tol": 1e-06,
+   "unites": [],
+   "expl": "Les résultats « 16 ou plus » sont 16, 17, 18, 19 et 20 : 5 issues favorables sur 20. La probabilité est 5/20 = 1/4 = 0,25.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "num",
+   "enonce": "Calcule la probabilité d’obtenir un nombre strictement inférieur à 16.",
+   "valeur": 0.75,
+   "tol": 1e-06,
+   "unites": [],
+   "expl": "Les nombres strictement inférieurs à 16 sont 1, 2, …, 15 : 15 issues sur 20, soit 15/20 = 3/4 = 0,75. On peut aussi utiliser l’événement contraire de « 16 ou plus » : 1 − 0,25 = 0,75.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "qcm",
+   "enonce": "Lina dit : « Le 20 sort plus souvent que les autres nombres, car c’est la réussite critique. » A-t-elle raison ? Choisis la bonne réponse.",
+   "choix": [
+    "Oui : la réussite critique est la face la plus importante, donc elle sort plus souvent",
+    "Non : le dé est équilibré, donc chaque face a la même probabilité, 1/20",
+    "Oui : 20 est le plus grand nombre du dé",
+    "Non : le 20 sort plus rarement car c’est le plus grand nombre"
+   ],
+   "ok": 1,
+   "expl": "Un dé équilibré donne à chaque face la même probabilité, 1/20. Le nom « réussite critique » ne change rien aux chances de sortie. Le 20 ne sort ni plus ni moins souvent que les autres faces.",
+   "pts": 1
+  },
+  {
+   "id": "b5",
+   "type": "num",
+   "enonce": "Sur 1 000 lancers simulés, le 20 est sorti 47 fois. Calcule la fréquence de sortie du 20, écrite sous forme décimale.",
+   "valeur": 0.047,
+   "tol": 1e-06,
+   "unites": [],
+   "expl": "Fréquence = 47 ÷ 1 000 = 0,047. Elle est proche de la probabilité théorique 0,05 : c’est cohérent.",
+   "pts": 1
+  },
+  {
+   "id": "c1",
+   "type": "num",
+   "partie": "Partie C · Exercice 2",
+   "contexte": {
+    "titre": "Deux dés de plateau",
+    "texte": "On lance deux dés équilibrés à 6 faces et on additionne les deux nombres obtenus. Voici le tableau des sommes (premier dé en ligne, second dé en colonne).",
+    "tableau": {
+     "entetes": [
+      "+",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "lignes": [
+      [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7"
+      ],
+      [
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
+      ],
+      [
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9"
+      ],
+      [
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10"
+      ],
+      [
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11"
+      ],
+      [
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12"
+      ]
+     ]
+    }
+   },
+   "enonce": "Combien y a-t-il d’issues possibles (couples de deux nombres) quand on lance les deux dés ?",
+   "valeur": 36,
+   "unites": [],
+   "expl": "Chaque dé a 6 résultats possibles. Le tableau a 6 lignes et 6 colonnes : 6 × 6 = 36 issues, toutes équiprobables.",
+   "pts": 1
+  },
+  {
+   "id": "c2",
+   "type": "qcm",
+   "enonce": "Quelle est la probabilité d’obtenir une somme égale à 10 ?",
+   "choix": [
+    "3/12",
+    "1/36",
+    "10/36",
+    "1/12"
+   ],
+   "ok": 3,
+   "expl": "Les couples de somme 10 sont (4 ; 6), (5 ; 5) et (6 ; 4) : 3 issues favorables sur 36. La probabilité est 3/36 = 1/12. 3/12 oublie que l’univers compte 36 issues ; 1/36 ne compte qu’un seul couple.",
+   "pts": 1
+  },
+  {
+   "id": "c3",
+   "type": "qcm",
+   "enonce": "Quelle est la probabilité d’obtenir un double (deux nombres identiques) ?",
+   "choix": [
+    "1/36",
+    "1/12",
+    "1/6",
+    "1/2"
+   ],
+   "ok": 2,
+   "expl": "Les doubles sont (1 ; 1), (2 ; 2), (3 ; 3), (4 ; 4), (5 ; 5) et (6 ; 6) : 6 issues sur 36. La probabilité est 6/36 = 1/6. 1/36 ne compte qu’un seul double.",
+   "pts": 1
+  },
+  {
+   "id": "c4",
+   "type": "qcm",
+   "enonce": "Quelle est la probabilité d’obtenir au moins un 6 (un 6 sur le premier dé, ou sur le second, ou sur les deux) ?",
+   "choix": [
+    "11/36",
+    "12/36",
+    "6/36",
+    "1/36"
+   ],
+   "ok": 0,
+   "expl": "Il y a 6 couples avec un 6 sur le premier dé et 6 couples avec un 6 sur le second, mais le couple (6 ; 6) est compté deux fois : 6 + 6 − 1 = 11 issues favorables sur 36. La probabilité est 11/36. 12/36 compte (6 ; 6) deux fois.",
+   "pts": 1
+  },
+  {
+   "id": "c5",
+   "type": "qcm",
+   "enonce": "On simule ces lancers avec un programme. Que faut-il faire pour que les fréquences observées se rapprochent des probabilités ?",
+   "choix": [
+    "Lancer les dés moins souvent",
+    "Augmenter le nombre de lancers simulés",
+    "Utiliser des dés truqués",
+    "Ne regarder que les premiers lancers"
+   ],
+   "ok": 1,
+   "expl": "Plus on répète l’expérience, plus les fréquences observées se rapprochent des probabilités. Avec peu de lancers, la fréquence peut être très éloignée (par exemple 0,6 au début d’une simulation). Un dé truqué changerait les probabilités elles-mêmes.",
+   "pts": 1
+  }
+ ]
+}

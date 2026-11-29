@@ -1,0 +1,42 @@
+[
+ {
+  "fichier": "3pm-diviseurs.json",
+  "titre": "3PM · Chapitre 1 · Nombres entiers et arithmétique"
+ },
+ {
+  "fichier": "3pm-fractions-puissances.json",
+  "titre": "3PM · Chapitre 2 · Fractions, puissances et écriture scientifique"
+ },
+ {
+  "fichier": "3pm-calcul-litteral.json",
+  "titre": "3PM · Chapitre 3 · Calcul littéral et équations"
+ },
+ {
+  "fichier": "3pm-proportionnalite.json",
+  "titre": "3PM · Chapitre 4 · Proportionnalité, pourcentages et grandeurs composées"
+ },
+ {
+  "fichier": "3pm-fonctions.json",
+  "titre": "3PM · Chapitre 5 · Fonctions linéaires et affines"
+ },
+ {
+  "fichier": "3pm-statistiques.json",
+  "titre": "3PM · Chapitre 6 · Statistiques"
+ },
+ {
+  "fichier": "3pm-probabilites.json",
+  "titre": "3PM · Chapitre 7 · Probabilités"
+ },
+ {
+  "fichier": "3pm-pythagore-trigo.json",
+  "titre": "3PM · Chapitre 8 · Pythagore et trigonométrie"
+ },
+ {
+  "fichier": "3pm-echelles-thales.json",
+  "titre": "3PM · Chapitre 9 · Échelles, agrandissements et Thalès"
+ },
+ {
+  "fichier": "3pm-espace-transformations.json",
+  "titre": "3PM · Chapitre 10 · Espace, transformations et programmes"
+ }
+]

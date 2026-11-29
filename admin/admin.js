@@ -350,10 +350,19 @@
   function vueEvaluations(zone) {
     const msg = el("div", {});
     const fichier = el("input", { type: "file", accept: "application/json,.json", id: "f-eval", class: "champ" });
+    /* Évaluations du site : la liste vient de contenus/index.json (un bouton par chapitre) ; publier à nouveau met à jour le contenu sans toucher aux copies */
+    const listeSite = el("div", { class: "liste-site" }, el("p", { class: "doux" }, "Chargement de la liste…"));
+    (async () => {
+      try {
+        const index = await (await fetch("../contenus/index.json", { cache: "no-store" })).json();
+        remplir(listeSite, el("p", { class: "doux" }, "Évaluations du site (cliquer pour publier ou mettre à jour le contenu) :"),
+          index.map(it => el("p", {}, el("button", { class: "btn marque", type: "button", onclick: async () => {
+            msg.textContent = ""; try { const j = await (await fetch("../contenus/" + encodeURIComponent(it.fichier), { cache: "no-store" })).json(); const r = await api("eval_admin_publier", { p_contenu: j }); flash = "Publiée : " + it.titre + " (" + r.nb + " questions)."; principal(); } catch (e) { signaler(msg, e); } } }, "Publier « " + it.titre + " »"))));
+      } catch (e) { remplir(listeSite, el("p", { class: "doux" }, "Liste des évaluations du site indisponible : utilise le fichier ci-dessous.")); }
+    })();
     zone.append(el("div", { class: "carte accent" }, el("h2", {}, "Publier une évaluation"),
       el("p", { class: "doux" }, "La correction (bonnes réponses, explications) est enregistrée sur le serveur ; elle n’est jamais envoyée à l’élève avant qu’il rende sa copie."),
-      el("p", {}, el("button", { class: "btn marque", type: "button", onclick: async () => {
-        msg.textContent = ""; try { const j = await (await fetch("../contenus/3pm-diviseurs.json", { cache: "no-store" })).json(); const r = await api("eval_admin_publier", { p_contenu: j }); flash = "Publiée : " + r.nb + " questions."; principal(); } catch (e) { signaler(msg, e); } } }, "Publier « 3PM · Chapitre 1 » (fichier du site)")),
+      listeSite,
       el("label", { class: "etiq", for: "f-eval" }, "Ou publier un autre fichier d’évaluation (.json)"), fichier,
       el("p", {}, el("button", { class: "btn clair", type: "button", onclick: async () => {
         msg.textContent = ""; const f = fichier.files[0]; if (!f) { msg.append(message("Choisis d’abord un fichier.")); return; }

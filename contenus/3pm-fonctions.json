@@ -1,0 +1,295 @@
+{
+ "version": 2,
+ "id": "3pm-fonctions",
+ "titre": "Chapitre 5 · Fonctions linéaires et affines",
+ "niveau": "3pm",
+ "chapitre": "fonction",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "num",
+   "partie": "Partie A · Automatismes",
+   "enonce": "La fonction f est définie par f(x) = 2x + 3. Calcule f(4).",
+   "valeur": 11,
+   "unites": [],
+   "expl": "On remplace x par 4 : f(4) = 2 × 4 + 3 = 8 + 3 = 11.",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "qcm",
+   "enonce": "On sait que f(5) = 12. Quelle phrase est vraie ?",
+   "choix": [
+    "12 est l’image de 5",
+    "5 est l’image de 12",
+    "12 est un antécédent de 5",
+    "f(12) = 5"
+   ],
+   "ok": 0,
+   "expl": "f(5) = 12 veut dire que la fonction f envoie 5 sur 12 : 12 est l’image de 5 (et 5 est un antécédent de 12). Les propositions « 5 est l’image de 12 » et « 12 est un antécédent de 5 » inversent les rôles. On ne peut rien dire de f(12) avec cette seule information.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "qcm",
+   "enonce": "Quelle fonction est linéaire ?",
+   "choix": [
+    "f(x) = 3x + 1",
+    "f(x) = x²",
+    "f(x) = 3x",
+    "f(x) = x + 3"
+   ],
+   "ok": 2,
+   "expl": "Une fonction linéaire s’écrit f(x) = ax, sans terme constant. f(x) = 3x convient (a = 3). 3x + 1 et x + 3 sont affines mais pas linéaires (il y a un « + nombre »). x² contient un carré : elle n’est ni linéaire ni affine.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "num",
+   "enonce": "La fonction f est définie par f(x) = 5x. Quel est l’antécédent de 35 par f ?",
+   "valeur": 7,
+   "unites": [],
+   "expl": "On cherche x tel que 5x = 35. Donc x = 35 ÷ 5 = 7. Vérification : f(7) = 5 × 7 = 35.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "num",
+   "enonce": "Quelle est l’ordonnée à l’origine de la fonction f définie par f(x) = 4x − 2 ?",
+   "valeur": -2,
+   "unites": [],
+   "expl": "L’ordonnée à l’origine est f(0), le nombre qui n’est pas multiplié par x : f(0) = 4 × 0 − 2 = −2.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "qcm",
+   "enonce": "La représentation graphique d’une fonction linéaire est une droite qui passe toujours par :",
+   "choix": [
+    "le point (1 ; 1)",
+    "le point (0 ; 1)",
+    "le point (1 ; 0)",
+    "l’origine du repère, le point (0 ; 0)"
+   ],
+   "ok": 3,
+   "expl": "Pour f(x) = ax, on a f(0) = a × 0 = 0 : le point (0 ; 0) est toujours sur la droite. Les autres points ne conviennent que pour certaines valeurs de a (par exemple (1 ; 1) seulement si a = 1).",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "qcm",
+   "enonce": "La fonction g est définie par g(x) = 10 − 3x. Combien vaut g(−2) ?",
+   "choix": [
+    "4",
+    "16",
+    "−16",
+    "−4"
+   ],
+   "ok": 1,
+   "expl": "On remplace x par −2 : g(−2) = 10 − 3 × (−2) = 10 + 6 = 16. Le produit de deux nombres négatifs est positif. 4 correspond à g(2) ; −16 et −4 viennent d’erreurs de signe.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "qcm",
+   "enonce": "Pour la fonction affine f(x) = −2x + 5, quand x augmente de 1, f(x) :",
+   "choix": [
+    "augmente de 2",
+    "augmente de 5",
+    "diminue de 2",
+    "diminue de 5"
+   ],
+   "ok": 2,
+   "expl": "Le coefficient devant x est −2 : chaque fois que x augmente de 1, f(x) varie de −2, donc diminue de 2. Exemple : f(1) = 3 et f(2) = 1. Le nombre 5 est l’ordonnée à l’origine, il ne dit pas comment f varie.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "num",
+   "enonce": "f est une fonction linéaire telle que f(3) = 12. Calcule f(5).",
+   "valeur": 20,
+   "unites": [],
+   "expl": "f(x) = ax. Comme f(3) = 12, on a 3a = 12, donc a = 12 ÷ 3 = 4. Alors f(5) = 4 × 5 = 20.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "qcm",
+   "enonce": "La fonction f est définie par f(x) = 3x + 1. Quel point appartient à sa représentation graphique ?",
+   "choix": [
+    "(2 ; 6)",
+    "(2 ; 7)",
+    "(1 ; 3)",
+    "(3 ; 9)"
+   ],
+   "ok": 1,
+   "expl": "Un point (x ; y) est sur la courbe si y = f(x). f(2) = 3 × 2 + 1 = 7, donc (2 ; 7) convient. f(1) = 4 (pas 3) et f(3) = 10 (pas 9) ; (2 ; 6) oublie le « + 1 ».",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "num",
+   "partie": "Partie B · Exercice 1",
+   "contexte": {
+    "titre": "Le saut du personnage",
+    "texte": "Dans un jeu vidéo, la hauteur d’un saut, en cases, est donnée par h(t) = 4t − 0,5t², où t est le temps écoulé en dixièmes de seconde. Voici quelques valeurs.",
+    "tableau": {
+     "entetes": [
+      "t",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "lignes": [
+      [
+       "h(t)",
+       "0",
+       "3,5",
+       "6",
+       "7,5",
+       "8",
+       "7,5",
+       "6",
+       "3,5",
+       "0"
+      ]
+     ]
+    }
+   },
+   "enonce": "D’après le tableau, quelle est l’image de 2 par h ?",
+   "valeur": 6,
+   "unites": [],
+   "expl": "L’image de 2 est h(2). Dans le tableau, sous t = 2, on lit 6. Vérification : h(2) = 4 × 2 − 0,5 × 2² = 8 − 2 = 6.",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "qcm",
+   "enonce": "D’après le tableau, quels sont les antécédents de 7,5 par h ?",
+   "choix": [
+    "2 et 6",
+    "3 et 5",
+    "4 seulement",
+    "7,5"
+   ],
+   "ok": 1,
+   "expl": "Un antécédent de 7,5 est une valeur de t pour laquelle h(t) = 7,5. Dans le tableau, 7,5 apparaît sous t = 3 et sous t = 5. « 2 et 6 » sont les antécédents de 6 ; 4 est l’antécédent de 8.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "num",
+   "enonce": "Calcule h(1,5).",
+   "valeur": 4.875,
+   "tol": 0.0001,
+   "unites": [],
+   "expl": "On remplace t par 1,5 : h(1,5) = 4 × 1,5 − 0,5 × 1,5² = 6 − 0,5 × 2,25 = 6 − 1,125 = 4,875.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "qcm",
+   "enonce": "La fonction h est-elle affine ? Choisis la bonne justification.",
+   "choix": [
+    "Non : h(t) contient t², ce n’est pas de la forme at + b, et sa représentation n’est pas une droite",
+    "Oui : h(t) contient un terme en t, donc h est affine",
+    "Oui : h(0) = 0, donc sa représentation passe par l’origine",
+    "Non : h prend des valeurs décimales comme 3,5"
+   ],
+   "ok": 0,
+   "expl": "Une fonction affine s’écrit at + b. Ici h(t) = 4t − 0,5t² contient un terme en t², donc h n’est pas affine : sa représentation n’est pas une droite. Dans le tableau, h augmente de 3,5 puis de 2,5, de 1,5… : la variation n’est pas constante. Passer par l’origine ne suffit pas, et une fonction affine peut très bien avoir des valeurs décimales.",
+   "pts": 1
+  },
+  {
+   "id": "b5",
+   "type": "qcm",
+   "enonce": "D’après le tableau, quelle est la hauteur maximale du saut, et à quel instant est-elle atteinte ?",
+   "choix": [
+    "8 cases, pour t = 0",
+    "7,5 cases, pour t = 3",
+    "4 cases, pour t = 8",
+    "8 cases, pour t = 4"
+   ],
+   "ok": 3,
+   "expl": "La plus grande valeur de la ligne h(t) est 8, lue sous t = 4 : la hauteur maximale est 8 cases à t = 4 (soit 0,4 s). 7,5 est atteinte en t = 3 mais n’est pas le maximum ; en t = 0 et t = 8 le personnage est au sol (0 case).",
+   "pts": 1
+  },
+  {
+   "id": "c1",
+   "type": "num",
+   "partie": "Partie C · Exercice 2",
+   "contexte": {
+    "titre": "Deux formules de cinéma",
+    "texte": "Sans carte, une séance de cinéma coûte 11 € : le prix de x séances est f(x) = 11x. Avec une carte à 30 €, la séance coûte 5 € : le prix de x séances est g(x) = 5x + 30."
+   },
+   "enonce": "Avec la carte, calcule le prix de 4 séances.",
+   "valeur": 50,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "On calcule g(4) = 5 × 4 + 30 = 20 + 30 = 50. Avec la carte, 4 séances coûtent 50 €.",
+   "pts": 1
+  },
+  {
+   "id": "c2",
+   "type": "qcm",
+   "enonce": "Laquelle de ces deux fonctions est linéaire ? Choisis la bonne justification.",
+   "choix": [
+    "g, car g(x) = 5x + 30 est de la forme ax",
+    "f, car f(x) = 11x est de la forme ax",
+    "f, car 11 est plus grand que 5",
+    "g, car 30 est positif"
+   ],
+   "ok": 1,
+   "expl": "Une fonction linéaire est de la forme ax, sans terme constant. f(x) = 11x convient. g(x) = 5x + 30 a un terme constant (30) : elle est affine mais pas linéaire. Comparer 11 et 5 ou regarder le signe de 30 ne prouve rien.",
+   "pts": 1
+  },
+  {
+   "id": "c3",
+   "type": "num",
+   "enonce": "Résous l’équation 11x = 5x + 30. Quelle est la valeur de x ?",
+   "valeur": 5,
+   "unites": [],
+   "expl": "On regroupe les x : 11x − 5x = 30, donc 6x = 30 et x = 30 ÷ 6 = 5. Vérification : 11 × 5 = 55 et 5 × 5 + 30 = 55.",
+   "pts": 1
+  },
+  {
+   "id": "c4",
+   "type": "num",
+   "enonce": "Lina veut payer le moins cher possible. À partir de combien de séances par mois la carte coûte-t-elle strictement moins cher que la formule sans carte ?",
+   "valeur": 6,
+   "unites": [
+    "séance",
+    "séances"
+   ],
+   "expl": "Pour 5 séances, les deux formules coûtent 55 €. Pour 6 séances : sans carte 11 × 6 = 66 € ; avec la carte 5 × 6 + 30 = 60 €. La carte devient moins chère dès 6 séances.",
+   "pts": 1
+  },
+  {
+   "id": "c5",
+   "type": "num",
+   "enonce": "Avec la carte, un spectateur a payé 85 € dans le mois. Combien de séances a-t-il vues ?",
+   "valeur": 11,
+   "unites": [
+    "séance",
+    "séances"
+   ],
+   "expl": "On cherche x tel que g(x) = 85, c’est-à-dire 5x + 30 = 85. On enlève 30 : 5x = 55, puis x = 55 ÷ 5 = 11. Il a vu 11 séances.",
+   "pts": 1
+  }
+ ]
+}
