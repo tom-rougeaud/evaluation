@@ -173,7 +173,7 @@
     const zone = el("textarea", { class: "champ", id: "imp-" + c.id, rows: "5", autocomplete: "off", spellcheck: "false", placeholder: "DUPONT Léa\nMARTIN;Sam Louis" });
     const lignes = c.eleves.map(e => ligneEleve(e));
     return el("details", { class: "carte", open: etat.classes.length === 1 }, el("summary", {}, el("b", {}, c.nom + " · " + c.eleves.length + " élève(s)")),
-      el("h3", {}, "Ajouter des élèves"), el("p", { class: "doux" }, "Une ligne par élève : « NOM Prénom » (nom en un seul mot) ou « NOM;Prénom ». 80 élèves au plus à la fois."),
+      el("h3", {}, "Ajouter des élèves"), el("p", { class: "doux" }, "Colle l’export CSV de Pronote tel quel : seuls le NOM et le prénom de chaque élève sont gardés (les professeur(e)s « M. / Mme » et les autres colonnes sont ignorés). Sinon : une ligne « NOM Prénom » ou « NOM;Prénom ». 80 élèves au plus à la fois."),
       el("label", { class: "etiq", for: "imp-" + c.id }, "Liste de classe"), zone,
       el("p", {}, el("button", { class: "btn marque", type: "button", onclick: async () => {
         zoneMsg.textContent = ""; const liste = analyserListe(zone.value);
@@ -185,11 +185,27 @@
         try { await api("eval_admin_classe_supprimer", { p_classe: c.id }); principal(); } catch (e) { signaler(zoneMsg, e); } } }, "Supprimer la classe")));
   }
   /* Lit la liste collée : « NOM;Prénom », « NOM, Prénom », tabulation ou « NOM Prénom » */
+  /* Export Pronote : une ligne = « NOM Prénom » entre guillemets, puis des colonnes inutiles ; les « M./Mme … » sont des professeur(e)s (ignoré(e)s) */
+  const CIVILITES = /^(m\.?|mr\.?|mme\.?|mlle\.?|monsieur|madame)\s/i;
+  function nomPronote(champ) {
+    const t = champ.trim().split(/\s+/);
+    if (t.length < 2 || CIVILITES.test(champ.trim() + " ")) return null;
+    const maj = x => /\p{L}/u.test(x) && x === x.toUpperCase();   /* mot tout en majuscules = partie du NOM */
+    let i = 0; while (i < t.length - 1 && maj(t[i])) i++;
+    if (i === 0) return null;                                      /* pas de NOM en majuscules : en-tête ou autre champ */
+    return { nom: t.slice(0, i).join(" "), prenom: t.slice(i).join(" ") };
+  }
+  /* Lit la liste collée : export Pronote (1er champ entre guillemets de chaque ligne) ou lignes « NOM Prénom » / « NOM;Prénom » */
   function analyserListe(texte) {
-    return texte.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => {
-      let p; if (/[;\t]/.test(l)) p = l.split(/[;\t]/); else { const i = l.indexOf(" "); p = i < 0 ? [l, ""] : [l.slice(0, i), l.slice(i + 1)]; }
-      return { nom: (p[0] || "").trim(), prenom: (p.slice(1).join(" ") || "").trim() };
-    }).filter(x => x.nom && x.prenom);
+    const vus = new Set(), sortie = [];
+    texte.split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(l => {
+      let x;
+      if (l.charAt(0) === '"') { const m = l.match(/^"([^"]*)"/); x = m ? nomPronote(m[1]) : null; }
+      else { let p; if (/[;\t]/.test(l)) p = l.split(/[;\t]/); else { const i = l.indexOf(" "); p = i < 0 ? [l, ""] : [l.slice(0, i), l.slice(i + 1)]; }
+        x = { nom: (p[0] || "").trim(), prenom: (p.slice(1).join(" ") || "").trim() }; }
+      if (x && x.nom && x.prenom) { const k = x.nom + "|" + x.prenom; if (!vus.has(k)) { vus.add(k); sortie.push(x); } }
+    });
+    return sortie;
   }
   /* Ligne d’un élève : différenciation pédagogique (temps majoré, taille du texte, sorties tolérées) */
   function ligneEleve(e) {

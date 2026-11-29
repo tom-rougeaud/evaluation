@@ -7,7 +7,7 @@
 
 /* ===== SECTION : Constantes ===== */
 /* Nom du cache : à changer à chaque mise à jour, sinon les anciens fichiers restent servis */
-const NOM_CACHE = "evaluation-v2.0.0";
+const NOM_CACHE = "evaluation-v2.0.1";
 /* Fichiers gardés pour le mode hors ligne (chemins relatifs : l’appli vit dans un sous-dossier GitHub Pages) */
 const FICHIERS = [
   "./", "index.html", "accueil.js", "commun.js", "config.js", "style.css", "manifest.webmanifest",
