@@ -1,5 +1,5 @@
 /* ============================================================
-   Projet : Évaluations (espace élève)  ·  Version : 2.1.0  ·  Date : 29/11/2026
+   Projet : Évaluations (espace élève)  ·  Version : 2.2.0  ·  Date : 29/11/2026
    Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
    Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
    Déroulé : code personnel → liste → information (RGPD) → épreuve → correction détaillée.
@@ -40,12 +40,22 @@
   /* ===== SECTION : Connexion par code personnel ===== */
   function ecranConnexion(msg) {
     appliquerTaille(100);
-    const champ = el("input", { class: "champ", id: "code", type: "text", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", maxlength: "14", "aria-describedby": "aide-code" });
+    /* Code en deux champs de 5 caractères séparés par un tiret : majuscules automatiques, caractères autres que lettres et chiffres retirés */
+    const attrs = (id, etiq) => ({ class: "champ champ-code", id, type: "text", autocomplete: "off", autocapitalize: "characters", autocorrect: "off", spellcheck: "false", maxlength: "5", size: "5", "aria-label": etiq, "aria-describedby": "aide-code" });
+    const gauche = el("input", attrs("code-a", "Code personnel : 5 premiers caractères (à gauche du tiret)"));
+    const droite = el("input", attrs("code-b", "Code personnel : 5 derniers caractères (à droite du tiret)"));
+    const nettoyer = t => t.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const repartir = t => { const v = nettoyer(t); gauche.value = v.slice(0, 5); droite.value = v.slice(5, 10); (v.length >= 5 ? droite : gauche).focus(); };
+    gauche.addEventListener("input", () => { const v = nettoyer(gauche.value); if (v.length > 5) repartir(v); else { gauche.value = v; if (v.length === 5) droite.focus(); } });
+    droite.addEventListener("input", () => { droite.value = nettoyer(droite.value).slice(0, 5); });
+    [gauche, droite].forEach(c => c.addEventListener("paste", ev => { ev.preventDefault(); const t = (ev.clipboardData && ev.clipboardData.getData("text")) || ""; repartir(c === droite ? gauche.value + t : t); }));
+    droite.addEventListener("keydown", ev => { if (ev.key === "Backspace" && !droite.value) { ev.preventDefault(); gauche.focus(); } });
+    const champ = { get value() { return gauche.value + "-" + droite.value; } };   /* valeur envoyée : « XXXXX-XXXXX » (le serveur ignore la casse et le tiret) */
     const zone = el("div", {});
     const bouton = el("button", { class: "btn marque", type: "submit" }, "Me connecter");
     const retenir = el("input", { type: "checkbox", id: "retenir" }); retenir.checked = true;
-    const form = el("form", {}, el("label", { class: "etiq", for: "code" }, "Mon code personnel"), champ,
-      el("p", { class: "doux", id: "aide-code" }, "C’est le code donné par ton professeur(e) (10 caractères, par exemple 5XJPH-NGDAH). Tu n’as pas besoin de taper ton nom."),
+    const form = el("form", {}, el("label", { class: "etiq", for: "code-a" }, "Mon code personnel"), el("div", { class: "code-duo" }, gauche, el("span", { class: "tiret", "aria-hidden": "true" }, "–"), droite),
+      el("p", { class: "doux", id: "aide-code" }, "C’est le code donné par ton professeur(e) : 5 caractères à gauche, 5 à droite. Majuscules ou minuscules, peu importe. Il n’y a jamais la lettre O, le chiffre zéro, la lettre I, le chiffre 1 ni la lettre L. Tu n’as pas besoin de taper ton nom."),
       el("p", { class: "doux" }, "Conseil : recopie ton code à la fin de ton cahier de maths ET dans l’appli Notes de ton téléphone. Si tu changes de téléphone, tu en auras besoin."),
       el("p", {}, el("label", { for: "retenir" }, retenir, " Retenir mon code sur cet appareil (à décocher sur un ordinateur partagé)")),
       el("p", {}, bouton));

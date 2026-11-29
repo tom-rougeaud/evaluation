@@ -118,6 +118,11 @@ table.res th { background: var(--tt); font-size: .85rem; }
 .grille { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 code.code-eleve { font-family: ui-monospace, Consolas, monospace; font-weight: 700; letter-spacing: .08em; }
 
+/* ===== SECTION : Saisie du code en deux champs ===== */
+.code-duo { display: flex; align-items: center; gap: 10px; margin: 6px 0 10px; }
+.code-duo .tiret { font-size: 1.6rem; font-weight: 800; color: #1D5FC2; }
+.champ-code { font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-weight: 700; font-size: 1.35rem; letter-spacing: 0.18em; text-transform: uppercase; text-align: center; width: 7.6ch; min-width: 0; flex: 1 1 0; max-width: 11ch; }
+
 /* ===== SECTION : Impression (liste des codes) ===== */
 @media print {
   body { background: #fff; }
