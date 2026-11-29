@@ -26,3 +26,8 @@
 `index.html` (accueil) · `eleve/` · `admin/` · `contenus/3pm-diviseurs.json` (contenu, publié vers la base) · `commun.js` · `style.css` · `polices/` · `sw.js` · `supabase/`.
 
 Tom Rougeaud · Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic) · licence CC BY-NC 4.0.
+
+## Tags NFC (une carte par chapitre)
+- Évaluation : écrire sur le tag l’adresse `https://tom-rougeaud.github.io/evaluation/eleve/#IDENTIFIANT` où IDENTIFIANT est l’identifiant de l’évaluation (champ `id` du fichier JSON, ex. `3pm-diviseurs`). Le # n’est jamais envoyé au serveur.
+- L’élève arrive directement sur cette évaluation (code demandé une seule fois par appareil si « Retenir mon code » reste coché).
+- Si l’évaluation n’est pas affectée à sa classe ou pas ouverte, un message l’explique et la liste de ses évaluations s’affiche.

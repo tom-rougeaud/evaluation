@@ -1,5 +1,5 @@
 /* ============================================================
-   Projet : Évaluations (espace élève)  ·  Version : 2.0.0  ·  Date : 29/11/2026
+   Projet : Évaluations (espace élève)  ·  Version : 2.1.0  ·  Date : 29/11/2026
    Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
    Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
    Déroulé : code personnel → liste → information (RGPD) → épreuve → correction détaillée.
@@ -10,6 +10,7 @@
   const { el, remplir, lire, ecrire, retirer, appel } = window.Commun;
 
   /* ===== SECTION : Constantes ===== */
+  const CLE_CODE = "code";                /* code personnel retenu sur CET appareil (stockage local, facultatif) */
   const CLE_SESSION = "session";          /* jeton de connexion (stockage d’onglet, effacé à la fermeture) */
   const DUREE_MINI_SORTIE_MS = 400;       /* ms : en dessous, ce n’est pas une vraie sortie */
   const DELAI_SAUVEGARDE_MS = 1500;       /* ms : enregistrement après la dernière frappe */
@@ -17,6 +18,9 @@
   const app = document.getElementById("app");
 
   /* ===== SECTION : État ===== */
+  /* Adresse du tag NFC : …/eleve/#identifiant-de-l-evaluation → l’élève arrive directement sur cette évaluation (le # n’est jamais envoyé au serveur) */
+  let cible = decodeURIComponent((location.hash || "").slice(1)).trim();
+  if (!/^[A-Za-z0-9_-]{1,60}$/.test(cible)) cible = "";
   let jeton = lire(CLE_SESSION, true);    /* jeton signé par le serveur */
   let vue = null;                         /* { eleve, evaluations } */
   let ep = null;                          /* épreuve en cours (voir demarrer) */
@@ -39,26 +43,58 @@
     const champ = el("input", { class: "champ", id: "code", type: "text", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", maxlength: "14", "aria-describedby": "aide-code" });
     const zone = el("div", {});
     const bouton = el("button", { class: "btn marque", type: "submit" }, "Me connecter");
+    const retenir = el("input", { type: "checkbox", id: "retenir" }); retenir.checked = true;
     const form = el("form", {}, el("label", { class: "etiq", for: "code" }, "Mon code personnel"), champ,
       el("p", { class: "doux", id: "aide-code" }, "C’est le code donné par ton professeur(e) (10 caractères, par exemple 5XJPH-NGDAH). Tu n’as pas besoin de taper ton nom."),
+      el("p", { class: "doux" }, "Conseil : recopie ton code à la fin de ton cahier de maths ET dans l’appli Notes de ton téléphone. Si tu changes de téléphone, tu en auras besoin."),
+      el("p", {}, el("label", { for: "retenir" }, retenir, " Retenir mon code sur cet appareil (à décocher sur un ordinateur partagé)")),
       el("p", {}, bouton));
     form.addEventListener("submit", async ev => {
       ev.preventDefault(); bouton.disabled = true; zone.textContent = "";
       try {
         const r = await appel("eval_connexion_eleve", { p_code: champ.value });
         if (r.erreur) { zone.append(message(window.Commun.MESSAGES[r.erreur] || "Code incorrect.")); bouton.disabled = false; return; }
-        jeton = r.token; ecrire(CLE_SESSION, jeton, true); vue = r; ecranListe();
+        if (retenir.checked) ecrire(CLE_CODE, champ.value.trim().toUpperCase()); else retirer(CLE_CODE);
+        jeton = r.token; ecrire(CLE_SESSION, jeton, true); vue = r; ouvrirCible();
       } catch (e) { zone.append(message(e.message)); bouton.disabled = false; }
     });
     remplir(app, titrePage("Évaluations de maths", "Passer une évaluation"), msg ? message(msg, "info") : null,
       el("div", { class: "carte accent" }, form, zone),
       el("p", { class: "doux" }, el("a", { class: "lien", href: "../index.html#confidentialite" }, "Confidentialité : ce qui est envoyé"), " · ", el("a", { class: "lien", href: "../index.html" }, "Accueil")));
   }
-  /* Quitte la session (jeton effacé) */
-  function deconnecter(msg) { jeton = null; retirer(CLE_SESSION, true); vue = null; ep = null; ecranConnexion(msg); }
+  /* Connexion automatique avec le code retenu sur l’appareil ; en cas d’échec, le code retenu est oublié et l’écran de connexion s’affiche */
+  async function connexionAuto(code) {
+    remplir(app, titrePage("Évaluations de maths", "Connexion…"), el("p", { class: "doux", role: "status" }, "Connexion avec le code retenu sur cet appareil…"));
+    try {
+      const r = await appel("eval_connexion_eleve", { p_code: code });
+      if (r.erreur) { if (r.erreur === "trop_d_essais") { ecranConnexion(window.Commun.MESSAGES.trop_d_essais); return; } retirer(CLE_CODE); ecranConnexion("Ton code retenu n’est plus valable. Saisis ton code."); return; }
+      jeton = r.token; ecrire(CLE_SESSION, jeton, true); vue = r; ouvrirCible();
+    } catch (e) { ecranConnexion(e && e.message ? e.message : "Connexion impossible pour le moment."); }
+  }
+  /* Quitte la session (jeton effacé). oublier = true : le code retenu sur l’appareil est aussi effacé (bouton « Me déconnecter »). */
+  function deconnecter(msg, oublier) {
+    jeton = null; retirer(CLE_SESSION, true); vue = null; ep = null;
+    if (oublier) retirer(CLE_CODE);
+    const code = lire(CLE_CODE);
+    if (code && !oublier) { connexionAuto(code); return; }
+    ecranConnexion(msg);
+  }
+  /* Après connexion : va directement à l’évaluation du tag NFC (une seule fois), sinon à la liste */
+  async function ouvrirCible() {
+    if (!cible) { ecranListe(); return; }
+    if (!vue || !vue.evaluations) { try { vue = await appel("eval_moi", { p_token: jeton }); } catch (e) { return erreur(app, e); } }
+    const id = cible; cible = ""; history.replaceState(null, "", location.pathname + location.search);
+    const ev = vue.evaluations.find(x => x.id === id);
+    if (!ev) { ecranListe("Cette évaluation n’est pas prévue pour ta classe. Voici les évaluations prévues pour toi."); return; }
+    appliquerTaille(vue.eleve.taille_texte);
+    if (ev.etat === "rendue") voirCorrection(ev);
+    else if (ev.etat === "en_cours") demarrer(ev, true);
+    else if (ev.ouverte) ecranInfo(ev);
+    else ecranListe("Cette évaluation n’est pas encore ouverte. Ton professeur(e) l’ouvrira.");
+  }
 
   /* ===== SECTION : Liste des évaluations ===== */
-  async function ecranListe() {
+  async function ecranListe(msg) {
     if (!vue) { try { vue = await appel("eval_moi", { p_token: jeton }); } catch (e) { return erreur(app, e); } }
     appliquerTaille(vue.eleve.taille_texte);
     const cartes = vue.evaluations.map(ev => {
@@ -69,10 +105,10 @@
       else action = el("span", { class: "etiquette doux" }, "Pas encore ouverte");
       return el("div", { class: "carte accent" }, el("h2", {}, ev.titre), el("p", { class: "doux" }, "Durée : " + ev.duree_min + " minutes · Niveau " + ev.niveau.toUpperCase()), el("p", {}, action));
     });
-    remplir(app, titrePage("Bonjour", vue.eleve.prenom + " " + vue.eleve.nom), el("p", { class: "doux" }, "Classe : " + vue.eleve.classe),
+    remplir(app, titrePage("Bonjour", vue.eleve.prenom + " " + vue.eleve.nom), msg ? message(msg, "info") : null, el("p", { class: "doux" }, "Classe : " + vue.eleve.classe),
       cartes.length ? cartes : el("p", { class: "info" }, "Aucune évaluation n’est prévue pour ta classe pour le moment."),
       el("p", { class: "ligne" }, el("button", { class: "btn clair", type: "button", onclick: () => window.Commun.ouvrirInstallation() }, "Installer l’appli"),
-        el("button", { class: "btn clair", type: "button", onclick: () => deconnecter("Tu es déconnecté(e).") }, "Me déconnecter")));
+        el("button", { class: "btn clair", type: "button", onclick: () => deconnecter("Tu es déconnecté(e).", true) }, "Me déconnecter (oublier mon code)")));
     window.Commun.proposerInstallation(() => !ep);
   }
 
@@ -277,10 +313,10 @@
     remplir(app, titrePage(r.titre, "Ta correction"), entete, cartes,
       el("p", { class: "ligne no-print" }, el("button", { class: "btn clair", type: "button", onclick: () => window.print() }, "Imprimer / enregistrer en PDF"),
         el("button", { class: "btn marque", type: "button", onclick: () => { vue = null; ecranListe(); } }, "Retour à mes évaluations"),
-        el("button", { class: "btn clair", type: "button", onclick: () => deconnecter("Tu es déconnecté(e).") }, "Me déconnecter")));
+        el("button", { class: "btn clair", type: "button", onclick: () => deconnecter("Tu es déconnecté(e).", true) }, "Me déconnecter (oublier mon code)")));
     window.scrollTo(0, 0);
   }
 
   /* ===== SECTION : Démarrage ===== */
-  if (jeton) ecranListe(); else ecranConnexion();
+  if (jeton) ouvrirCible(); else { const codeRetenu = lire(CLE_CODE); if (codeRetenu) connexionAuto(codeRetenu); else ecranConnexion(); }
 })();

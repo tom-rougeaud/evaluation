@@ -166,8 +166,8 @@
     return el("section", { id: "feuille-codes", "aria-hidden": "true" },
       el("h1", {}, "Codes personnels de connexion · Évaluations en ligne"),
       el("p", { class: "fc-ctx" }, "Classe : ", el("b", {}, dernierCodes.classe), " · " + eleves.length + " élève(s) · Édité le " + date),
-      el("p", { class: "fc-ctx" }, "Connexion des élèves : ", el("b", {}, new URL("../eleve/", location.href).href.replace(/index\.html$/, "")), " (choisir sa classe, son nom, puis saisir son code)."),
-      el("div", { class: "fc-alerte" }, el("b", {}, "À bien enregistrer. "), "Chaque code n’est affiché qu’une seule fois : le serveur n’en garde qu’une empreinte et ne peut pas le redonner. En cas de perte, un nouveau code peut être créé pour l’élève (l’ancien cesse alors de fonctionner). Document confidentiel : à remettre en main propre, un code par élève."),
+      el("p", { class: "fc-ctx" }, "Connexion des élèves : ", el("b", {}, new URL("../eleve/", location.href).href.replace(/index\.html$/, "")), " (saisir son code personnel)."),
+      el("div", { class: "fc-alerte" }, el("b", {}, "À bien enregistrer. "), "Chaque code n’est affiché qu’une seule fois : le serveur n’en garde qu’une empreinte et ne peut pas le redonner. En cas de perte, un nouveau code peut être créé pour l’élève (l’ancien cesse alors de fonctionner). Conseil à donner aux élèves : recopier son code à la fin du cahier de maths ET dans l’appli Notes du téléphone. Document confidentiel : à remettre en main propre, un code par élève."),
       el("table", { class: "fc-table" }, el("thead", {}, el("tr", {}, el("th", {}, "Nom"), el("th", {}, "Prénom"), el("th", {}, "Code"))), el("tbody", {}, lignes)),
       el("p", { class: "fc-pied" }, "Réalisé par Tom Rougeaud · Licence CC BY-NC 4.0 · Aucune donnée n’est envoyée à un tiers."));
   }
