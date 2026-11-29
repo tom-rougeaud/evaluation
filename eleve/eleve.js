@@ -1,5 +1,5 @@
 /* ============================================================
-   Projet : Évaluations (espace élève)  ·  Version : 2.2.0  ·  Date : 29/11/2026
+   Projet : Évaluations (espace élève)  ·  Version : 2.3.0  ·  Date : 29/11/2026
    Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
    Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
    Déroulé : code personnel → liste → information (RGPD) → épreuve → correction détaillée.
@@ -8,6 +8,9 @@
 "use strict";
 (function () {
   const { el, remplir, lire, ecrire, retirer, appel } = window.Commun;
+
+  /* Toujours arriver en haut de page : le navigateur ne doit pas restaurer l’ancienne position de défilement */
+  try { history.scrollRestoration = "manual"; } catch (e) { /* non pris en charge : sans effet */ }
 
   /* ===== SECTION : Constantes ===== */
   const CLE_CODE = "code";                /* code personnel retenu sur CET appareil (stockage local, facultatif) */
@@ -39,7 +42,7 @@
 
   /* ===== SECTION : Connexion par code personnel ===== */
   function ecranConnexion(msg) {
-    appliquerTaille(100);
+    appliquerTaille(100); window.scrollTo(0, 0);
     /* Code en deux champs de 5 caractères séparés par un tiret : majuscules automatiques, caractères autres que lettres et chiffres retirés */
     const attrs = (id, etiq) => ({ class: "champ champ-code", id, type: "text", autocomplete: "off", autocapitalize: "characters", autocorrect: "off", spellcheck: "false", maxlength: "5", size: "5", "aria-label": etiq, "aria-describedby": "aide-code" });
     const gauche = el("input", attrs("code-a", "Code personnel : 5 premiers caractères (à gauche du tiret)"));
@@ -106,7 +109,7 @@
   /* ===== SECTION : Liste des évaluations ===== */
   async function ecranListe(msg) {
     if (!vue) { try { vue = await appel("eval_moi", { p_token: jeton }); } catch (e) { return erreur(app, e); } }
-    appliquerTaille(vue.eleve.taille_texte);
+    appliquerTaille(vue.eleve.taille_texte); window.scrollTo(0, 0);
     const cartes = vue.evaluations.map(ev => {
       let action;
       if (ev.etat === "rendue") action = el("button", { class: "btn clair", type: "button", onclick: () => voirCorrection(ev) }, "Voir ma correction");
@@ -124,6 +127,7 @@
 
   /* ===== SECTION : Information avant de commencer (ce qui est envoyé ou non) ===== */
   function ecranInfo(ev) {
+    window.scrollTo(0, 0);
     const liste = (...t) => el("ul", {}, t.map(x => el("li", {}, x)));
     remplir(app, titrePage(ev.titre, "Avant de commencer"),
       el("div", { class: "carte accent" },
@@ -136,8 +140,8 @@
         el("p", { class: "doux" }, "Comme pour tout site, le serveur voit l’adresse réseau de ta connexion. Elle ne sert qu’à bloquer les essais de code ratés et n’est gardée que 24 heures. Les données sont hébergées dans l’Union européenne. Seul(e) ton professeur(e) y a accès."),
         el("h2", {}, "Comment ça se passe"),
         liste("Durée : " + ev.duree_min + " minutes, comptées par le serveur. Quand le temps est fini, ta copie est rendue toute seule.",
-          "Tu ne peux faire cette évaluation qu’une seule fois.", "Reste sur la page. Chaque sortie est comptée ; fermer la page puis revenir compte aussi comme une sortie. Trop de sorties rendent ta copie.",
-          "Ton écran reste allumé si ton appareil le permet.", "Dès que tu rends ta copie, tu vois ta note et la correction détaillée de chaque question."),
+          "Tu ne peux faire cette évaluation qu’une seule fois.", "Reste sur la page. Chaque sortie est comptée ; fermer la page puis revenir compte aussi comme une sortie. Trop de sorties bloquent ta copie : il faudra appeler ton professeur(e).",
+          "Valide chaque réponse avec le bouton « Valider ma réponse » : elle est alors envoyée à ton professeur(e) et tu ne peux plus la changer.", "Ton écran reste allumé si ton appareil le permet.", "Dès que tu rends ta copie, tu vois ta note et la correction détaillée de chaque question."),
         el("p", { class: "ligne" }, el("button", { class: "btn marque", type: "button", onclick: () => demarrer(ev, false) }, "Je suis prêt(e), je commence"),
           el("button", { class: "btn clair", type: "button", onclick: ecranListe }, "Retour"))));
   }
@@ -152,13 +156,15 @@
     }
     appliquerTaille(r.taille_texte);
     ep = { id: ev.id, titre: r.titre, contenu: r.contenu, reponses: r.reponses || {}, sorties: r.sorties, horsMs: r.hors_s * 1000, seuil: r.seuil,
-      finLocale: performance.now() + r.restant_s * 1000, cache: null, rendue: false, enCours: false, verrouEcran: null };
-    afficherEpreuve();
+      finLocale: performance.now() + r.restant_s * 1000, cache: null, rendue: false, enCours: false, verrouEcran: null,
+      validees: Array.isArray(r.validees) ? r.validees.slice() : [], bloquee: false, figer: {} };
+    afficherEpreuve(); window.scrollTo(0, 0);
     demarrerChrono();
     garderEcranAllume();
     E.auto = setInterval(() => sauver(), PERIODE_SAUVEGARDE_MS);
     /* Reprise après fermeture de la page : cela compte comme une sortie */
-    if (reprise && ep.sorties >= 0) { ep.sorties += 1; sauver(); majSorties(); if (ep.sorties >= ep.seuil) { rendre("sorties"); return; } annoncerSortie(); }
+    if (r.bloquee) afficherBlocage();
+    else if (reprise && ep.sorties >= 0) { ep.sorties += 1; sauver(); majSorties(); if (ep.sorties >= ep.seuil) { bloquer(); return; } annoncerSortie(); }
   }
   function secondesRestantes() { return Math.max(0, Math.ceil((ep.finLocale - performance.now()) / 1000)); }
 
@@ -176,7 +182,8 @@
     const barre = el("div", { class: "barre", role: "timer" },
       el("span", {}, el("span", { class: "chrono", id: "chrono" }, "--:--"), " restant"),
       el("small", { id: "etat-sauv", role: "status" }, "Enregistré"),
-      el("small", {}, "Sorties : ", el("b", { id: "sorties" }, String(ep.sorties)), " / " + ep.seuil),
+      el("small", {}, "Validées : ", el("b", { id: "nb-validees" }, String(ep.validees.length)), " / " + c.questions.length),
+      el("small", {}, "Sorties : ", el("b", { id: "sorties" }, String(ep.sorties)), " / ", el("span", { id: "seuil" }, String(ep.seuil))),
       el("small", { id: "etat-ecran" }, ""));
     const dlgRendre = el("dialog", { id: "dlg-rendre", "aria-labelledby": "dr-titre" }, el("h2", { id: "dr-titre" }, "Rendre ma copie ?"),
       el("p", { id: "dr-texte" }, ""), el("p", { class: "ligne" },
@@ -184,9 +191,22 @@
         el("button", { class: "btn clair", type: "button", onclick: () => dlgRendre.close() }, "Non, je continue")));
     const dlgSortie = el("dialog", { id: "dlg-sortie", "aria-labelledby": "ds-titre" }, el("h2", { id: "ds-titre" }, "Tu as quitté la page"),
       el("p", { id: "ds-texte" }, ""), el("p", {}, el("button", { class: "btn marque", type: "button", onclick: () => dlgSortie.close() }, "Je reprends")));
+    const dlgValider = el("dialog", { id: "dlg-valider", "aria-labelledby": "dv-titre" }, el("h2", { id: "dv-titre" }, "Valider cette réponse ?"),
+      el("p", {}, "Elle sera envoyée à ton professeur(e). Après validation, tu ne pourras plus la changer."), el("p", { id: "dv-erreur" }), el("p", { class: "ligne" },
+        el("button", { class: "btn marque", type: "button", id: "dv-oui", onclick: confirmerValidation }, "Oui, je valide"),
+        el("button", { class: "btn clair", type: "button", onclick: () => dlgValider.close() }, "Non, je continue")));
+    const dlgBloc = el("dialog", { id: "dlg-bloc", "aria-labelledby": "db-titre" }, el("h2", { id: "db-titre" }, "Tu as dépassé le nombre de sorties autorisées"),
+      el("p", {}, "Ta copie est en pause. Tes réponses sont gardées."), el("p", { class: "gros" }, "Appelle ton professeur(e)."),
+      el("p", { class: "doux", id: "bloc-etat", role: "status" }, "Ton professeur(e) a été prévu(e). Reste sur cette page."),
+      el("p", {}, el("button", { class: "lien-discret", type: "button", onclick: () => { const f = document.getElementById("bloc-form"); f.hidden = !f.hidden; if (!f.hidden) document.getElementById("bloc-code").focus(); } }, "Réservé à l’enseignant(e)")),
+      el("div", { id: "bloc-form", hidden: true }, el("label", { class: "etiq", for: "bloc-code" }, "Code"),
+        el("input", { class: "champ", id: "bloc-code", type: "password", inputmode: "numeric", autocomplete: "off", maxlength: "12" }),
+        el("p", { id: "bloc-erreur" }), el("p", {}, el("button", { class: "btn clair", type: "button", onclick: debloquerParCode }, "Débloquer"))));
+    dlgBloc.addEventListener("cancel", ev => ev.preventDefault());   /* la fenêtre de blocage ne se ferme pas avec Échap */
     remplir(app, barre, titrePage(ep.titre, "Évaluation"), consigne, corps,
       el("p", { class: "centre" }, el("button", { class: "btn marque", type: "button", id: "btn-rendre", onclick: demanderRendre }, "Rendre ma copie")),
-      el("p", { id: "zone-erreur" }), dlgRendre, dlgSortie);
+      el("p", { id: "zone-erreur" }), dlgRendre, dlgSortie, dlgValider, dlgBloc);
+    window.scrollTo(0, 0);
   }
   /* Encadré de contexte (énoncé commun, tableau, source) */
   function blocContexte(x) {
@@ -214,12 +234,69 @@
         });
         return lab;
       });
-      return el("fieldset", { class: "question", style: null }, el("legend", { class: "doux" }, "Question " + n + " · une seule réponse"), tete, options);
+      return el("fieldset", { class: "question", style: null }, el("legend", { class: "doux" }, "Question " + n + " · une seule réponse"), tete, options,
+        ligneValidation(q, () => Array.from(document.querySelectorAll('input[name="q-' + q.id + '"]'))));
     }
     const champ = el("input", { class: "champ", type: "text", id: "q-" + q.id, autocomplete: "off", autocapitalize: "off", spellcheck: "false", inputmode: "text", maxlength: "40", "aria-label": "Réponse à la question " + n });
     if (typeof ep.reponses[q.id] === "string") champ.value = ep.reponses[q.id];
     champ.addEventListener("input", () => { ep.reponses[q.id] = champ.value; planifierSauvegarde(); });
-    return el("div", { class: "question" }, tete, el("label", { class: "etiq", for: "q-" + q.id }, "Ta réponse"), champ);
+    return el("div", { class: "question" }, tete, el("label", { class: "etiq", for: "q-" + q.id }, "Ta réponse"), champ, ligneValidation(q, () => [champ]));
+  }
+  /* Bouton « Valider ma réponse » : validation définitive, envoyée tout de suite au serveur ; ensuite la question est figée */
+  function ligneValidation(q, champs) {
+    const zone = el("p", { class: "ligne valider" });
+    const figer = () => { champs().forEach(c => { c.disabled = true; }); remplir(zone, el("span", { class: "etiquette valide" }, "✔ Réponse validée")); };
+    ep.figer[q.id] = figer;
+    if (ep.validees.indexOf(q.id) >= 0) { setTimeout(figer, 0); return zone; }
+    remplir(zone, el("button", { class: "btn clair", type: "button", onclick: () => {
+      const v = ep.reponses[q.id];
+      if (v === undefined || v === "") { remplir(zone, el("button", { class: "btn clair", type: "button", onclick: () => ouvrirValidation(q) }, "Valider ma réponse"), el("span", { class: "doux", role: "alert" }, " Écris ou choisis d’abord une réponse.")); return; }
+      ouvrirValidation(q); } }, "Valider ma réponse"));
+    return zone;
+  }
+  function ouvrirValidation(q) {
+    const v = ep.reponses[q.id]; if (v === undefined || v === "") return;
+    E.valQ = q.id; document.getElementById("dv-erreur").textContent = "";
+    const d = document.getElementById("dlg-valider"); if (typeof d.showModal === "function" && !d.open) d.showModal();
+  }
+  async function confirmerValidation() {
+    const id = E.valQ; if (!id || !ep) return; const b = document.getElementById("dv-oui"); b.disabled = true;
+    try {
+      const r = await appel("eval_valider", { p_token: jeton, p_eval: ep.id, p_q: id, p_rep: ep.reponses });
+      ep.validees = r.validees; const z = document.getElementById("nb-validees"); if (z) z.textContent = String(ep.validees.length);
+      if (ep.figer[id]) ep.figer[id](); document.getElementById("dlg-valider").close();
+    } catch (e) {
+      if (e.code === "bloquee") { document.getElementById("dlg-valider").close(); afficherBlocage(); }
+      else document.getElementById("dv-erreur").textContent = e.message || "Validation impossible pour le moment. Réessaie.";
+    }
+    b.disabled = false;
+  }
+
+  /* ===== SECTION : Blocage après trop de sorties =====
+     La copie est mise en pause (jamais rendue d’office) ; l’enseignant(e) est prévu(e) dans son suivi en direct et décide de débloquer.
+     Le code de déblocage n’est ni dans cette page ni dans le dépôt : il est vérifié par le serveur. */
+  function bloquer() { sauver(); afficherBlocage(); }
+  function afficherBlocage() {
+    if (!ep || ep.rendue) return; ep.bloquee = true;
+    const d = document.getElementById("dlg-bloc"); if (d && typeof d.showModal === "function" && !d.open) d.showModal();
+    clearInterval(E.poll); E.poll = setInterval(verifierBlocage, 4000);
+  }
+  async function verifierBlocage() {
+    if (!ep || ep.rendue) { clearInterval(E.poll); return; }
+    try { const r = await appel("eval_statut", { p_token: jeton, p_eval: ep.id }); if (r.rendue) { clearInterval(E.poll); voirCorrectionId(ep.id); } else if (!r.bloquee) fermerBlocage(r.seuil); }
+    catch (e) { const z = document.getElementById("bloc-etat"); if (z) z.textContent = "Connexion en attente… Reste sur cette page."; }
+  }
+  function fermerBlocage(seuil) {
+    clearInterval(E.poll); ep.bloquee = false; if (seuil) { ep.seuil = seuil; const z = document.getElementById("seuil"); if (z) z.textContent = String(seuil); }
+    const d = document.getElementById("dlg-bloc"); if (d && d.open) d.close(); garderEcranAllume();
+  }
+  async function debloquerParCode() {
+    const c = document.getElementById("bloc-code"), z = document.getElementById("bloc-erreur"); z.textContent = "";
+    try {
+      const r = await appel("eval_debloquer_eleve", { p_token: jeton, p_eval: ep.id, p_code: c.value });
+      if (r.erreur) { z.textContent = "Code incorrect."; c.value = ""; return; }
+      c.value = ""; fermerBlocage(r.seuil);
+    } catch (e) { z.textContent = e.message || "Impossible pour le moment."; }
   }
 
   /* ===== SECTION : Enregistrement sur le serveur ===== */
@@ -227,7 +304,8 @@
   async function sauver() {
     if (!ep || ep.rendue) return;
     try {
-      await appel("eval_sauver", { p_token: jeton, p_eval: ep.id, p_rep: ep.reponses, p_sorties: ep.sorties, p_hors_s: Math.round(ep.horsMs / 1000) });
+      const r = await appel("eval_sauver", { p_token: jeton, p_eval: ep.id, p_rep: ep.reponses, p_sorties: ep.sorties, p_hors_s: Math.round(ep.horsMs / 1000) });
+      if (r && r.bloquee && !ep.bloquee) afficherBlocage();
       const s = document.getElementById("etat-sauv"); if (s) s.textContent = "Enregistré à " + new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
     } catch (e) { const s = document.getElementById("etat-sauv"); if (s) s.textContent = "Enregistrement en attente…"; }
   }
@@ -256,7 +334,7 @@
   function majSorties() { const s = document.getElementById("sorties"); if (s) s.textContent = String(ep.sorties); }
   function annoncerSortie() {
     const reste = ep.seuil - ep.sorties;
-    document.getElementById("ds-texte").textContent = "Sortie n°" + ep.sorties + " sur " + ep.seuil + ". Il te reste " + reste + " sortie" + (reste > 1 ? "s" : "") + " avant que ta copie soit rendue.";
+    document.getElementById("ds-texte").textContent = "Sortie n°" + ep.sorties + " sur " + ep.seuil + ". Il te reste " + reste + " sortie" + (reste > 1 ? "s" : "") + " avant que ta copie soit bloquée.";
     const d = document.getElementById("dlg-sortie"); if (typeof d.showModal === "function" && !d.open) d.showModal();
   }
   function quitter() { if (!ep || ep.rendue || ep.cache) return; ep.cache = Date.now(); sauver(); libererEcran(); }
@@ -265,7 +343,7 @@
     const duree = Date.now() - ep.cache; ep.cache = null;
     if (duree < DUREE_MINI_SORTIE_MS) { garderEcranAllume(); return; }
     ep.horsMs += duree; ep.sorties += 1; majSorties(); sauver();
-    if (ep.sorties >= ep.seuil) { rendre("sorties"); return; }
+    if (ep.sorties >= ep.seuil) { bloquer(); return; }
     annoncerSortie(); garderEcranAllume();
   }
   document.addEventListener("visibilitychange", () => { if (document.hidden) quitter(); else revenir(); });
@@ -283,7 +361,7 @@
   async function rendre(motif) {
     if (!ep || ep.rendue || ep.enCours) return;
     ep.enCours = true;
-    clearInterval(E.minuterie); clearInterval(E.auto); clearTimeout(E.delaiSauv);
+    clearInterval(E.minuterie); clearInterval(E.auto); clearInterval(E.poll); clearTimeout(E.delaiSauv);
     try {
       const r = await appel("eval_rendre", { p_token: jeton, p_eval: ep.id, p_rep: ep.reponses, p_sorties: ep.sorties, p_hors_s: Math.round(ep.horsMs / 1000), p_motif: motif });
       ep.rendue = true; libererEcran(); ecranCorrection(r);

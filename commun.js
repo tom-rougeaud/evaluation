@@ -57,6 +57,8 @@
     session_expiree: "Ta session a expiré. Reconnecte-toi.",
     fermee: "Cette évaluation n’est pas ouverte pour le moment.",
     deja_rendue: "Cette copie est déjà rendue.",
+    bloquee: "Ta copie est en pause : appelle ton professeur(e).",
+    reponse_vide: "Écris ou choisis d’abord une réponse.",
     introuvable: "Élément introuvable.",
     changer_mdp: "Il faut d’abord changer le mot de passe.",
     mdp_faible: "Mot de passe trop faible : 8 caractères au moins, avec une minuscule, une majuscule et un caractère spécial.",

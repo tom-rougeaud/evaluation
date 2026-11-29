@@ -1,5 +1,5 @@
 /* ============================================================
-   Projet : Évaluations (espace enseignant(e))  ·  Version : 2.0.0  ·  Date : 29/11/2026
+   Projet : Évaluations (espace enseignant(e))  ·  Version : 2.3.0  ·  Date : 29/11/2026
    Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
    Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
    Connexion par identifiant ; classes et élèves ; différenciation ; durées ; résultats ; copies détaillées ; purge.
@@ -11,9 +11,13 @@
   const CLE = "admin";                      /* jeton enseignant(e) (stockage d’onglet) */
   let jeton = lire(CLE, true);
   let etat = null;                          /* { classes, evaluations, affectations } */
-  let onglet = "resultats";                 /* onglet affiché */
+  let onglet = "suivi";                 /* onglet affiché */
   let sel = { eval: null, classe: null };   /* sélection pour les résultats */
   let dernierCodes = null;                  /* codes générés (affichés une seule fois) */
+  let minuteSuivi = null;                   /* minuterie d’actualisation du suivi en direct */
+  const TITRE_PAGE = document.title;
+  let dejaSignales = new Set();             /* élèves bloqués déjà signalés (son, notification) */
+  let alertesActives = false;               /* alerte sonore / notification activée par l’enseignant(e) */
   let flash = null;                         /* message à afficher après le rechargement de l’écran */
 
   /* ===== SECTION : Outils ===== */
@@ -39,7 +43,7 @@
   function cellule(v) { let s = v == null ? "" : String(v); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }
   const dateLocale = iso => iso ? new Date(iso).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }) : "—";
   function versChampDate(iso) { if (!iso) return ""; const d = new Date(iso); const p = n => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes()); }
-  const ETATS = { a_faire: "Pas commencée", en_cours: "En cours", rendue: "Rendue" };
+  const ETATS = { a_faire: "Pas commencée", en_cours: "En cours", rendue: "Rendue", bloquee: "⚠ Bloqué(e)" };
   const MOTIFS = { manuel: "Rendue par l’élève", temps: "Temps écoulé", sorties: "Trop de sorties" };
 
   /* ===== SECTION : Connexion ===== */
@@ -83,14 +87,16 @@
 
   /* ===== SECTION : Écran principal (onglets) ===== */
   async function principal() {
+    clearInterval(minuteSuivi); document.title = TITRE_PAGE;
     try { etat = await api("eval_admin_etat"); } catch (e) { return; }
     if (!sel.eval && etat.evaluations.length) sel.eval = etat.evaluations[0].id;
     if (!sel.classe && etat.classes.length) sel.classe = etat.classes[0].id;
-    const tabs = [["resultats", "Résultats"], ["classes", "Classes et élèves"], ["evaluations", "Évaluations"], ["compte", "Compte et données"]];
+    const tabs = [["suivi", "Suivi en direct"], ["resultats", "Résultats"], ["classes", "Classes et élèves"], ["evaluations", "Évaluations"], ["compte", "Compte et données"]];
     const nav = el("nav", { class: "onglets no-print", "aria-label": "Sections" }, tabs.map(t => el("button", { class: "btn clair", type: "button", "aria-pressed": String(onglet === t[0]), onclick: () => { onglet = t[0]; principal(); } }, t[1])));
     const zone = el("div", {});
     remplir(app, titrePage("Évaluations", "Espace enseignant(e)"), nav, flash ? message(flash, "bien") : null, zone); flash = null;
-    if (onglet === "resultats") await vueResultats(zone);
+    if (onglet === "suivi") await vueSuivi(zone);
+    else if (onglet === "resultats") await vueResultats(zone);
     else if (onglet === "classes") vueClasses(zone);
     else if (onglet === "evaluations") vueEvaluations(zone);
     else vueCompte(zone);
@@ -99,6 +105,49 @@
   function liste(id, options, valeur, quand) {
     const s = el("select", { class: "champ", id }, options.map(o => el("option", { value: o[0] }, o[1])));
     s.value = valeur || ""; s.addEventListener("change", () => quand(s.value)); return s;
+  }
+
+
+  /* ===== SECTION : Suivi en direct =====
+     Actualisé toutes les 4 s : questions validées (irrévocables), temps restant, progression, sorties, élèves bloqués. */
+  const PAS_SUIVI_MS = 4000;
+  const ORDRE = { bloquee: 0, en_cours: 1, a_faire: 2, rendue: 3 };
+  const mmss = s => s == null ? "—" : String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  /* Bip court (Web Audio) : seulement après activation par l’enseignant(e) */
+  function bip() { try { const C = window.AudioContext || window.webkitAudioContext; const a = new C(); const o = a.createOscillator(); const g = a.createGain(); o.connect(g); g.connect(a.destination); g.gain.value = 0.15; o.frequency.value = 660; o.start(); setTimeout(() => { o.stop(); a.close(); }, 350); } catch (e) { /* son indisponible */ } }
+  async function vueSuivi(zone) {
+    const encart = el("div", {}); const corps = el("div", {});
+    zone.append(el("p", { class: "doux" }, "Cet écran se met à jour tout seul toutes les 4 secondes. Une réponse validée par un(e) élève est définitive et t’est envoyée tout de suite."), encart, corps);
+    const actualiser = async () => {
+      let r; try { r = await api("eval_admin_suivi"); } catch (e) { return; }
+      const lignes = r.lignes.slice().sort((a, b) => ORDRE[a.etat] - ORDRE[b.etat] || (a.classe + a.nom).localeCompare(b.classe + b.nom, "fr"));
+      const bloques = lignes.filter(l => l.etat === "bloquee");
+      document.title = bloques.length ? "(" + bloques.length + ") Élève bloqué(e) · " + TITRE_PAGE : TITRE_PAGE;
+      bloques.forEach(l => { const k = l.eleve_id + l.eval_id; if (!dejaSignales.has(k)) { dejaSignales.add(k); if (alertesActives) { bip(); try { if (window.Notification && Notification.permission === "granted") new Notification("Élève bloqué(e) : " + l.prenom + " " + l.nom); } catch (e) { /* notification refusée */ } } } });
+      encart.textContent = "";
+      encart.append(
+        bloques.length ? el("div", { class: "alerte-bloc", role: "alert" }, "⚠ " + bloques.length + " élève(s) bloqué(e)s (trop de sorties) : " + bloques.map(l => l.prenom + " " + l.nom).join(", ") + ". Va le/la voir, puis décide de débloquer.") : null,
+        el("div", { class: "carte" }, el("h3", {}, "Débloquer un(e) élève bloqué(e)"),
+          el("p", {}, "Sur le téléphone de l’élève, touche « Réservé à l’enseignant(e) » puis saisis le code : ", el("b", { class: "code-eleve" }, r.code_deblocage || "—"), ". Tu peux aussi utiliser le bouton « Débloquer » de sa ligne ci-dessous."),
+          el("p", { class: "doux" }, "Ce code ne figure nulle part côté élève : ne le donne jamais aux élèves. Chaque déblocage accorde de nouvelles sorties (le nombre prévu pour l’évaluation)."),
+          el("p", {}, el("button", { class: "btn clair", type: "button", onclick: async () => { alertesActives = !alertesActives; try { if (alertesActives && window.Notification && Notification.permission === "default") await Notification.requestPermission(); } catch (e) { /* ignoré */ } if (alertesActives) bip(); actualiser(); } }, alertesActives ? "Alerte sonore : activée (toucher pour couper)" : "Activer l’alerte sonore et les notifications"))));
+      const enCours = lignes.filter(l => l.etat === "en_cours" || l.etat === "bloquee");
+      corps.textContent = "";
+      corps.append(el("p", { class: "info", role: "status" }, enCours.length + " élève(s) en cours · " + lignes.filter(l => l.etat === "rendue").length + " copie(s) rendue(s) · " + lignes.filter(l => l.etat === "a_faire").length + " pas commencée(s)"));
+      if (!lignes.length) { corps.append(el("p", { class: "info" }, "Aucune évaluation ouverte pour le moment. Ouvre une évaluation dans l’onglet « Évaluations ».")); return; }
+      const tr = lignes.map(l => {
+        const pct = l.total ? Math.round(100 * l.validees / l.total) : 0;
+        return el("tr", { class: l.etat === "bloquee" ? "bloque" : "" },
+          el("td", {}, l.nom + " " + l.prenom), el("td", {}, l.classe), el("td", {}, l.eval_titre), el("td", {}, ETATS[l.etat] || l.etat),
+          el("td", {}, l.etat === "a_faire" ? "—" : l.validees + " / " + l.total),
+          el("td", {}, l.etat === "a_faire" ? "—" : el("span", {}, el("progress", { class: "progres", max: "100", value: String(l.etat === "rendue" ? 100 : pct), "aria-label": "Progression de " + l.prenom + " " + l.nom }), " " + (l.etat === "rendue" ? 100 : pct) + " %")),
+          el("td", {}, mmss(l.restant_s)), el("td", {}, String(l.sorties)),
+          el("td", {}, l.etat === "bloquee" ? el("button", { class: "btn marque", type: "button", onclick: async () => { try { await api("eval_admin_debloquer", { p_eleve: l.eleve_id, p_eval: l.eval_id }); actualiser(); } catch (e) { signaler(corps, e); } } }, "Débloquer") : (l.etat === "en_cours" && l.vu_il_y_a_s != null ? "vu(e) il y a " + l.vu_il_y_a_s + " s" : "")));
+      });
+      corps.append(el("div", { class: "defil" }, el("table", { class: "res" }, el("thead", {}, el("tr", {}, ["Élève", "Classe", "Évaluation", "État", "Questions validées", "Progression", "Temps restant", "Sorties", ""].map(h => el("th", { scope: "col" }, h)))), el("tbody", {}, tr))));
+    };
+    await actualiser();
+    minuteSuivi = setInterval(actualiser, PAS_SUIVI_MS);
   }
 
   /* ===== SECTION : Résultats ===== */

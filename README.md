@@ -31,3 +31,9 @@ Tom Rougeaud · Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic
 - Évaluation : écrire sur le tag l’adresse `https://tom-rougeaud.github.io/evaluation/eleve/#IDENTIFIANT` où IDENTIFIANT est l’identifiant de l’évaluation (champ `id` du fichier JSON, ex. `3pm-diviseurs`). Le # n’est jamais envoyé au serveur.
 - L’élève arrive directement sur cette évaluation (code demandé une seule fois par appareil si « Retenir mon code » reste coché).
 - Si l’évaluation n’est pas affectée à sa classe ou pas ouverte, un message l’explique et la liste de ses évaluations s’affiche.
+
+## Suivi en direct, blocage et validation (v2.3.0)
+- **Valider ma réponse** : bouton sur chaque question ; la réponse est envoyée tout de suite et ne peut plus changer (même en rechargeant ou en forçant l’envoi).
+- **Suivi en direct** (espace enseignant(e)) : questions validées, progression en %, temps restant, sorties, élèves bloqués ; actualisation toutes les 4 s, alerte (titre de l’onglet, son et notification facultatifs).
+- **Blocage** : au dépassement du nombre de sorties, la copie est mise en pause (plus rendue d’office). L’élève voit « Appelle ton professeur(e) ». Déblocage depuis le suivi, ou par un code réservé saisi sur le téléphone de l’élève. Le code est vérifié par le serveur et n’apparaît que dans l’espace enseignant(e) connecté(e), jamais dans les fichiers du site.
+- L’ouverture d’une évaluation place toujours en haut de page.
