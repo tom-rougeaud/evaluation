@@ -17,6 +17,8 @@
   let minuteSuivi = null;                   /* minuterie d’actualisation du suivi en direct */
   const TITRE_PAGE = document.title;
   let dejaSignales = new Set();             /* élèves bloqués déjà signalés (son, notification) */
+  let codeAffiche = false;                  /* le code de déblocage n’est montré que sur demande (écran projeté) */
+  let minuteCode = null;                    /* masquage automatique du code */
   let alertesActives = false;               /* alerte sonore / notification activée par l’enseignant(e) */
   let flash = null;                         /* message à afficher après le rechargement de l’écran */
 
@@ -87,7 +89,7 @@
 
   /* ===== SECTION : Écran principal (onglets) ===== */
   async function principal() {
-    clearInterval(minuteSuivi); document.title = TITRE_PAGE;
+    clearInterval(minuteSuivi); clearTimeout(minuteCode); codeAffiche = false; document.title = TITRE_PAGE;
     try { etat = await api("eval_admin_etat"); } catch (e) { return; }
     if (!sel.eval && etat.evaluations.length) sel.eval = etat.evaluations[0].id;
     if (!sel.classe && etat.classes.length) sel.classe = etat.classes[0].id;
@@ -128,8 +130,11 @@
       encart.append(
         bloques.length ? el("div", { class: "alerte-bloc", role: "alert" }, "⚠ " + bloques.length + " élève(s) bloqué(e)s (trop de sorties) : " + bloques.map(l => l.prenom + " " + l.nom).join(", ") + ". Va le/la voir, puis décide de débloquer.") : null,
         el("div", { class: "carte" }, el("h3", {}, "Débloquer un(e) élève bloqué(e)"),
-          el("p", {}, "Sur le téléphone de l’élève, touche « Réservé à l’enseignant(e) » puis saisis le code : ", el("b", { class: "code-eleve" }, r.code_deblocage || "—"), ". Tu peux aussi utiliser le bouton « Débloquer » de sa ligne ci-dessous."),
-          el("p", { class: "doux" }, "Ce code ne figure nulle part côté élève : ne le donne jamais aux élèves. Chaque déblocage accorde de nouvelles sorties (le nombre prévu pour l’évaluation)."),
+          el("p", {}, "Utilise le bouton « Débloquer » de sa ligne, ou saisis le code de déblocage sur le téléphone de l’élève (touche « Réservé à l’enseignant(e) »)."),
+          codeAffiche ? el("p", {}, "Code : ", el("b", { class: "code-eleve" }, r.code_deblocage || "—"), " (se masque tout seul après 20 secondes) ") : null,
+          el("p", {}, el("button", { class: "btn clair", type: "button", "aria-pressed": String(codeAffiche), onclick: () => {
+            codeAffiche = !codeAffiche; clearTimeout(minuteCode); if (codeAffiche) minuteCode = setTimeout(() => { codeAffiche = false; actualiser(); }, 20000); actualiser(); } }, codeAffiche ? "Masquer le code" : "Afficher le code de déblocage")),
+          el("p", { class: "doux" }, "Le code reste masqué tant que tu ne le demandes pas : tu peux projeter cet écran. Ne le donne jamais aux élèves. Chaque déblocage accorde de nouvelles sorties."),
           el("p", {}, el("button", { class: "btn clair", type: "button", onclick: async () => { alertesActives = !alertesActives; try { if (alertesActives && window.Notification && Notification.permission === "default") await Notification.requestPermission(); } catch (e) { /* ignoré */ } if (alertesActives) bip(); actualiser(); } }, alertesActives ? "Alerte sonore : activée (toucher pour couper)" : "Activer l’alerte sonore et les notifications"))));
       const enCours = lignes.filter(l => l.etat === "en_cours" || l.etat === "bloquee");
       corps.textContent = "";
@@ -366,3 +371,16 @@
   /* ===== SECTION : Démarrage ===== */
   if (jeton) principal(); else connexion();
 })();
+
+
+/* ===== SECTION : Adaptation mobile (v2.3.2) ===== */
+/* Copie le titre de chaque colonne dans les cellules (data-label) : sur petit écran, le tableau devient une pile de cartes. */
+function etiqueterTableaux() {
+  document.querySelectorAll("table.res").forEach(t => {
+    const ent = Array.from(t.querySelectorAll("thead th")).map(th => th.textContent.trim());
+    t.querySelectorAll("tbody tr").forEach(tr => Array.from(tr.children).forEach((td, i) => {
+      if (!td.dataset.label && ent[i]) td.dataset.label = ent[i];
+    }));
+  });
+}
+try { new MutationObserver(etiqueterTableaux).observe(document.body, { childList: true, subtree: true }); } catch (e) {}

@@ -34,7 +34,7 @@ body {
   font-family: "Nunito Sans", "Segoe UI", Arial, sans-serif;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
-main { max-width: 780px; margin: 0 auto; padding: 14px 14px 70px; }
+main { max-width: min(780px, 100%); margin: 0 auto; padding: 14px 14px 70px; }
 h1, h2, h3 { font-family: "Outfit", "Nunito Sans", sans-serif; font-weight: 800; line-height: 1.2; color: var(--encre); }
 h1 { font-size: 1.55rem; margin: 8px 0 4px; }
 h2 { font-size: 1.15rem; margin: 0 0 6px; }
@@ -109,7 +109,7 @@ table.doc th { background: var(--tt); }
 
 /* ===== SECTION : Tableaux (espace enseignant(e)) ===== */
 .defil { overflow-x: auto; }
-table.res { border-collapse: collapse; width: 100%; min-width: 560px; }
+table.res { border-collapse: collapse; width: 100%; }
 table.res th, table.res td { border-bottom: 1px solid var(--trait); padding: 6px 8px; text-align: left; vertical-align: middle; }
 table.res th { background: var(--tt); font-size: .85rem; }
 .onglets { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
@@ -155,3 +155,27 @@ code.code-eleve { font-family: ui-monospace, Consolas, monospace; font-weight: 7
 .progres { width: 100%; min-width: 90px; height: 14px; accent-color: #1D5FC2; }
 .alerte-bloc { border: 2px solid #9B2C2C; background: #FBEAEA; border-radius: 12px; padding: 10px 14px; margin: 10px 0; font-weight: 700; }
 tr.bloque td { background: #FBEAEA; font-weight: 700; }
+
+/* ===== SECTION : Adaptation à tous les écrans (v2.3.2) ===== */
+body.admin main { max-width: 1180px; }                       /* PC : l’admin profite de la largeur */
+img, svg, video, canvas { max-width: 100%; }
+p, li, td, th, h1, h2, h3, .btn { overflow-wrap: anywhere; }
+.btn { max-width: 100%; text-align: center; }
+table.res td:last-child { white-space: nowrap; }
+table.res td .btn { min-height: 44px; }
+@media (min-width: 1000px) { body.admin .defil { overflow: visible; } }
+@media (max-width: 760px) {
+  main { padding: 10px 10px 60px; }
+  .defil { overflow: visible; }
+  table.res, table.res thead, table.res tbody, table.res tr, table.res td { display: block; width: 100%; }
+  table.res thead { position: absolute; left: -9999px; }      /* titres masqués visuellement, restent lus par les lecteurs d’écran */
+  table.res tr { background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon); margin: 10px 0; padding: 6px 12px; }
+  table.res tr.bloque { background: var(--ko-t); border-color: var(--ko); }
+  table.res td { display: flex; justify-content: space-between; gap: 12px; align-items: center; border: 0; border-bottom: 1px solid var(--trait); padding: 7px 0; text-align: right; }
+  table.res td:last-child { border-bottom: 0; white-space: normal; justify-content: flex-end; }
+  table.res td::before { content: attr(data-label); font-weight: 800; font-size: .82rem; color: var(--doux); text-align: left; flex: 0 0 38%; }
+  table.res td:last-child::before, table.res td[data-label=""]::before { content: none; }
+  table.res td:last-child .btn { width: 100%; }
+  dialog { width: 94vw; padding: 14px; }
+}
+@media (max-width: 380px) { .btn { padding: 8px 12px; } }
