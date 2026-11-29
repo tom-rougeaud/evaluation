@@ -7,6 +7,6 @@
    Ne JAMAIS y mettre une clé « service_role » ni « secret ».
    ============================================================ */
 window.EVAL_CONFIG = {
-  url: "",  /* ex. https://xxxx.supabase.co */
-  cle: ""   /* clé publique (publishable / anon) */
+  url: "https://zfqzvwpjxmrlctxsmxch.supabase.co",
+  cle: "sb_publishable_21JhJbzpINsSzFdD0oGqUw_BL_AtgSA"
 };
