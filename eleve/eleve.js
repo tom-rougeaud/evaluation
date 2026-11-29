@@ -173,7 +173,7 @@
     const champ = el("input", { class: "champ", type: "text", id: "q-" + q.id, autocomplete: "off", autocapitalize: "off", spellcheck: "false", inputmode: "text", maxlength: "40", "aria-label": "Réponse à la question " + n });
     if (typeof ep.reponses[q.id] === "string") champ.value = ep.reponses[q.id];
     champ.addEventListener("input", () => { ep.reponses[q.id] = champ.value; planifierSauvegarde(); });
-    return el("div", { class: "question" }, tete, el("label", { class: "etiq", for: "q-" + q.id }, "Ta réponse (tu peux ajouter l’unité)"), champ);
+    return el("div", { class: "question" }, tete, el("label", { class: "etiq", for: "q-" + q.id }, "Ta réponse"), champ);
   }
 
   /* ===== SECTION : Enregistrement sur le serveur ===== */

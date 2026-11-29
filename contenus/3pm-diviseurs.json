@@ -6,7 +6,6 @@
  "chapitre": "nombre",
  "consigne": [
   "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
-  "Pour une valeur, tu peux ajouter l’unité (par exemple « 50 € » ou « 6 cartes »). Une mauvaise unité rend la réponse fausse.",
   "Pour une fraction, écris-la sous la forme a/b.",
   "Ta correction complète s’affiche dès que tu rends ta copie."
  ],
@@ -54,7 +53,10 @@
    "type": "num",
    "enonce": "Quel est le reste de la division euclidienne de 47 par 5 ?",
    "valeur": 2,
-   "unites": [],
+   "unites": [
+    "reste",
+    "restes"
+   ],
    "expl": "5 × 9 = 45 et 45 est le plus grand multiple de 5 inférieur à 47. Le reste est 47 − 45 = 2. On écrit 47 = 5 × 9 + 2.",
    "pts": 1
   },
