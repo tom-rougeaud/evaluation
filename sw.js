@@ -1,5 +1,5 @@
 /*
-  Projet : Évaluations (service worker, mode hors ligne)  ·  Version : 2.0.0  ·  Date : 29/11/2026
+  Projet : Évaluations (service worker, mode hors ligne)  ·  Version : 2.0.0  ·  Date : 30/11/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 */
@@ -7,7 +7,7 @@
 
 /* ===== SECTION : Constantes ===== */
 /* Nom du cache : à changer à chaque mise à jour, sinon les anciens fichiers restent servis */
-const NOM_CACHE = "evaluation-v2.5.0";
+const NOM_CACHE = "evaluation-v2.5.1";
 /* Fichiers gardés pour le mode hors ligne (chemins relatifs : l’appli vit dans un sous-dossier GitHub Pages) */
 const FICHIERS = [
   "./", "index.html", "accueil.js", "commun.js", "config.js", "style.css", "manifest.webmanifest",

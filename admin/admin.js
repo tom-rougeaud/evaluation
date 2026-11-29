@@ -94,7 +94,11 @@
     if (!sel.eval && etat.evaluations.length) sel.eval = etat.evaluations[0].id;
     if (!sel.classe && etat.classes.length) sel.classe = etat.classes[0].id;
     const tabs = [["suivi", "Suivi en direct"], ["resultats", "Résultats"], ["classes", "Classes et élèves"], ["evaluations", "Évaluations"], ["compte", "Compte et données"]];
-    const nav = el("nav", { class: "onglets no-print", "aria-label": "Sections" }, tabs.map(t => el("button", { class: "btn clair", type: "button", "aria-pressed": String(onglet === t[0]), onclick: () => { onglet = t[0]; principal(); } }, t[1])));
+    const nav = el("nav", { class: "onglets no-print", "aria-label": "Sections" }, tabs.map(t => {
+      /* onglet « Évaluations » : pastille verte avec le nombre d’évaluations ouvertes, visible depuis tous les onglets */
+      const n = t[0] === "evaluations" ? etat.evaluations.filter(ev => nbOuvertes(ev.id) > 0).length : 0;
+      return el("button", { class: "btn clair" + (n ? " a-ouvert" : ""), type: "button", "aria-pressed": String(onglet === t[0]), onclick: () => { onglet = t[0]; principal(); } }, t[1], n ? el("span", { class: "pastille-ouv" }, n + " ouverte" + (n > 1 ? "s" : "")) : null);
+    }));
     const zone = el("div", {});
     remplir(app, titrePage("Évaluations", "Espace enseignant(e)"), nav, flash ? message(flash, "bien") : null, zone); flash = null;
     if (onglet === "suivi") await vueSuivi(zone);
@@ -347,6 +351,15 @@
   }
 
   /* ===== SECTION : Évaluations (publication, durée, ouverture par classe) ===== */
+  /* État d’une affectation : "ouverte" (élèves peuvent commencer), "plage" (case cochée mais hors plage horaire), "fermee" ou "aucune" */
+  function etatOuverture(a) {
+    if (!a) return "aucune";
+    if (!a.ouverte) return "fermee";
+    const t = Date.now(); if ((a.ouvre_le && new Date(a.ouvre_le).getTime() > t) || (a.ferme_le && new Date(a.ferme_le).getTime() < t)) return "plage";
+    return "ouverte";
+  }
+  /* Nombre de classes pour lesquelles l’évaluation ev est réellement ouverte */
+  function nbOuvertes(evId) { return etat.affectations.filter(x => x.evaluation_id === evId && etatOuverture(x) === "ouverte").length; }
   function vueEvaluations(zone) {
     const msg = el("div", {});
     const fichier = el("input", { type: "file", accept: "application/json,.json", id: "f-eval", class: "champ" });
@@ -369,9 +382,10 @@
         if (f.size > 300000) { msg.append(message("Fichier trop gros.")); return; }
         try { const j = JSON.parse(await f.text()); const r = await api("eval_admin_publier", { p_contenu: j }); flash = "Publiée : " + r.nb + " questions."; principal(); } catch (e) { signaler(msg, e instanceof SyntaxError ? { message: "Ce fichier n’est pas du JSON valide." } : e); } } }, "Publier ce fichier")), msg));
     if (!etat.evaluations.length || !etat.classes.length) { zone.append(el("p", { class: "info" }, "Publie une évaluation et crée une classe pour régler la durée et l’ouverture.")); return; }
-    etat.evaluations.forEach(ev => {
-      const cartes = etat.classes.map(c => carteAffectation(ev, c));
-      zone.append(el("div", { class: "carte" }, el("h2", {}, ev.titre + " · " + ev.nb + " questions"), cartes));
+    /* évaluations ouvertes en premier, encadrées en vert */
+    etat.evaluations.slice().sort((x, y) => (nbOuvertes(y.id) > 0) - (nbOuvertes(x.id) > 0)).forEach(ev => {
+      const cartes = etat.classes.map(c => carteAffectation(ev, c)), n = nbOuvertes(ev.id);
+      zone.append(el("div", { class: "carte" + (n ? " ouverte" : "") }, el("h2", {}, ev.titre + " · " + ev.nb + " questions ", n ? el("span", { class: "badge-ouv" }, "● OUVERTE · " + n + " classe" + (n > 1 ? "s" : "")) : null), cartes));
     });
   }
   /* Réglages d’une évaluation pour une classe : durée, seuil de sorties, ouverture, plage horaire */
@@ -383,7 +397,8 @@
     const du = el("input", { class: "champ", id: "du-" + ev.id + c.id, type: "datetime-local", value: versChampDate(a && a.ouvre_le), autocomplete: "off" });
     const au = el("input", { class: "champ", id: "au-" + ev.id + c.id, type: "datetime-local", value: versChampDate(a && a.ferme_le), autocomplete: "off" });
     const info = el("span", { class: "doux", role: "status" });
-    return el("details", { class: "carte" }, el("summary", {}, el("b", {}, c.nom), a ? (a.ouverte ? " · ouverte" : " · fermée") : " · non affectée"),
+    const eo = etatOuverture(a);
+    return el("details", { class: "carte" + (eo === "ouverte" ? " ouverte" : eo === "plage" ? " plage" : "") }, el("summary", {}, el("b", {}, c.nom), " ", el("span", { class: eo === "ouverte" ? "badge-ouv" : eo === "plage" ? "badge-plage" : "doux" }, eo === "ouverte" ? "● OUVERTE" : eo === "plage" ? "ouverte, hors plage horaire" : eo === "fermee" ? "fermée" : "non affectée")),
       el("div", { class: "grille" },
         el("div", {}, el("label", { class: "etiq", for: duree.id }, "Durée (minutes)"), duree, ev.duree_conseillee ? el("p", { class: "doux" }, "Durée conseillée : " + ev.duree_conseillee + " min (estimée d’après les " + ev.nb + " questions). Modifiable.") : null),
         el("div", {}, el("label", { class: "etiq", for: seuil.id }, "Sorties tolérées"), seuil),
