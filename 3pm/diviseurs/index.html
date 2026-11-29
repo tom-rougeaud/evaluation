@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e3a5f">
+<!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de ce fichier sont autorisés (empreintes ajoutées par outils/csp.py) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h18eAWNZmD2U3PKCq9vNCrjtP5xWUPtuvDKi3nL/UDg='; style-src 'sha256-EzadO/ZgIlb3Q0HesmPVJIvJZB3CkGm7SPPhoQNWWqQ='; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icon-192.png">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<title>Évaluation 3PM · Nombres entiers et arithmétique</title>
+<!--
+  Projet : Évaluation 3PM — Chapitre 1, nombres entiers et arithmétique (diviseurs)  ·  Version : 1.0.0  ·  Date : 29/11/2026
+  Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+  Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+  Contenu : copie de l’évaluation du chapitre 1 du manuel de 3ème Prépa-Métiers (l’original n’est pas modifié).
+-->
+<style>
+/* ===== SECTION : Variables (palette sobre, sans couleur vive) ===== */
+:root {
+  --fond: #eef2f6;       /* fond de page */
+  --carte: #ffffff;      /* fond des cartes */
+  --encre: #1b2733;      /* texte principal (contraste élevé) */
+  --doux: #4a5a6a;       /* texte secondaire */
+  --marine: #1e3a5f;     /* bandeau et boutons principaux */
+  --accent: #2c6e72;     /* accent adouci */
+  --ok: #2d6a44;         /* bonne réponse */
+  --ko: #8f2f2f;         /* mauvaise réponse */
+  --alerte: #7a4f0e;     /* avertissement */
+  --trait: #c9d3dd;      /* bordures */
+  --taille: 17px;        /* taille du texte (réglable) */
+  --rayon: 14px;         /* coins arrondis */
+}
+
+/* ===== SECTION : Mise en page générale ===== */
+* { box-sizing: border-box; }
+html { font-size: var(--taille); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--fond); color: var(--encre);
+  font-family: "Segoe UI", Arial, sans-serif; line-height: 1.5;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+main { max-width: 760px; margin: 0 auto; padding: 12px 14px 80px; }
+h1 { font-size: 1.35rem; margin: 6px 0 4px; }
+h2 { font-size: 1.1rem; margin: 0 0 6px; }
+p { margin: 6px 0; }
+[hidden] { display: none !important; }
+.doux { color: var(--doux); font-size: .9rem; }
+
+/* ===== SECTION : Composants ===== */
+.carte { background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 14px; margin: 12px 0; }
+.btn {
+  min-height: 44px; min-width: 44px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--marine);
+  background: var(--marine); color: #fff; font: inherit; font-weight: 600; cursor: pointer;
+}
+.btn.clair { background: #fff; color: var(--marine); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn:focus-visible, .ch:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.lien { color: var(--marine); font-weight: 600; }
+input[type=text], textarea {
+  width: 100%; min-height: 44px; padding: 8px 10px; font: inherit; color: var(--encre);
+  border: 2px solid var(--trait); border-radius: 10px; background: #fff;
+}
+textarea { resize: vertical; }
+.ligne { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.coche { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 6px 0; }
+.coche input { width: 26px; height: 26px; margin-top: 2px; flex: none; }
+
+/* bandeau fixe : chrono, sorties, écran allumé */
+.barre {
+  position: sticky; top: 0; z-index: 5; background: var(--marine); color: #fff;
+  display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between;
+  padding: 8px 14px; padding-top: calc(8px + env(safe-area-inset-top));
+}
+.barre b { font-variant-numeric: tabular-nums; }
+.barre .tard { color: #ffd9a8; }
+
+/* questions */
+.q { border-top: 1px solid var(--trait); padding: 10px 0; }
+.q:first-of-type { border-top: 0; }
+.q .tq { font-weight: 600; }
+.puce { display: inline-block; font-size: .78rem; padding: 1px 8px; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; margin-left: 4px; white-space: nowrap; }
+.pts { font-size: .8rem; color: var(--doux); margin-left: 4px; }
+.choix { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.ch { min-height: 44px; padding: 8px 16px; border: 2px solid var(--trait); border-radius: 12px; background: #fff; font: inherit; cursor: pointer; color: var(--encre); }
+.ch[aria-pressed=true] { border-color: var(--marine); background: #dce7f3; font-weight: 700; }
+.ch[aria-pressed=true]::before { content: "✓ "; }
+.retour { margin-top: 6px; font-size: .95rem; }
+.retour.ok { color: var(--ok); }
+.retour.ko { color: var(--ko); }
+.surligne { background: #f5e6b3; padding: 0 3px; border-radius: 3px; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { border: 1px solid var(--trait); padding: 6px 8px; text-align: left; }
+th { background: #e3eaf1; }
+.bandeau-partie { font-weight: 700; color: var(--marine); margin: 14px 0 4px; }
+.alerte { border-left: 6px solid var(--alerte); background: #fbf3e4; }
+.resume dt { font-weight: 700; }
+.resume dd { margin: 0 0 6px; }
+.gros { font-size: 1.6rem; font-weight: 800; color: var(--marine); }
+
+/* fenêtre d’avertissement (sortie de page) */
+dialog { border: 3px solid var(--alerte); border-radius: var(--rayon); max-width: 90vw; width: 420px; padding: 18px; color: var(--encre); }
+dialog::backdrop { background: rgba(20, 30, 45, .6); }
+
+/* respect des préférences d’animation réduite */
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- ===== SECTION : Contenu pédagogique (JSON, séparé du moteur) ===== -->
+<script type="application/json" id="donnees">
+{
+  "version": "1.0.0",
+  "cle": "evaluation-v1:3pm-diviseurs",
+  "titre": "Nombres entiers et arithmétique",
+  "lieu": "Club de jeux et soirée séries",
+  "dureeMin": 55,
+  "seuilSorties": 3,
+  "redac": 2,
+  "competences": {
+    "che": "Chercher", "mod": "Modéliser", "rep": "Représenter",
+    "rai": "Raisonner", "cal": "Calculer", "com": "Communiquer"
+  },
+  "grille": {
+    "che": "Je repère les données utiles dans un énoncé.",
+    "mod": "Je traduis un partage en lots par un diviseur commun.",
+    "rep": "Je lis un tableau de données.",
+    "rai": "Je justifie avec un critère, un nombre premier ou un contre-exemple.",
+    "cal": "Je décompose un nombre et je simplifie une fraction.",
+    "com": "Je rédige une réponse claire, avec une phrase et l’unité."
+  },
+  "auto": [
+    { "t": "Lequel de ces nombres est divisible par 9 ?", "comp": "cal", "pts": 1, "choix": ["125", "135", "145"], "ok": 1, "a": "135 (1 + 3 + 5 = 9)" },
+    { "t": "35 est-il un nombre premier ?", "comp": "rai", "pts": 1, "choix": ["oui", "non"], "ok": 1, "a": "non : 35 = 5 × 7" },
+    { "t": "Écris 2³ × 5 sous la forme d’un nombre entier.", "comp": "cal", "pts": 1, "v": 40, "tol": 0.01, "a": "40" },
+    { "t": "Quelle est la fraction irréductible égale à 15/25 ?", "comp": "cal", "pts": 1, "choix": ["3/5", "5/15", "14/24"], "ok": 0, "a": "3/5" },
+    { "t": "Quel est le reste de la division de 47 par 5 ?", "comp": "cal", "pts": 1, "v": 2, "tol": 0.01, "a": "2 (47 = 5 × 9 + 2)" },
+    { "t": "9 est-il un diviseur de 108 ?", "comp": "che", "pts": 1, "choix": ["oui", "non"], "ok": 0, "a": "oui : 108 = 9 × 12" }
+  ],
+  "exos": [
+    {
+      "t": "Le tournoi de cartes",
+      "intro": "Un club prépare un tournoi avec **180 cartes** et **150 jetons**. Il veut faire des lots identiques, en utilisant tout.",
+      "doc": null,
+      "qs": [
+        { "t": "Décomposer 180 et 150 en produits de facteurs premiers.", "comp": "cal", "pts": 2, "lignes": 1, "a": "180 = 2² × 3² × 5 ; 150 = 2 × 3 × 5²" },
+        { "t": "Déterminer le nombre maximal de lots.", "comp": "mod", "pts": 1.5, "v": 30, "tol": 0.01, "a": "facteurs communs : 2 × 3 × 5 = 30 lots" },
+        { "t": "Donner le nombre de cartes et le nombre de jetons dans un lot.", "comp": "cal", "pts": 1.5, "v": 6, "tol": 0.01, "lab": "cartes par lot :", "a": "180 ÷ 30 = 6 cartes et 150 ÷ 30 = 5 jetons" },
+        { "t": "Peut-on faire 12 lots ? Justifier.", "comp": "rai", "pts": 1, "lignes": 1, "a": "Non : 150 ÷ 12 = 12,5 n’est pas un nombre entier." }
+      ]
+    },
+    {
+      "t": "Les épisodes des Simpson",
+      "intro": "",
+      "doc": {
+        "entete": ["Saisons des Simpson", "1", "6", "7", "8", "9"],
+        "lignes": [["Épisodes", "13", "25", "25", "25", "25"]],
+        "source": "Source : Wikipédia, liste des épisodes des Simpson (2026). Le 800e épisode a été diffusé le 7 décembre 2025."
+      },
+      "qs": [
+        { "t": "Combien d’épisodes comptent, en tout, les saisons 6 à 9 ?", "comp": "che", "pts": 1, "v": 100, "tol": 0.01, "a": "4 × 25 = 100 épisodes" },
+        { "t": "Montrer que 800 n’est pas un nombre premier.", "comp": "rai", "pts": 1.5, "lignes": 1, "a": "800 est pair : il est divisible par 2 (800 = 2 × 400)." },
+        { "t": "La saison 1 compte 13 épisodes. La fraction 13/800 est-elle irréductible ? Justifier.", "comp": "rai", "pts": 2, "lignes": 2, "a": "Oui : 13 est premier et 800 = 2⁵ × 5² ne contient pas le facteur 13." },
+        { "t": "On regarde les 800 premiers épisodes, à raison de 16 par semaine. Combien de semaines faut-il ?", "comp": "mod", "pts": 1.5, "v": 50, "tol": 0.01, "a": "800 ÷ 16 = 50 semaines" }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- ===== SECTION : Structure de la page ===== -->
+<div class="barre" id="barre" hidden>
+  <span>⏱️ <b id="chrono">55:00</b></span>
+  <span>🚪 Sorties : <b id="sorties">0</b> / <span id="seuil">3</span></span>
+  <span id="etat-ecran">💡 Écran allumé : …</span>
+</div>
+
+<main id="contenu">
+  <h1>Évaluation · 3ème Prépa-Métiers</h1>
+  <p class="doux">Chapitre 1 · Nombres entiers et arithmétique · noté sur 20 · 55 minutes</p>
+
+  <!-- Écran 1 : consigne de départ -->
+  <section class="carte" id="ecran-consigne" aria-labelledby="t-consigne">
+    <h2 id="t-consigne">Avant de commencer</h2>
+    <p>Pour te concentrer, fais ces trois choses <b>toi-même</b> sur ton téléphone, puis coche chaque case.</p>
+    <label class="coche"><input type="checkbox" class="pre" autocomplete="off"> <span>J’ai activé « Ne pas déranger » (ou le mode concentration).</span></label>
+    <label class="coche"><input type="checkbox" class="pre" autocomplete="off"> <span>J’ai mis mon téléphone en silencieux.</span></label>
+    <label class="coche"><input type="checkbox" class="pre" autocomplete="off"> <span>J’ai fermé les autres applications.</span></label>
+    <p><label for="pseudo">Ton pseudo ou ton numéro (pas ton nom) :</label>
+    <input type="text" id="pseudo" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false"></p>
+    <div class="carte alerte">
+      <p><b>Règles</b></p>
+      <p>• Le chrono démarre quand tu appuies sur « Commencer ».</p>
+      <p>• Si tu quittes cette page, la sortie est comptée. À la <span id="seuil2">3</span>e sortie, ta copie est rendue.</p>
+      <p>• Partie 1 : sans calculatrice. Partie 2 : calculatrice autorisée.</p>
+      <p>• Ton écran reste allumé pendant l’évaluation, si ton navigateur le permet.</p>
+    </div>
+    <p class="ligne"><button class="btn" id="btn-commencer" disabled>Commencer l’évaluation</button></p>
+    <p class="doux">Rien n’est envoyé sur internet : tout reste sur ton téléphone. <a class="lien" href="../../index.html#confidentialite">Confidentialité</a></p>
+  </section>
+
+  <!-- Écran de blocage : évaluation déjà rendue sur cet appareil -->
+  <section class="carte alerte" id="ecran-verrou" hidden aria-live="polite">
+    <h2>Évaluation déjà rendue</h2>
+    <p>Cette évaluation a déjà été rendue sur cet appareil. Il n’est pas possible de la refaire ici.</p>
+    <p>Si tu dois la repasser, demande à ton professeur ou ta professeure.</p>
+  </section>
+
+  <!-- Écran 2 : la copie (rempli par le script) -->
+  <section id="ecran-copie" hidden>
+    <div class="carte" id="grille"></div>
+    <div id="questions"></div>
+    <div class="carte" id="zone-redac"></div>
+    <p class="ligne"><button class="btn" id="btn-rendre">📝 Rendre ma copie</button></p>
+  </section>
+
+  <!-- Écran 3 : résultat -->
+  <section class="carte" id="ecran-resultat" hidden aria-live="polite"></section>
+
+  <p class="doux" id="pied">
+    <span class="ligne">Taille du texte :
+      <button class="btn clair" id="txt-moins" aria-label="Réduire le texte">A−</button>
+      <button class="btn clair" id="txt-plus" aria-label="Agrandir le texte">A+</button>
+    </span>
+  </p>
+  <p class="doux"><a class="lien" href="../../index.html">← Toutes les évaluations</a> · <a class="lien" href="../../index.html#apropos">À propos</a> · Conçu par Tom Rougeaud</p>
+</main>
+
+<!-- Fenêtre d’avertissement quand l’élève a quitté la page -->
+<dialog id="dlg-sortie" aria-labelledby="dlg-titre">
+  <h2 id="dlg-titre">Tu as quitté la page</h2>
+  <p id="dlg-texte"></p>
+  <p class="ligne"><button class="btn" id="dlg-ok">J’ai compris</button></p>
+</dialog>
+
+<script>
+/* ============================================================
+   SECTION : Constantes et accès au contenu
+   ============================================================ */
+"use strict";
+const D = JSON.parse(document.getElementById("donnees").textContent); /* contenu pédagogique */
+const ORDRE = ["che", "mod", "rep", "rai", "cal", "com"];             /* ordre d’affichage des compétences */
+const PAS_TEXTE = 1;                                                  /* px ajoutés ou retirés par appui sur A+ / A− */
+
+/* ============================================================
+   SECTION : Stockage protégé (try/catch + repli en mémoire)
+   ============================================================ */
+const memoire = {}; /* repli si le stockage du navigateur est indisponible */
+function lire(cle) {
+  try { const v = localStorage.getItem(cle); return v == null ? null : JSON.parse(v); }
+  catch (e) { return memoire[cle] === undefined ? null : memoire[cle]; }
+}
+function ecrire(cle, valeur) {
+  memoire[cle] = valeur;
+  try { localStorage.setItem(cle, JSON.stringify(valeur)); } catch (e) { /* quota ou navigation privée : on garde la mémoire */ }
+}
+function effacer(cle) {
+  delete memoire[cle];
+  try { localStorage.removeItem(cle); } catch (e) { /* rien à faire */ }
+}
+
+/* ============================================================
+   SECTION : État de l’évaluation
+   ============================================================ */
+const CLE_ETAT = D.cle + ":etat";
+const CLE_PREFS = D.cle + ":prefs";
+const CLE_VERROU = D.cle + ":verrou"; /* marqueur « copie rendue » : empêche de refaire l’évaluation après la correction */
+let etat = null;          /* état en cours (sauvegardé à chaque changement) */
+let minuteur = null;      /* identifiant du setInterval du chrono */
+let verrouEcran = null;   /* objet Wake Lock en cours */
+
+/* Toutes les questions à plat, avec un numéro stable */
+const QUESTIONS = [];
+D.auto.forEach(q => QUESTIONS.push(Object.assign({ partie: 1 }, q)));
+D.exos.forEach((x, i) => x.qs.forEach(q => QUESTIONS.push(Object.assign({ partie: 2, exo: i }, q))));
+QUESTIONS.forEach((q, i) => { q.id = i; });
+const TOTAL = QUESTIONS.reduce((s, q) => s + q.pts, 0) + D.redac;
+
+/* État neuf */
+function etatNeuf(tentative) {
+  return { v: 1, tentative: tentative || 1, pseudo: "", t0: null, fin: null, reps: {}, sorties: 0, horsMs: 0, cache: null,
+           rendue: false, motif: "", points: {}, auto: {} };
+}
+
+/* Charge l’état sauvegardé, en vérifiant sa forme avant de l’utiliser */
+function chargerEtat() {
+  const s = lire(CLE_ETAT);
+  if (s && s.v === 1 && typeof s.reps === "object" && typeof s.sorties === "number") return s;
+  return etatNeuf(1);
+}
+function sauver() { ecrire(CLE_ETAT, etat); }
+
+/* ============================================================
+   SECTION : Outils d’affichage (jamais d’innerHTML)
+   ============================================================ */
+/* Crée un élément avec classe et texte */
+function el(nom, classe, texte) {
+  const e = document.createElement(nom);
+  if (classe) e.className = classe;
+  if (texte != null) e.textContent = texte;
+  return e;
+}
+/* Écrit un texte où **mot** est surligné */
+function texteMarque(parent, s) {
+  s.split("**").forEach((morceau, i) => {
+    if (i % 2) parent.appendChild(el("span", "surligne", morceau));
+    else if (morceau) parent.appendChild(document.createTextNode(morceau));
+  });
+}
+const fr = x => String(Math.round(x * 100) / 100).replace(".", ",");   /* nombre à la française */
+const ptsTxt = p => fr(p) + " pt" + (p > 1 ? "s" : "");
+const duree = ms => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + " min " + String(s % 60).padStart(2, "0") + " s"; };
+
+/* ============================================================
+   SECTION : Lecture d’une réponse numérique
+   (reprend les règles de l’appli du manuel : virgule, espaces, unités, fraction simple)
+   ============================================================ */
+function lireNombre(s) {
+  if (s == null) return NaN;
+  const t = String(s).trim().replace(/[\s  ]/g, "")
+    .replace(/[€%°]|cm³|cm²|m²|m³|cm|mois|kg|L$|m$/gi, "")
+    .replace("−", "-").replace(",", ".");
+  if (/^[-+]?\d*\.?\d+\/\d+$/.test(t)) { const p = t.split("/"); return +p[0] / +p[1]; }
+  return t === "" ? NaN : Number(t);
+}
+/* Vrai si la réponse saisie est dans la tolérance de la valeur attendue */
+function reponseNumeriqueJuste(q, saisie) {
+  const x = lireNombre(saisie);
+  return Number.isFinite(x) && Math.abs(x - q.v) <= (q.tol == null ? 1e-6 : q.tol);
+}
+
+/* ============================================================
+   SECTION : Construction de la copie
+   ============================================================ */
+/* Construit le tableau « compétence / ce que je sais faire / points » */
+function construireGrille() {
+  const zone = document.getElementById("grille");
+  zone.textContent = "";
+  const parComp = {};
+  QUESTIONS.forEach(q => { parComp[q.comp] = (parComp[q.comp] || 0) + q.pts; });
+  parComp.com = (parComp.com || 0) + D.redac;
+  zone.appendChild(el("h2", null, "Ce que l’on évalue"));
+  const t = el("table");
+  const tete = el("tr");
+  ["Compétence", "Ce que je sais faire", "Points"].forEach(h => tete.appendChild(el("th", null, h)));
+  t.appendChild(tete);
+  ORDRE.filter(c => parComp[c]).forEach(c => {
+    const l = el("tr");
+    l.appendChild(el("td", null, D.competences[c]));
+    l.appendChild(el("td", null, D.grille[c]));
+    l.appendChild(el("td", null, ptsTxt(parComp[c])));
+    t.appendChild(l);
+  });
+  zone.appendChild(t);
+}
+
+/* Construit un tableau de données (document de l’exercice) */
+function construireDoc(doc) {
+  const bloc = el("div");
+  const t = el("table");
+  const tete = el("tr");
+  doc.entete.forEach(h => tete.appendChild(el("th", null, h)));
+  t.appendChild(tete);
+  doc.lignes.forEach(ligne => {
+    const l = el("tr");
+    ligne.forEach(c => l.appendChild(el("td", null, c)));
+    t.appendChild(l);
+  });
+  bloc.appendChild(t);
+  bloc.appendChild(el("p", "doux", doc.source));
+  return bloc;
+}
+
+/* Construit une question (choix, nombre ou réponse rédigée) */
+function construireQuestion(q) {
+  const cadre = el("div", "q");
+  cadre.dataset.id = q.id;
+  const titre = el("p", "tq");
+  titre.appendChild(el("span", null, (q.id + 1) + ". " + q.t));
+  titre.appendChild(el("span", "puce", D.competences[q.comp]));
+  titre.appendChild(el("span", "pts", ptsTxt(q.pts)));
+  cadre.appendChild(titre);
+
+  if (q.choix) {
+    const rang = el("div", "choix");
+    rang.setAttribute("role", "group");
+    rang.setAttribute("aria-label", "Réponses possibles à la question " + (q.id + 1));
+    q.choix.forEach((c, j) => {
+      const b = el("button", "ch", c);
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(etat.reps[q.id] === j));
+      b.addEventListener("click", () => {
+        if (etat.rendue) return;
+        etat.reps[q.id] = j; sauver();
+        rang.querySelectorAll(".ch").forEach((x, k) => x.setAttribute("aria-pressed", String(k === j)));
+      });
+      rang.appendChild(b);
+    });
+    cadre.appendChild(rang);
+  } else if (q.v != null) {
+    const ligne = el("div", "ligne");
+    if (q.lab) ligne.appendChild(el("span", null, q.lab));
+    const champ = el("input");
+    champ.type = "text"; champ.inputMode = "decimal"; champ.autocomplete = "off";
+    champ.setAttribute("aria-label", "Réponse à la question " + (q.id + 1));
+    champ.placeholder = "seulement le nombre"; champ.value = etat.reps[q.id] || "";
+    champ.addEventListener("input", () => { if (!etat.rendue) { etat.reps[q.id] = champ.value; sauver(); } });
+    ligne.appendChild(champ);
+    cadre.appendChild(ligne);
+    cadre.appendChild(el("p", "doux", "Écris seulement le nombre, sans mot ni unité."));
+  } else {
+    const zone = el("textarea");
+    zone.rows = (q.lignes || 1) + 1; zone.autocomplete = "off"; zone.spellcheck = false;
+    zone.setAttribute("aria-label", "Réponse rédigée à la question " + (q.id + 1));
+    zone.placeholder = "Je réponds avec une phrase."; zone.value = etat.reps[q.id] || "";
+    zone.addEventListener("input", () => { if (!etat.rendue) { etat.reps[q.id] = zone.value; sauver(); } });
+    cadre.appendChild(zone);
+  }
+  cadre.appendChild(el("div", "retour"));
+  return cadre;
+}
+
+/* Construit toute la copie : parties, exercices, documents, rédaction */
+function construireCopie() {
+  construireGrille();
+  const zone = document.getElementById("questions");
+  zone.textContent = "";
+
+  const p1 = el("div", "carte");
+  p1.appendChild(el("p", "bandeau-partie", "Partie 1 · Automatismes · sans calculatrice"));
+  p1.appendChild(el("p", "doux", "Réponds sans justifier."));
+  QUESTIONS.filter(q => q.partie === 1).forEach(q => p1.appendChild(construireQuestion(q)));
+  zone.appendChild(p1);
+
+  zone.appendChild(el("p", "bandeau-partie", "Partie 2 · Problèmes · calculatrice autorisée · justifie tes réponses"));
+  D.exos.forEach((x, i) => {
+    const c = el("div", "carte");
+    c.appendChild(el("h2", null, "Exercice " + (i + 1) + " · " + x.t));
+    if (x.doc) c.appendChild(construireDoc(x.doc));
+    if (x.intro) { const p = el("p"); texteMarque(p, x.intro); c.appendChild(p); }
+    QUESTIONS.filter(q => q.partie === 2 && q.exo === i).forEach(q => c.appendChild(construireQuestion(q)));
+    zone.appendChild(c);
+  });
+
+  const r = document.getElementById("zone-redac");
+  r.textContent = "";
+  r.appendChild(el("p", "bandeau-partie", "✍️ Rédaction · " + ptsTxt(D.redac)));
+  r.appendChild(el("p", null, "Phrases complètes, calculs posés, unités, résultats encadrés. Tu t’auto-évalues après avoir rendu ta copie."));
+  r.appendChild(el("div", "retour"));
+}
+
+/* ============================================================
+   SECTION : Chrono
+   ============================================================ */
+/* Secondes restantes selon l’heure de départ enregistrée */
+function secondesRestantes() {
+  return Math.max(0, D.dureeMin * 60 - Math.floor((Date.now() - etat.t0) / 1000));
+}
+/* Met à jour l’affichage du chrono ; rend la copie quand le temps est écoulé */
+function tictac() {
+  if (!etat || !etat.t0 || etat.rendue) return;
+  const reste = secondesRestantes();
+  const m = Math.floor(reste / 60), s = reste % 60;
+  const c = document.getElementById("chrono");
+  c.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  c.parentElement.classList.toggle("tard", reste < 300); /* 5 dernières minutes en couleur d’alerte */
+  if (reste === 0) rendre("Temps écoulé");
+}
+function demarrerChrono() { tictac(); minuteur = setInterval(tictac, 1000); }
+
+/* ============================================================
+   SECTION : Écran allumé (Wake Lock) — demandé de nouveau au retour sur la page
+   ============================================================ */
+function afficherEtatEcran(texte) { document.getElementById("etat-ecran").textContent = "💡 Écran allumé : " + texte; }
+async function garderEcranAllume() {
+  if (!("wakeLock" in navigator)) { afficherEtatEcran("non pris en charge"); return; }
+  try {
+    verrouEcran = await navigator.wakeLock.request("screen");
+    afficherEtatEcran("oui");
+    verrouEcran.addEventListener("release", () => { verrouEcran = null; if (!etat.rendue) afficherEtatEcran("non"); });
+  } catch (e) { afficherEtatEcran("non (refusé)"); }
+}
+function libererEcran() { try { if (verrouEcran) verrouEcran.release(); } catch (e) { /* déjà libéré */ } verrouEcran = null; }
+
+/* ============================================================
+   SECTION : Détection des sorties de page
+   Limite connue : cela dissuade et laisse une trace ; cela n’empêche pas d’utiliser un autre appareil.
+   ============================================================ */
+/* Enregistre une sortie quand l’élève revient sur la page */
+function compterRetour() {
+  if (!etat.cache) return;
+  etat.horsMs += Date.now() - etat.cache;
+  etat.cache = null;
+  etat.sorties += 1;
+  sauver();
+  document.getElementById("sorties").textContent = etat.sorties;
+  if (etat.sorties >= D.seuilSorties) { rendre("Trop de sorties de la page"); return; }
+  const restant = D.seuilSorties - etat.sorties;
+  document.getElementById("dlg-texte").textContent =
+    "Sortie n°" + etat.sorties + " sur " + D.seuilSorties + ". Il te reste " + restant + " sortie" + (restant > 1 ? "s" : "") + " avant que ta copie soit rendue.";
+  const d = document.getElementById("dlg-sortie");
+  if (typeof d.showModal === "function" && !d.open) d.showModal();
+}
+/* Réagit au passage de la page au premier plan ou à l’arrière-plan */
+function surVisibilite() {
+  if (!etat || !etat.t0 || etat.rendue) return;
+  if (document.hidden) { etat.cache = Date.now(); sauver(); libererEcran(); }
+  else { compterRetour(); if (!etat.rendue) garderEcranAllume(); }
+}
+
+/* ============================================================
+   SECTION : Rendre la copie et calculer les points
+   ============================================================ */
+/* Corrige les questions à réponse sûre ; les réponses rédigées sont à auto-évaluer */
+function rendre(motif) {
+  if (etat.rendue) return;
+  etat.rendue = true; etat.motif = motif || ""; etat.fin = Date.now();
+  if (etat.cache) { etat.horsMs += Date.now() - etat.cache; etat.cache = null; }
+  clearInterval(minuteur); libererEcran();
+  document.getElementById("dlg-sortie").open && document.getElementById("dlg-sortie").close();
+  QUESTIONS.forEach(q => {
+    if (q.choix) etat.auto[q.id] = (etat.reps[q.id] === q.ok) ? q.pts : 0;
+    else if (q.v != null) etat.auto[q.id] = reponseNumeriqueJuste(q, etat.reps[q.id]) ? q.pts : 0;
+  });
+  ecrire(CLE_VERROU, { rendue: true, date: Date.now() }); /* posé avant la correction : plus de nouvelle tentative */
+  sauver();
+  afficherCorrection();
+}
+
+/* Affiche la correction question par question et les boutons d’auto-évaluation */
+function afficherCorrection() {
+  document.getElementById("barre").hidden = false;
+  document.getElementById("ecran-consigne").hidden = true;
+  document.getElementById("ecran-copie").hidden = false;
+  construireCopie();
+  document.querySelectorAll("#questions .ch, #questions input, #questions textarea").forEach(x => { x.disabled = true; });
+  document.getElementById("btn-rendre").hidden = true;
+
+  QUESTIONS.forEach(q => {
+    const cadre = document.querySelector('.q[data-id="' + q.id + '"]');
+    const retour = cadre.querySelector(".retour");
+    retour.textContent = "";
+    if (q.id in etat.auto) {
+      const juste = etat.auto[q.id] > 0;
+      retour.className = "retour " + (juste ? "ok" : "ko");
+      retour.textContent = juste ? "✅ +" + ptsTxt(q.pts) : "❌ 0 pt · réponse attendue : " + q.a;
+    } else {
+      retour.appendChild(el("p", null, "💬 Réponse attendue : " + q.a));
+      retour.appendChild(boutonsAutoEval(String(q.id), q.pts));
+    }
+  });
+  const rr = document.querySelector("#zone-redac .retour");
+  rr.appendChild(boutonsAutoEval("redac", D.redac));
+  afficherResultat();
+}
+
+/* Trois boutons : réussi, en partie, pas réussi */
+function boutonsAutoEval(cle, max) {
+  const p = el("p", "ligne");
+  p.appendChild(el("span", null, "Je me note : "));
+  [[1, "Réussi", max], [0.5, "En partie", max / 2], [0, "Pas réussi", 0]].forEach(o => {
+    const b = el("button", "btn clair", o[1] + " · " + ptsTxt(o[2]));
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(etat.points[cle] === o[0] * max));
+    b.addEventListener("click", () => {
+      etat.points[cle] = o[0] * max; sauver();
+      p.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false"));
+      b.setAttribute("aria-pressed", "true");
+      afficherResultat();
+    });
+    p.appendChild(b);
+  });
+  return p;
+}
+
+/* Calcule et affiche le résumé : points sûrs, points auto-évalués, sorties, durée */
+function afficherResultat() {
+  const sur = Object.keys(etat.auto).reduce((s, k) => s + etat.auto[k], 0);
+  const surMax = QUESTIONS.filter(q => q.id in etat.auto).reduce((s, q) => s + q.pts, 0);
+  const evalMax = TOTAL - surMax;
+  const evalPts = Object.keys(etat.points).reduce((s, k) => s + etat.points[k], 0);
+  const restants = QUESTIONS.filter(q => !(q.id in etat.auto) && !(String(q.id) in etat.points)).length + (("redac" in etat.points) ? 0 : 1);
+
+  const z = document.getElementById("ecran-resultat");
+  z.hidden = false; z.textContent = "";
+  z.appendChild(el("h2", null, restants ? "Note provisoire" : "Ma note"));
+  z.appendChild(el("p", "gros", fr(sur + evalPts) + " / " + fr(TOTAL)));
+  if (restants) z.appendChild(el("p", "doux", "Encore " + restants + " réponse" + (restants > 1 ? "s" : "") + " à auto-évaluer : compare avec la réponse attendue, puis appuie sur ta note."));
+  const dl = el("dl", "resume");
+  const ligne = (a, b) => { dl.appendChild(el("dt", null, a)); dl.appendChild(el("dd", null, b)); };
+  ligne("Pseudo", etat.pseudo || "(aucun)");
+  ligne("Points corrigés automatiquement", fr(sur) + " / " + fr(surMax));
+  ligne("Points que j’ai notés moi-même (à vérifier par mon professeur ou ma professeure)", fr(evalPts) + " / " + fr(evalMax));
+  ligne("Durée de l’évaluation", duree((etat.fin || Date.now()) - etat.t0));
+  ligne("Sorties de la page", etat.sorties + " (" + duree(etat.horsMs) + " hors de la page)");
+  ligne("Fin", etat.motif || "Copie rendue par l’élève");
+  ligne("Date", new Date(etat.fin || Date.now()).toLocaleString("fr-FR"));
+  ligne("Tentative n°", String(etat.tentative));
+  z.appendChild(dl);
+  z.appendChild(el("p", null, "Montre cet écran à ton professeur ou ta professeure."));
+  const rang = el("p", "ligne");
+  const bExp = el("button", "btn clair", "Exporter mes résultats (JSON)"); bExp.type = "button";
+  bExp.addEventListener("click", exporter);
+  rang.appendChild(bExp);
+  z.appendChild(rang);
+  z.appendChild(el("p", "doux", "Le fichier exporté est à garder et à protéger par toi-même. Il ne contient ni ton nom ni ton adresse."));
+}
+
+/* Télécharge les résultats dans un fichier JSON (sans donnée identifiante autre que le pseudo saisi) */
+function exporter() {
+  const sortie = { application: "evaluation-3pm-diviseurs", version: D.version, pseudo: etat.pseudo, date: new Date(etat.fin).toISOString(),
+                   dureeSecondes: Math.round((etat.fin - etat.t0) / 1000), sorties: etat.sorties, horsPageSecondes: Math.round(etat.horsMs / 1000),
+                   motifFin: etat.motif, pointsAuto: etat.auto, pointsAutoEvalues: etat.points };
+  try {
+    const blob = new Blob([JSON.stringify(sortie, null, 1)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "evaluation-3pm-diviseurs.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  } catch (e) { alert("L’export n’a pas pu se faire sur cet appareil."); }
+}
+
+/* ============================================================
+   SECTION : Démarrage de l’évaluation et événements
+   ============================================================ */
+/* Pseudo : lettres, chiffres, espace, tiret et tiret bas seulement */
+function pseudoValide(s) { return /^[\p{L}\p{N} _-]{0,20}$/u.test(s); }
+
+function commencer() {
+  const champ = document.getElementById("pseudo");
+  const pseudo = champ.value.trim();
+  if (!pseudoValide(pseudo)) { alert("Le pseudo ne peut contenir que des lettres, des chiffres, un espace, un tiret ou un tiret bas."); return; }
+  etat.pseudo = pseudo; etat.t0 = Date.now(); sauver();
+  document.getElementById("ecran-consigne").hidden = true;
+  lancerCopie();
+}
+
+/* Affiche la copie et démarre chrono, écran allumé et surveillance */
+function lancerCopie() {
+  document.getElementById("ecran-consigne").hidden = true; /* aussi après un rechargement de la page en cours d’évaluation */
+  document.getElementById("barre").hidden = false;
+  document.getElementById("sorties").textContent = etat.sorties;
+  document.getElementById("ecran-copie").hidden = false;
+  construireCopie();
+  demarrerChrono(); garderEcranAllume();
+}
+
+function initialiser() {
+  document.getElementById("seuil").textContent = D.seuilSorties;
+  document.getElementById("seuil2").textContent = D.seuilSorties;
+  const prefs = lire(CLE_PREFS) || {};
+  appliquerTaille(typeof prefs.taille === "number" ? prefs.taille : 17);
+
+  etat = chargerEtat();
+  if (etat.rendue) { afficherCorrection(); return; }
+  if (etat.t0) {
+    /* l’élève a rechargé la page pendant l’évaluation : on reprend, et on compte la sortie si la page était masquée */
+    if (etat.cache) compterRetour();
+    if (!etat.rendue) lancerCopie();
+    return;
+  }
+  /* copie déjà rendue puis données effacées : pas de nouvelle tentative */
+  if (lire(CLE_VERROU)) {
+    document.getElementById("ecran-consigne").hidden = true;
+    document.getElementById("ecran-verrou").hidden = false;
+    return;
+  }
+  /* cases à cocher de la consigne */
+  const cases = Array.from(document.querySelectorAll(".pre"));
+  const bouton = document.getElementById("btn-commencer");
+  cases.forEach(c => c.addEventListener("change", () => { bouton.disabled = !cases.every(x => x.checked); }));
+  bouton.addEventListener("click", commencer);
+}
+
+/* Taille du texte réglable */
+function appliquerTaille(px) {
+  const t = Math.min(26, Math.max(14, px));
+  document.documentElement.style.setProperty("--taille", t + "px");
+  ecrire(CLE_PREFS, { taille: t });
+}
+function tailleCourante() { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--taille")) || 17; }
+
+document.getElementById("txt-moins").addEventListener("click", () => appliquerTaille(tailleCourante() - 2 * PAS_TEXTE));
+document.getElementById("txt-plus").addEventListener("click", () => appliquerTaille(tailleCourante() + 2 * PAS_TEXTE));
+document.getElementById("btn-rendre").addEventListener("click", () => { if (confirm("Rendre ta copie maintenant ?")) rendre("Copie rendue par l’élève"); });
+document.getElementById("dlg-ok").addEventListener("click", () => document.getElementById("dlg-sortie").close());
+document.addEventListener("visibilitychange", surVisibilite);
+
+/* Erreur imprévue : message clair, sans détail technique */
+window.addEventListener("error", () => {
+  const p = document.getElementById("pied");
+  if (p && !document.getElementById("msg-erreur")) { const m = el("p", "retour ko", "Un problème est survenu, recommence."); m.id = "msg-erreur"; p.parentNode.insertBefore(m, p); }
+});
+
+/* Mise hors ligne : le service worker garde la page en mémoire */
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("../../sw.js").catch(() => { /* hors ligne non disponible : la page marche quand même */ }); }
+
+initialiser();
+</script>
+</body>
+</html>
