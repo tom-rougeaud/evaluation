@@ -3,247 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1e3a5f">
-<!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de ce fichier sont autorisés (empreintes ajoutées par outils/csp.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-i1Q1a48o6/JnDLxXzPE6/Zw7Gs+i6wrQRsaAKG0YS4A='; style-src 'sha256-P4h1lz+8dEXXD7L6pmWTZExPrCz0dD/ypGRTMsCVfaM='; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#1D2240">
+<!-- Politique de sécurité : aucune ressource distante -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
 <title>Évaluations · Tom Rougeaud</title>
 <!--
-  Projet : Évaluations (accueil, choix du niveau)  ·  Version : 1.0.1  ·  Date : 29/11/2026
+  Projet : Évaluations (accueil)  ·  Version : 2.0.0  ·  Date : 29/11/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 -->
-<style>
-/* ===== SECTION : Variables (palette sobre, sans couleur vive) ===== */
-:root {
-  --fond: #eef2f6; --carte: #ffffff; --encre: #1b2733; --doux: #4a5a6a;
-  --marine: #1e3a5f; --accent: #2c6e72; --trait: #c9d3dd; --rayon: 14px; --taille: 17px;
-}
-
-/* ===== SECTION : Mise en page générale ===== */
-* { box-sizing: border-box; }
-html { font-size: var(--taille); -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--fond); color: var(--encre); font-family: "Segoe UI", Arial, sans-serif; line-height: 1.5;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-}
-main { max-width: 760px; margin: 0 auto; padding: 14px 14px 60px; }
-h1 { font-size: 1.4rem; margin: 6px 0 4px; }
-h2 { font-size: 1.1rem; margin: 0 0 6px; }
-p { margin: 6px 0; }
-[hidden] { display: none !important; }
-.doux { color: var(--doux); font-size: .9rem; }
-
-/* ===== SECTION : Composants ===== */
-.carte { background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 14px; margin: 12px 0; }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 8px 16px;
-  border-radius: 999px; border: 2px solid var(--marine); background: var(--marine); color: #fff; font: inherit; font-weight: 600;
-  cursor: pointer; text-decoration: none;
-}
-.btn.clair { background: #fff; color: var(--marine); }
-.btn[aria-disabled=true] { opacity: .55; cursor: not-allowed; }
-.btn:focus-visible, a:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
-.lien { color: var(--marine); font-weight: 600; }
-.ligne { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.niveau h2 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.etiquette { font-size: .78rem; padding: 1px 10px; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; }
-.etiquette.bientot { border-color: var(--doux); color: var(--doux); }
-dialog { border: 3px solid var(--marine); border-radius: var(--rayon); max-width: 92vw; width: 440px; padding: 18px; color: var(--encre); }
-dialog::backdrop { background: rgba(20, 30, 45, .6); }
-svg.schema { max-width: 100%; height: auto; }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-</style>
 </head>
 <body>
 <main>
 
-<!-- ===== SECTION : Vue d’accueil (choix du niveau) ===== -->
+<!-- ===== SECTION : Vue d’accueil ===== -->
 <section id="vue-accueil">
-  <h1>Évaluations de maths</h1>
-  <p class="doux">Choisis ton niveau, puis ton chapitre. Chaque évaluation dure environ une séance.</p>
+  <div class="titre-page"><div class="sur">Maths · voie professionnelle</div><h1>Évaluations de maths</h1></div>
+  <p class="doux">Évaluations corrigées automatiquement : QCM et valeurs à écrire. Tu vois ta correction détaillée dès que tu rends ta copie.</p>
 
-  <div class="carte niveau">
-    <h2>3PM · 3ème Prépa-Métiers <span class="etiquette">disponible</span></h2>
-    <p>Évaluations au format du brevet, série professionnelle, noté sur 20.</p>
-    <p class="ligne"><a class="btn" href="3pm/diviseurs/index.html">Chapitre 1 · Nombres entiers et arithmétique</a></p>
-    <p class="doux">Autres chapitres : bientôt.</p>
+  <div class="carte accent">
+    <h2>Je passe une évaluation</h2>
+    <p>Il te faut le code personnel donné par ton professeur(e).</p>
+    <p class="ligne"><a class="btn marque" href="eleve/index.html">Passer une évaluation</a></p>
   </div>
 
-  <div class="carte niveau"><h2>CAP <span class="etiquette bientot">bientôt</span></h2><p class="doux">Les évaluations arrivent.</p></div>
-  <div class="carte niveau"><h2>2de pro <span class="etiquette bientot">bientôt</span></h2><p class="doux">Les évaluations arrivent.</p></div>
-  <div class="carte niveau"><h2>1re pro <span class="etiquette bientot">bientôt</span></h2><p class="doux">Les évaluations arrivent.</p></div>
-  <div class="carte niveau"><h2>Tle pro <span class="etiquette bientot">bientôt</span></h2><p class="doux">Les évaluations arrivent.</p></div>
+  <div class="carte niveau">
+    <h2>Niveaux <span class="etiquette">3PM disponible</span></h2>
+    <p><b>3PM · 3ème Prépa-Métiers :</b> Chapitre 1, Nombres entiers et arithmétique. Les autres niveaux (CAP, 2de pro, 1re pro, Tle pro) arrivent.</p>
+  </div>
 
-  <p class="ligne"><button class="btn clair" id="btn-installer">Installer l’appli</button></p>
+  <div class="carte">
+    <h2>Espace enseignant(e)</h2>
+    <p class="ligne"><a class="btn clair" href="admin/index.html">Accéder à l’espace enseignant(e)</a></p>
+  </div>
+
+  <p class="ligne"><button class="btn clair" id="btn-installer" type="button">Installer l’appli</button></p>
   <p class="doux"><a class="lien" href="#apropos">À propos</a> · <a class="lien" href="#confidentialite">Confidentialité</a> · Conçu par Tom Rougeaud</p>
 </section>
 
 <!-- ===== SECTION : Vue « À propos » ===== -->
 <section id="vue-apropos" hidden>
-  <h1>À propos</h1>
+  <div class="titre-page"><div class="sur">Évaluations</div><h1>À propos</h1></div>
   <div class="carte">
-    <p>Évaluations de mathématiques pour la voie professionnelle : 3PM, CAP, 2de pro, 1re pro et Tle pro. Aujourd’hui, seul le chapitre 1 de 3PM est disponible.</p>
-    <p><b>Version :</b> 1.0.1 (29/11/2026).</p>
+    <p>Évaluations de mathématiques pour la voie professionnelle. Aujourd’hui : chapitre 1 de 3PM. Les questions sont des QCM ou des valeurs à écrire ; la correction est automatique, faite par le serveur, et détaillée.</p>
+    <p><b>Version :</b> 2.0.0 (29/11/2026).</p>
     <p><b>Conçu par :</b> Tom Rougeaud. <b>Réalisé avec l’aide de l’IA :</b> Claude Sonnet 5.5 (Anthropic).</p>
     <p><b>Licence :</b> CC BY-NC 4.0.</p>
-    <p><b>Limites connues :</b> la page compte les sorties de l’élève et garde l’écran allumé, mais elle ne peut pas régler le téléphone à sa place ni empêcher l’usage d’un autre appareil. Dans cette version, la correction est faite dans la page : un élève très motivé pourrait lire les réponses dans le code. Une fois la copie rendue, l’évaluation ne peut plus être refaite sur cet appareil, sauf si l’élève vide toutes les données du navigateur.</p>
-    <p class="ligne"><button class="btn clair" id="btn-installer2">Installer l’appli</button></p>
+    <p><b>Unités :</b> pour une valeur, l’unité est facultative ; si elle est donnée, elle doit être la bonne (« 50 », « 50 € », « 50 euros » ou « 50 EURO » sont acceptés ; « 50 % » ne l’est pas). Les décimales peuvent s’écrire avec une virgule ou un point.</p>
+    <p><b>Limites connues :</b> la page compte les sorties de l’élève et garde l’écran allumé, mais elle ne peut pas régler le téléphone à sa place ni empêcher l’usage d’un autre appareil. Cela dissuade et laisse une trace ; cela ne remplace pas la surveillance. Un élève qui n’a pas internet ne peut pas rendre sa copie.</p>
+    <p class="ligne"><button class="btn clair" id="btn-installer2" type="button">Installer l’appli</button></p>
   </div>
   <p><a class="lien" href="#">← Retour</a></p>
 </section>
 
 <!-- ===== SECTION : Vue « Confidentialité » ===== -->
 <section id="vue-confidentialite" hidden>
-  <h1>Confidentialité</h1>
+  <div class="titre-page"><div class="sur">Évaluations</div><h1>Confidentialité</h1></div>
   <div class="carte">
-    <p><b>Rien n’est envoyé sur internet.</b> Les réponses, le pseudo, la durée et le nombre de sorties restent dans ton navigateur, sur ton appareil.</p>
-    <p><b>Pseudo :</b> écris un pseudo ou un numéro, jamais ton nom ni ton adresse.</p>
-    <p><b>Export :</b> le bouton « Exporter mes résultats » crée un fichier sur ton appareil. Tu le gardes et tu le protèges toi-même. Il ne contient ni ton nom ni ton adresse.</p>
-    <p><b>Effacer :</b> le bouton ci-dessous efface sur cet appareil tes réponses, ton pseudo et tes réglages. Il garde un seul marqueur « évaluation déjà rendue » (sans donnée personnelle), pour qu’on ne puisse pas refaire une évaluation après avoir vu la correction. Une fois la copie rendue, l’évaluation ne peut plus être recommencée sur cet appareil.</p>
-    <p class="ligne"><button class="btn clair" id="btn-effacer">Effacer mes données</button></p>
+    <h2>Ce qui est enregistré</h2>
+    <ul>
+      <li>Ton <b>nom, ton prénom et ta classe</b> : ils viennent de la liste de classe que ton professeur(e) a importée. Tu ne les tapes jamais.</li>
+      <li>Ton <b>code personnel</b> : le serveur n’en garde qu’une empreinte, pas le code lui-même.</li>
+      <li>Tes <b>réponses</b>, l’<b>heure de début et de fin</b>, le <b>nombre de sorties</b> de la page, le <b>temps passé hors de la page</b>, ta <b>note</b>.</li>
+      <li>Les <b>aménagements</b> décidés par ton professeur(e) (temps supplémentaire, taille du texte, sorties tolérées), sans leur motif.</li>
+    </ul>
+    <h2>Ce qui n’est jamais envoyé</h2>
+    <p>Le contenu de ton appareil (photos, messages, contacts, applis), la caméra, le micro, ta position, ton historique, les autres onglets, tes réglages (silencieux, ne pas déranger). Aucun traceur, aucune publicité, aucun cookie de suivi.</p>
+    <h2>Qui y a accès, où, combien de temps</h2>
+    <ul>
+      <li>Seul(e) ton professeur(e) voit les copies, avec un identifiant et un mot de passe.</li>
+      <li>Les données sont hébergées dans l’Union européenne, chez un hébergeur de base de données (Supabase, région Paris).</li>
+      <li>Elles sont gardées le temps de l’année scolaire, puis supprimées par ton professeur(e).</li>
+      <li>Le serveur voit l’adresse réseau de ta connexion, comme tout site. Elle ne sert qu’à bloquer les essais de code ratés et est supprimée après 24 heures.</li>
+    </ul>
+    <h2>Sur ton appareil</h2>
+    <p>Un jeton de connexion est gardé dans l’onglet jusqu’à sa fermeture, et ton choix pour la fenêtre d’installation. Tes réponses, elles, sont envoyées au serveur au fur et à mesure et ne restent pas dans le navigateur.</p>
+    <p class="ligne"><button class="btn clair" id="btn-effacer" type="button">Effacer les données de cet appareil</button></p>
     <p id="msg-effacer" class="doux" role="status" aria-live="polite"></p>
-    <p><b>Aucun suivi :</b> pas de compteur de visites, pas de publicité, pas de service extérieur.</p>
+    <h2>Tes droits</h2>
+    <p>Tu peux demander à ton professeur(e) de voir, corriger ou supprimer tes données. En cas de difficulté, tu peux contacter le ou la délégué(e) à la protection des données de ton établissement ou la CNIL (cnil.fr).</p>
+    <p class="doux">Il n’y a pas d’export ni d’import : tes résultats sont chez ton professeur(e) et ta correction peut s’imprimer ou s’enregistrer en PDF depuis la page de correction.</p>
   </div>
   <p><a class="lien" href="#">← Retour</a></p>
 </section>
 
 </main>
-
-<!-- ===== SECTION : Fenêtre d’installation ===== -->
-<dialog id="dlg-installer" aria-labelledby="dlg-i-titre">
-  <h2 id="dlg-i-titre">Installer l’appli sur ton téléphone ?</h2>
-  <p>Tu retrouveras les évaluations sur ton écran d’accueil, même sans internet. Rien n’est envoyé à un tiers.</p>
-  <div id="dlg-i-ios" hidden>
-    <p><b>Sur iPhone ou iPad :</b></p>
-    <p>1. Appuie sur « Partager ». 2. Choisis « Sur l’écran d’accueil ». 3. Appuie sur « Ajouter ».</p>
-    <div id="schema-ios"></div>
-  </div>
-  <div id="dlg-i-menu" hidden>
-    <p>Ton navigateur ne propose pas l’installation en un appui. Ouvre son menu, puis choisis « Installer l’appli » ou « Ajouter à l’écran d’accueil ».</p>
-  </div>
-  <p class="ligne">
-    <button class="btn" id="i-installer">Installer l’appli</button>
-    <button class="btn clair" id="i-plus-tard">Plus tard</button>
-    <button class="btn clair" id="i-jamais">Ne plus proposer</button>
-  </p>
-</dialog>
-
-<script>
-/* ============================================================
-   SECTION : Constantes
-   ============================================================ */
-"use strict";
-const CLE_INSTALL = "evaluation-v1:installation"; /* choix mémorisé pour la fenêtre d’installation */
-const DELAI_AFFICHAGE_MS = 8000;                  /* 8 s d’usage avant de proposer l’installation */
-const DELAI_PLUS_TARD_MS = 3 * 24 * 3600 * 1000;  /* « Plus tard » : la fenêtre revient après 3 jours */
-
-/* ============================================================
-   SECTION : Stockage protégé (try/catch + repli en mémoire)
-   ============================================================ */
-const memoire = {};
-function lire(cle) {
-  try { const v = localStorage.getItem(cle); return v == null ? null : JSON.parse(v); }
-  catch (e) { return memoire[cle] === undefined ? null : memoire[cle]; }
-}
-function ecrire(cle, valeur) {
-  memoire[cle] = valeur;
-  try { localStorage.setItem(cle, JSON.stringify(valeur)); } catch (e) { /* stockage indisponible : on garde la mémoire */ }
-}
-
-/* ============================================================
-   SECTION : Vues (accueil, à propos, confidentialité) selon l’ancre de l’adresse
-   ============================================================ */
-function afficherVue() {
-  const h = location.hash.replace("#", "");
-  const vue = (h === "apropos" || h === "confidentialite") ? h : "accueil";
-  ["accueil", "apropos", "confidentialite"].forEach(v => { document.getElementById("vue-" + v).hidden = (v !== vue); });
-  window.scrollTo(0, 0);
-}
-window.addEventListener("hashchange", afficherVue);
-
-/* ============================================================
-   SECTION : Installation (PWA)
-   ============================================================ */
-let invite = null; /* événement beforeinstallprompt gardé en mémoire (Android, Chrome, Edge) */
-const dlg = document.getElementById("dlg-installer");
-const estIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-const dejaInstallee = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-
-/* Dessine un schéma simple du bouton « Partager » (SVG construit sans innerHTML) */
-function dessinerSchemaIOS() {
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("viewBox", "0 0 220 70"); svg.setAttribute("class", "schema");
-  svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Schéma : le bouton Partager est un carré avec une flèche vers le haut.");
-  const carre = document.createElementNS(ns, "rect");
-  [["x", 20], ["y", 22], ["width", 36], ["height", 38], ["rx", 6], ["fill", "none"], ["stroke", "#1e3a5f"], ["stroke-width", 3]].forEach(a => carre.setAttribute(a[0], a[1]));
-  const fleche = document.createElementNS(ns, "path");
-  fleche.setAttribute("d", "M38 40 V6 M26 18 L38 6 L50 18");
-  [["fill", "none"], ["stroke", "#1e3a5f"], ["stroke-width", 3], ["stroke-linecap", "round"]].forEach(a => fleche.setAttribute(a[0], a[1]));
-  const texte = document.createElementNS(ns, "text");
-  [["x", 72], ["y", 44], ["font-size", 16], ["fill", "#1b2733"]].forEach(a => texte.setAttribute(a[0], a[1]));
-  texte.textContent = "Partager → Sur l’écran d’accueil";
-  svg.appendChild(carre); svg.appendChild(fleche); svg.appendChild(texte);
-  const zone = document.getElementById("schema-ios");
-  zone.textContent = ""; zone.appendChild(svg);
-}
-
-/* Ouvre la fenêtre d’installation (si l’appli n’est pas déjà installée) */
-function ouvrirInstallation() {
-  if (dejaInstallee()) return;
-  const ios = estIOS && !invite;
-  const menu = !ios && !invite; /* navigateur sans installation en un appui : on explique le menu */
-  document.getElementById("dlg-i-ios").hidden = !ios;
-  document.getElementById("dlg-i-menu").hidden = !menu;
-  document.getElementById("i-installer").hidden = ios || menu; /* sur iPhone, l’installation ne se lance pas par du code */
-  if (ios) dessinerSchemaIOS();
-  if (typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
-}
-
-window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); invite = e; });
-window.addEventListener("appinstalled", () => { invite = null; if (dlg.open) dlg.close(); });
-
-document.getElementById("i-installer").addEventListener("click", async () => {
-  if (!invite) { dlg.close(); return; }
-  invite.prompt();
-  try { await invite.userChoice; } catch (e) { /* choix annulé */ }
-  invite = null; dlg.close();
-});
-document.getElementById("i-plus-tard").addEventListener("click", () => { ecrire(CLE_INSTALL, { etat: "plusTard", quand: Date.now() }); dlg.close(); });
-document.getElementById("i-jamais").addEventListener("click", () => { ecrire(CLE_INSTALL, { etat: "jamais", quand: Date.now() }); dlg.close(); });
-/* Efface les données de l’appli (préfixe evaluation-v1:) sauf les marqueurs « verrou » */
-document.getElementById("btn-effacer").addEventListener("click", () => {
-  if (!confirm("Effacer tes réponses, ton pseudo et tes réglages sur cet appareil ?")) return;
-  let n = 0;
-  try {
-    Object.keys(localStorage).filter(k => k.indexOf("evaluation-v1:") === 0 && !/:verrou$/.test(k)).forEach(k => { localStorage.removeItem(k); n++; });
-  } catch (e) { /* stockage indisponible : rien à effacer */ }
-  Object.keys(memoire).filter(k => k.indexOf("evaluation-v1:") === 0 && !/:verrou$/.test(k)).forEach(k => { delete memoire[k]; });
-  document.getElementById("msg-effacer").textContent = n ? "Données effacées." : "Aucune donnée à effacer.";
-});
-document.getElementById("btn-installer").addEventListener("click", ouvrirInstallation);
-document.getElementById("btn-installer2").addEventListener("click", ouvrirInstallation);
-
-/* Propose l’installation automatiquement, une seule fois, sur l’accueil seulement */
-function proposerInstallation() {
-  const c = lire(CLE_INSTALL);
-  if (c && c.etat === "jamais") return;
-  if (c && c.etat === "plusTard" && Date.now() - c.quand < DELAI_PLUS_TARD_MS) return;
-  setTimeout(() => { if (!location.hash && !dlg.open && (invite || estIOS)) ouvrirInstallation(); }, DELAI_AFFICHAGE_MS);
-}
-
-/* ============================================================
-   SECTION : Démarrage
-   ============================================================ */
-if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(() => { /* hors ligne non disponible */ }); }
-window.addEventListener("error", () => { /* message simple, sans détail technique */
-  if (!document.getElementById("msg-erreur")) { const m = document.createElement("p"); m.id = "msg-erreur"; m.textContent = "Un problème est survenu, recommence."; document.querySelector("main").prepend(m); }
-});
-afficherVue();
-if (!dejaInstallee()) proposerInstallation();
-</script>
+<script src="commun.js"></script>
+<script src="accueil.js"></script>
 </body>
 </html>

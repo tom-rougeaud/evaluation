@@ -1,0 +1,298 @@
+{
+ "version": 2,
+ "id": "3pm-diviseurs",
+ "titre": "Chapitre 1 · Nombres entiers et arithmétique",
+ "niveau": "3pm",
+ "chapitre": "nombre",
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une valeur, tu peux ajouter l’unité (par exemple « 50 € » ou « 6 cartes »). Une mauvaise unité rend la réponse fausse.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "qcm",
+   "partie": "Partie A · Automatismes",
+   "enonce": "Quel nombre est divisible par 9 ?",
+   "choix": [
+    "135",
+    "124",
+    "217",
+    "316"
+   ],
+   "ok": 0,
+   "expl": "Un nombre est divisible par 9 si la somme de ses chiffres est dans la table de 9. 135 : 1 + 3 + 5 = 9, donc 135 est divisible par 9 (135 = 9 × 15). 124 : 1 + 2 + 4 = 7. 217 : 2 + 1 + 7 = 10. 316 : 3 + 1 + 6 = 10. Ces trois sommes ne sont pas dans la table de 9.",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "qcm",
+   "enonce": "Le nombre 35 est-il premier ?",
+   "choix": [
+    "Oui, car il est impair",
+    "Oui, car il n’a que deux diviseurs",
+    "Non, car 35 = 5 × 7",
+    "Non, car 35 est pair"
+   ],
+   "ok": 2,
+   "expl": "Un nombre premier a exactement deux diviseurs : 1 et lui-même. Ici 35 = 5 × 7, donc 35 a au moins quatre diviseurs (1, 5, 7, 35). Être impair ne suffit pas pour être premier. 35 n’est pas pair : la dernière proposition est fausse.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "num",
+   "enonce": "Calcule 2³ × 5.",
+   "valeur": 40,
+   "unites": [],
+   "expl": "2³ = 2 × 2 × 2 = 8. Puis 8 × 5 = 40. Le résultat est 40.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "num",
+   "enonce": "Quel est le reste de la division euclidienne de 47 par 5 ?",
+   "valeur": 2,
+   "unites": [],
+   "expl": "5 × 9 = 45 et 45 est le plus grand multiple de 5 inférieur à 47. Le reste est 47 − 45 = 2. On écrit 47 = 5 × 9 + 2.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "num",
+   "enonce": "Écris la fraction 15/25 sous forme irréductible (écris-la sous la forme a/b).",
+   "valeur": 0.6,
+   "forme": "frac_irred",
+   "unites": [],
+   "attendu": "3/5",
+   "expl": "Le plus grand diviseur commun de 15 et 25 est 5. On divise le numérateur et le dénominateur par 5 : 15 ÷ 5 = 3 et 25 ÷ 5 = 5. La fraction irréductible est 3/5. Attention : 6/10 est égale à 15/25 mais elle n’est pas irréductible (2 divise 6 et 10).",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "qcm",
+   "enonce": "9 est-il un diviseur de 108 ?",
+   "choix": [
+    "Oui, car 108 = 9 × 12",
+    "Non, car 108 est pair",
+    "Non, car 1 + 0 + 8 = 9 n’est pas un multiple de 3",
+    "Oui, car 108 se termine par 8"
+   ],
+   "ok": 0,
+   "expl": "108 = 9 × 12 : la division tombe juste, donc 9 est un diviseur de 108. On peut aussi utiliser le critère : 1 + 0 + 8 = 9, et 9 est dans la table de 9. La fin du nombre (8) ne sert pas pour le critère de 9.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "qcm",
+   "enonce": "Quelle est la décomposition de 60 en produit de facteurs premiers ?",
+   "choix": [
+    "2 × 3 × 10",
+    "2² × 3 × 5",
+    "4 × 15",
+    "2 × 3 × 5"
+   ],
+   "ok": 1,
+   "expl": "On divise par des nombres premiers : 60 = 2 × 30 = 2 × 2 × 15 = 2 × 2 × 3 × 5 = 2² × 3 × 5. Dans « 2 × 3 × 10 » et « 4 × 15 », 10, 4 et 15 ne sont pas premiers. « 2 × 3 × 5 » vaut 30, pas 60.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "num",
+   "enonce": "Combien le nombre 12 a-t-il de diviseurs ?",
+   "valeur": 6,
+   "unites": [
+    "diviseur",
+    "diviseurs"
+   ],
+   "expl": "On cherche tous les nombres qui divisent 12 : 1 et 12, 2 et 6, 3 et 4. Cela fait 1, 2, 3, 4, 6 et 12 : 6 diviseurs.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "num",
+   "enonce": "Calcule le PGCD de 84 et de 126.",
+   "valeur": 42,
+   "unites": [],
+   "expl": "84 = 2² × 3 × 7 et 126 = 2 × 3² × 7. Pour le PGCD, on garde les facteurs communs avec le plus petit exposant : 2 × 3 × 7 = 42. Le PGCD de 84 et 126 est 42.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "qcm",
+   "enonce": "Quel nombre est premier ?",
+   "choix": [
+    "51",
+    "57",
+    "53",
+    "55"
+   ],
+   "ok": 2,
+   "expl": "51 = 3 × 17, 57 = 3 × 19 et 55 = 5 × 11 : ils ont d’autres diviseurs que 1 et eux-mêmes. 53 n’est divisible ni par 2, 3, 5 ni par 7 (7 × 7 = 49 et 7 × 8 = 56). 53 est donc premier.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "qcm",
+   "partie": "Partie B · Exercice 1",
+   "contexte": {
+    "titre": "Le tournoi de cartes",
+    "texte": "Un club organise un tournoi. Il dispose de 180 cartes et de 150 jetons. Il veut préparer des lots identiques, en utilisant toutes les cartes et tous les jetons, sans reste."
+   },
+   "enonce": "Quelle est la décomposition de 150 en facteurs premiers ?",
+   "choix": [
+    "2 × 75",
+    "2 × 3 × 5²",
+    "3 × 5 × 10",
+    "2² × 3 × 5²"
+   ],
+   "ok": 1,
+   "expl": "150 = 2 × 75 = 2 × 3 × 25 = 2 × 3 × 5². « 2 × 75 » n’est pas une décomposition complète (75 n’est pas premier) ; 10 n’est pas premier ; 2² × 3 × 5² vaut 300.",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "num",
+   "enonce": "Combien de lots identiques peut-on faire au maximum ?",
+   "valeur": 30,
+   "unites": [
+    "lot",
+    "lots"
+   ],
+   "expl": "Le nombre de lots doit diviser 180 et 150. Le maximum est le PGCD de 180 et 150. 180 = 2² × 3² × 5 et 150 = 2 × 3 × 5². Facteurs communs : 2 × 3 × 5 = 30. On peut faire au maximum 30 lots.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "num",
+   "enonce": "Dans ce cas, combien y a-t-il de cartes dans chaque lot ?",
+   "valeur": 6,
+   "unites": [
+    "carte",
+    "cartes"
+   ],
+   "expl": "180 cartes réparties en 30 lots : 180 ÷ 30 = 6 cartes par lot.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "num",
+   "enonce": "Combien y a-t-il de jetons dans chaque lot ?",
+   "valeur": 5,
+   "unites": [
+    "jeton",
+    "jetons"
+   ],
+   "expl": "150 jetons répartis en 30 lots : 150 ÷ 30 = 5 jetons par lot.",
+   "pts": 1
+  },
+  {
+   "id": "b5",
+   "type": "qcm",
+   "enonce": "Peut-on faire 12 lots identiques, sans reste, avec toutes les cartes et tous les jetons ?",
+   "choix": [
+    "Oui, car 12 divise 180",
+    "Non, car 12 ne divise pas 150",
+    "Oui, car 12 est pair",
+    "Non, car 12 n’est pas premier"
+   ],
+   "ok": 1,
+   "expl": "Pour 12 lots, il faut que 12 divise 180 ET 150. 180 ÷ 12 = 15 : cela tombe juste. Mais 150 ÷ 12 = 12,5 : cela ne tombe pas juste. Donc 12 lots est impossible. Un nombre de lots n’a pas besoin d’être premier.",
+   "pts": 1
+  },
+  {
+   "id": "c1",
+   "type": "num",
+   "partie": "Partie C · Exercice 2",
+   "contexte": {
+    "titre": "Les épisodes d’une série",
+    "texte": "On étudie le nombre d’épisodes d’une série télévisée.",
+    "tableau": {
+     "entetes": [
+      "Saison",
+      "1",
+      "6",
+      "7",
+      "8",
+      "9"
+     ],
+     "lignes": [
+      [
+       "Nombre d’épisodes",
+       "13",
+       "25",
+       "25",
+       "25",
+       "25"
+      ]
+     ]
+    },
+    "source": "Source des données : Wikipédia (nombre d’épisodes par saison)."
+   },
+   "enonce": "Combien d’épisodes ont été diffusés pendant les saisons 6 à 9 ?",
+   "valeur": 100,
+   "unites": [
+    "épisode",
+    "épisodes"
+   ],
+   "expl": "Les saisons 6, 7, 8 et 9 ont chacune 25 épisodes : 4 × 25 = 100 épisodes. (La saison 1 n’est pas comprise entre 6 et 9.)",
+   "pts": 1
+  },
+  {
+   "id": "c2",
+   "type": "qcm",
+   "enonce": "Le nombre 800 est-il premier ?",
+   "choix": [
+    "Oui, car il est grand",
+    "Non, car il est divisible par 2",
+    "Oui, car il se termine par 0",
+    "Non, car il est divisible par 3"
+   ],
+   "ok": 1,
+   "expl": "800 est pair, donc 2 est un diviseur de 800 en plus de 1 et 800. Un nombre premier n’a que deux diviseurs. 800 n’est pas premier. (800 n’est pas divisible par 3 : 8 + 0 + 0 = 8.)",
+   "pts": 1
+  },
+  {
+   "id": "c3",
+   "type": "qcm",
+   "enonce": "La fraction 13/800 est-elle irréductible ?",
+   "choix": [
+    "Oui, car 13 est premier et ne divise pas 800",
+    "Non, car 13 et 800 sont différents",
+    "Non, car 800 est pair",
+    "Oui, car 13 est impair"
+   ],
+   "ok": 0,
+   "expl": "800 = 2⁵ × 5². Les seuls diviseurs premiers de 800 sont 2 et 5. 13 est premier et n’est ni 2 ni 5 : 13 et 800 n’ont aucun diviseur commun autre que 1. La fraction est irréductible. Que 800 soit pair ne suffit pas : il faudrait que 13 soit aussi pair.",
+   "pts": 1
+  },
+  {
+   "id": "c4",
+   "type": "num",
+   "enonce": "La série passe 16 épisodes par semaine. Combien de semaines faut-il pour voir 800 épisodes ?",
+   "valeur": 50,
+   "unites": [
+    "semaine",
+    "semaines",
+    "sem"
+   ],
+   "expl": "Nombre de semaines = 800 ÷ 16 = 50. Vérification : 16 × 50 = 800. Il faut 50 semaines.",
+   "pts": 1
+  },
+  {
+   "id": "c5",
+   "type": "qcm",
+   "enonce": "800 est-il divisible par 16 ?",
+   "choix": [
+    "Oui, car 800 = 16 × 50",
+    "Non, car 800 n’est pas premier",
+    "Non, car 16 est pair",
+    "Oui, car 800 est un multiple de 7"
+   ],
+   "ok": 0,
+   "expl": "800 = 16 × 50 : la division tombe juste, donc 800 est divisible par 16. Les autres propositions donnent de mauvaises raisons : être pair ou non premier n’empêche pas la divisibilité, et 800 n’est pas un multiple de 7.",
+   "pts": 1
+  }
+ ]
+}

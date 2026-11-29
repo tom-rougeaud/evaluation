@@ -1,5 +1,5 @@
 /*
-  Projet : Évaluations (service worker, mode hors ligne)  ·  Version : 1.0.1  ·  Date : 29/11/2026
+  Projet : Évaluations (service worker, mode hors ligne)  ·  Version : 2.0.0  ·  Date : 29/11/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
 */
@@ -7,11 +7,13 @@
 
 /* ===== SECTION : Constantes ===== */
 /* Nom du cache : à changer à chaque mise à jour, sinon les anciens fichiers restent servis */
-const NOM_CACHE = "evaluation-v1.0.1";
+const NOM_CACHE = "evaluation-v2.0.0";
 /* Fichiers gardés pour le mode hors ligne (chemins relatifs : l’appli vit dans un sous-dossier GitHub Pages) */
 const FICHIERS = [
-  "./", "index.html", "3pm/diviseurs/index.html", "manifest.webmanifest",
-  "icon-192.png", "icon-512.png", "icon-maskable-512.png"
+  "./", "index.html", "accueil.js", "commun.js", "config.js", "style.css", "manifest.webmanifest",
+  "eleve/index.html", "eleve/eleve.js", "admin/index.html", "admin/admin.js", "3pm/diviseurs/index.html", "contenus/3pm-diviseurs.json",
+  "polices/NunitoSans-400.woff2", "polices/NunitoSans-400i.woff2", "polices/NunitoSans-600.woff2", "polices/NunitoSans-700.woff2",
+  "polices/NunitoSans-800.woff2", "polices/Outfit-800.woff2", "icon-192.png", "icon-512.png", "icon-maskable-512.png"
 ];
 
 /* ===== SECTION : Installation : on remplit le cache ===== */

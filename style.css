@@ -1,0 +1,128 @@
+/* ============================================================
+   Projet : Évaluations · feuille de style commune  ·  Version : 2.0.0  ·  Date : 29/11/2026
+   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
+   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
+   Direction artistique reprise des manuels : Nunito Sans (texte), Outfit 800 (titres),
+   palette encre / marque ocre, une couleur par chapitre (nombre = bleu pour le chapitre 1).
+   ============================================================ */
+
+/* ===== SECTION : Polices (fichiers locaux, aucune police distante) ===== */
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("polices/NunitoSans-400.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("polices/NunitoSans-400i.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("polices/NunitoSans-600.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("polices/NunitoSans-700.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 800; font-display: swap; src: url("polices/NunitoSans-800.woff2") format("woff2"); }
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 800; font-display: swap; src: url("polices/Outfit-800.woff2") format("woff2"); }
+
+/* ===== SECTION : Variables (couleurs du manuel ; contrastes ≥ 4,5:1 sur blanc) ===== */
+:root {
+  --encre: #1D2240; --doux: #545B7A; --marque: #9A5B00; --accent: #F5A300;
+  --fond: #F5F6FA; --carte: #FFFFFF; --trait: #CDD2E3;
+  --cc: #1D5FC2; --tt: #E0EBFD;            /* couleur du chapitre (nombre) et sa teinte */
+  --ok: #1E7F45; --ok-t: #DCF4E4; --ko: #C2332A; --ko-t: #FDE3E0;
+  --n3: #9A5B00; --n3-t: #FFF0D6;          /* niveaux : 3PM = ocre de la marque */
+  --cap: #1E7F45; --cap-t: #DCF4E4; --pro2: #0E6BA8; --pro2-t: #DCEFFA;
+  --pro1: #7438C0; --pro1-t: #EEE3FB; --tle: #B8336A; --tle-t: #FCE1EC;
+  --rayon: 16px; --taille: 17px;
+}
+
+/* ===== SECTION : Mise en page générale ===== */
+* { box-sizing: border-box; }
+html { font-size: var(--taille); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--fond); color: var(--encre); line-height: 1.55;
+  font-family: "Nunito Sans", "Segoe UI", Arial, sans-serif;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+main { max-width: 780px; margin: 0 auto; padding: 14px 14px 70px; }
+h1, h2, h3 { font-family: "Outfit", "Nunito Sans", sans-serif; font-weight: 800; line-height: 1.2; color: var(--encre); }
+h1 { font-size: 1.55rem; margin: 8px 0 4px; }
+h2 { font-size: 1.15rem; margin: 0 0 6px; }
+h3 { font-size: 1rem; margin: 0 0 4px; }
+p { margin: 6px 0; }
+[hidden] { display: none !important; }
+.doux { color: var(--doux); font-size: .9rem; }
+.centre { text-align: center; }
+
+/* ===== SECTION : Bandeau de titre (filet de couleur du chapitre) ===== */
+.titre-page { border-left: 8px solid var(--cc); padding: 4px 0 4px 12px; margin: 10px 0 14px; }
+.titre-page .sur { font-size: .8rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--cc); }
+
+/* ===== SECTION : Composants ===== */
+.carte { background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 14px; margin: 12px 0; }
+.carte.accent { border-top: 6px solid var(--cc); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 8px 18px;
+  border-radius: 999px; border: 2px solid var(--encre); background: var(--encre); color: #fff; font: inherit; font-weight: 700;
+  cursor: pointer; text-decoration: none;
+}
+.btn.clair { background: #fff; color: var(--encre); }
+.btn.marque { background: var(--cc); border-color: var(--cc); }
+.btn.danger { background: #fff; color: var(--ko); border-color: var(--ko); }
+.btn[disabled], .btn[aria-disabled=true] { opacity: .5; cursor: not-allowed; }
+.btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #1D4ED8; outline-offset: 2px; }
+.lien { color: var(--cc); font-weight: 700; }
+.ligne { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.etiquette { font-size: .78rem; font-weight: 700; padding: 1px 10px; border: 2px solid currentColor; border-radius: 999px; }
+.champ { display: block; width: 100%; min-height: 48px; padding: 8px 12px; font: inherit; color: var(--encre); background: #fff; border: 2px solid var(--trait); border-radius: 12px; }
+.champ:focus { border-color: var(--cc); }
+label.etiq { display: block; font-weight: 700; margin: 10px 0 4px; }
+.alerte { border-left: 6px solid var(--ko); background: var(--ko-t); padding: 8px 12px; border-radius: 10px; margin: 8px 0; }
+.info { border-left: 6px solid var(--cc); background: var(--tt); padding: 8px 12px; border-radius: 10px; margin: 8px 0; }
+.bien { border-left: 6px solid var(--ok); background: var(--ok-t); padding: 8px 12px; border-radius: 10px; margin: 8px 0; }
+
+/* niveaux (accueil) */
+.niveau { border-left: 8px solid var(--nv, var(--n3)); }
+.niveau h2 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--nv, var(--n3)); }
+.niveau .etiquette { color: var(--nv, var(--n3)); }
+.niveau.bientot { --nv: var(--doux); }
+
+/* ===== SECTION : Dialogues ===== */
+dialog { border: 3px solid var(--encre); border-radius: var(--rayon); max-width: 92vw; width: 460px; padding: 18px; color: var(--encre); }
+dialog::backdrop { background: rgba(29, 34, 64, .6); }
+svg.schema { max-width: 100%; height: auto; }
+
+/* ===== SECTION : Épreuve (élève) ===== */
+.barre { position: sticky; top: 0; z-index: 5; background: var(--encre); color: #fff; border-radius: 0 0 14px 14px; padding: 8px 14px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: space-between; }
+.barre .chrono { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 1.5rem; letter-spacing: .02em; }
+.barre.tard { background: var(--ko); }
+.barre small { opacity: .9; }
+.question { background: var(--carte); border: 1px solid var(--trait); border-left: 8px solid var(--cc); border-radius: var(--rayon); padding: 14px; margin: 14px 0; }
+.question .num { display: inline-block; background: var(--cc); color: #fff; font-family: "Outfit", sans-serif; font-weight: 800; border-radius: 999px; min-width: 32px; padding: 0 10px; text-align: center; margin-right: 6px; }
+.question .pts { float: right; color: var(--doux); font-size: .85rem; }
+.contexte { background: var(--tt); border-radius: 12px; padding: 10px 12px; margin: 14px 0 4px; }
+.option { display: flex; gap: 10px; align-items: flex-start; min-height: 48px; padding: 10px 12px; margin: 6px 0; border: 2px solid var(--trait); border-radius: 12px; cursor: pointer; background: #fff; }
+.option input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--cc); flex: none; }
+.option.choisi { border-color: var(--cc); background: var(--tt); }
+table.doc { border-collapse: collapse; margin: 8px 0; width: 100%; }
+table.doc th, table.doc td { border: 1px solid var(--trait); padding: 6px 10px; text-align: left; }
+table.doc th { background: var(--tt); }
+
+/* ===== SECTION : Correction détaillée ===== */
+.note-grande { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 2.4rem; color: var(--cc); line-height: 1.1; }
+.corr { border-left: 8px solid var(--ko); }
+.corr.juste { border-left-color: var(--ok); }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; padding: 1px 10px; border-radius: 999px; font-size: .85rem; }
+.badge.ok { background: var(--ok-t); color: var(--ok); }
+.badge.ko { background: var(--ko-t); color: var(--ko); }
+.expl { background: #FFF8E6; border-left: 6px solid var(--accent); border-radius: 10px; padding: 8px 12px; margin: 8px 0; }
+
+/* ===== SECTION : Tableaux (espace enseignant(e)) ===== */
+.defil { overflow-x: auto; }
+table.res { border-collapse: collapse; width: 100%; min-width: 560px; }
+table.res th, table.res td { border-bottom: 1px solid var(--trait); padding: 6px 8px; text-align: left; vertical-align: middle; }
+table.res th { background: var(--tt); font-size: .85rem; }
+.onglets { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.onglets .btn { padding: 4px 14px; min-height: 44px; }
+.onglets .btn[aria-pressed=true] { background: var(--cc); border-color: var(--cc); color: #fff; }
+.grille { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+code.code-eleve { font-family: ui-monospace, Consolas, monospace; font-weight: 700; letter-spacing: .08em; }
+
+/* ===== SECTION : Impression (liste des codes) ===== */
+@media print {
+  body { background: #fff; }
+  .barre, .btn, .no-print, nav { display: none !important; }
+  .carte { break-inside: avoid; }
+  body.imp-codes main > :not(#zone-codes) { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
