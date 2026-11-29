@@ -179,3 +179,17 @@ table.res td .btn { min-height: 44px; }
   dialog { width: 94vw; padding: 14px; }
 }
 @media (max-width: 380px) { .btn { padding: 8px 12px; } }
+
+/* ===== SECTION : Barre de progression en tronçons (v2.4.0) ===== */
+.troncs { display: flex; gap: 2px; width: 100%; min-width: 120px; height: 16px; }
+.troncs > span { flex: 1 1 0; min-width: 3px; border-radius: 3px; background: #D3D8E8; }
+.troncs .tr-j { background: var(--ok); }
+.troncs .tr-f { background: repeating-linear-gradient(135deg, var(--ko) 0 4px, #8E1F18 4px 6px); }  /* rayé : faux ne repose pas sur la couleur seule */
+.troncs .tr-b { background: #9DB8E8; }
+.troncs .tr-v { background: #D3D8E8; }
+.troncs.mini { display: inline-flex; width: 22px; min-width: 22px; vertical-align: middle; }
+.prog { display: flex; flex-direction: column; gap: 2px; width: 100%; min-width: 140px; }
+.prog .pct { font-size: .85rem; font-weight: 700; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 760px) { .actions { justify-content: flex-end; width: 100%; } .actions .btn { flex: 1 1 100%; } .prog { align-items: stretch; } }
+@media print { .troncs .tr-j { background: #1E7F45 !important; } }

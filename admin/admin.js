@@ -117,9 +117,17 @@
   const mmss = s => s == null ? "—" : String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
   /* Bip court (Web Audio) : seulement après activation par l’enseignant(e) */
   function bip() { try { const C = window.AudioContext || window.webkitAudioContext; const a = new C(); const o = a.createOscillator(); const g = a.createGain(); o.connect(g); g.connect(a.destination); g.gain.value = 0.15; o.frequency.value = 660; o.start(); setTimeout(() => { o.stop(); a.close(); }, 350); } catch (e) { /* son indisponible */ } }
+  /* Barre de progression en tronçons : un tronçon par question, dans l’ordre du sujet (pas dans l’ordre où l’élève répond).
+     j = juste (vert) · f = faux (rouge rayé) · b = répondue mais pas encore validée (bleu clair) · v = pas encore répondue (gris). */
+  const TRONC_TXT = { j: "juste", f: "faux", b: "répondue, pas encore validée", v: "pas encore répondue" };
+  function barreTroncons(tr, nom) {
+    const liste = tr || [];
+    return el("span", { class: "troncs", role: "img", "aria-label": "Réponses de " + nom + " : " + liste.map((c, i) => "question " + (i + 1) + " " + TRONC_TXT[c]).join(", ") },
+      liste.map((c, i) => el("span", { class: "tr-" + c, title: "Question " + (i + 1) + " : " + TRONC_TXT[c] })));
+  }
   async function vueSuivi(zone) {
     const encart = el("div", {}); const corps = el("div", {});
-    zone.append(el("p", { class: "doux" }, "Cet écran se met à jour tout seul toutes les 4 secondes. Une réponse validée par un(e) élève est définitive et t’est envoyée tout de suite."), encart, corps);
+    zone.append(el("p", { class: "doux" }, "Cet écran se met à jour tout seul toutes les 4 secondes. Une réponse validée par un(e) élève est définitive, corrigée par le serveur et colorée tout de suite. « Voir la copie » ouvre la copie en direct."), encart, corps);
     const actualiser = async () => {
       let r; try { r = await api("eval_admin_suivi"); } catch (e) { return; }
       const lignes = r.lignes.slice().sort((a, b) => ORDRE[a.etat] - ORDRE[b.etat] || (a.classe + a.nom).localeCompare(b.classe + b.nom, "fr"));
@@ -138,6 +146,7 @@
           el("p", {}, el("button", { class: "btn clair", type: "button", onclick: async () => { alertesActives = !alertesActives; try { if (alertesActives && window.Notification && Notification.permission === "default") await Notification.requestPermission(); } catch (e) { /* ignoré */ } if (alertesActives) bip(); actualiser(); } }, alertesActives ? "Alerte sonore : activée (toucher pour couper)" : "Activer l’alerte sonore et les notifications"))));
       const enCours = lignes.filter(l => l.etat === "en_cours" || l.etat === "bloquee");
       corps.textContent = "";
+      corps.append(el("p", { class: "legende doux" }, "Tronçons : ", el("span", { class: "troncs mini" }, el("span", { class: "tr-j" })), " juste · ", el("span", { class: "troncs mini" }, el("span", { class: "tr-f" })), " faux · ", el("span", { class: "troncs mini" }, el("span", { class: "tr-b" })), " répondue, pas encore validée · ", el("span", { class: "troncs mini" }, el("span", { class: "tr-v" })), " pas encore répondue. Un tronçon = une question, dans l’ordre du sujet."));
       corps.append(el("p", { class: "info", role: "status" }, enCours.length + " élève(s) en cours · " + lignes.filter(l => l.etat === "rendue").length + " copie(s) rendue(s) · " + lignes.filter(l => l.etat === "a_faire").length + " pas commencée(s)"));
       if (!lignes.length) { corps.append(el("p", { class: "info" }, "Aucune évaluation ouverte pour le moment. Ouvre une évaluation dans l’onglet « Évaluations ».")); return; }
       const tr = lignes.map(l => {
@@ -145,9 +154,12 @@
         return el("tr", { class: l.etat === "bloquee" ? "bloque" : "" },
           el("td", {}, l.nom + " " + l.prenom), el("td", {}, l.classe), el("td", {}, l.eval_titre), el("td", {}, ETATS[l.etat] || l.etat),
           el("td", {}, l.etat === "a_faire" ? "—" : l.validees + " / " + l.total),
-          el("td", {}, l.etat === "a_faire" ? "—" : el("span", {}, el("progress", { class: "progres", max: "100", value: String(l.etat === "rendue" ? 100 : pct), "aria-label": "Progression de " + l.prenom + " " + l.nom }), " " + (l.etat === "rendue" ? 100 : pct) + " %")),
+          el("td", {}, l.etat === "a_faire" || !l.tronc ? "—" : el("span", { class: "prog" }, barreTroncons(l.tronc, l.prenom + " " + l.nom), el("span", { class: "pct" }, (l.etat === "rendue" ? 100 : pct) + " %"))),
           el("td", {}, mmss(l.restant_s)), el("td", {}, String(l.sorties)),
-          el("td", {}, l.etat === "bloquee" ? el("button", { class: "btn marque", type: "button", onclick: async () => { try { await api("eval_admin_debloquer", { p_eleve: l.eleve_id, p_eval: l.eval_id }); actualiser(); } catch (e) { signaler(corps, e); } } }, "Débloquer") : (l.etat === "en_cours" && l.vu_il_y_a_s != null ? "vu(e) il y a " + l.vu_il_y_a_s + " s" : "")));
+          el("td", {}, el("div", { class: "actions" },
+            l.etat === "bloquee" ? el("button", { class: "btn marque", type: "button", onclick: async () => { try { await api("eval_admin_debloquer", { p_eleve: l.eleve_id, p_eval: l.eval_id }); actualiser(); } catch (e) { signaler(corps, e); } } }, "Débloquer") : null,
+            l.etat !== "a_faire" ? el("button", { class: "btn clair", type: "button", onclick: () => voirCopie(l.eleve_id, l.eval_id, true) }, "Voir la copie") : null,
+            l.etat === "en_cours" && l.vu_il_y_a_s != null ? el("span", { class: "doux" }, "vu(e) il y a " + l.vu_il_y_a_s + " s") : null)));
       });
       corps.append(el("div", { class: "defil" }, el("table", { class: "res" }, el("thead", {}, el("tr", {}, ["Élève", "Classe", "Évaluation", "État", "Questions validées", "Progression", "Temps restant", "Sorties", ""].map(h => el("th", { scope: "col" }, h)))), el("tbody", {}, tr))));
     };
@@ -171,7 +183,7 @@
       el("td", {}, l.nom + " " + l.prenom), el("td", {}, ETATS[l.etat]), el("td", {}, l.note == null ? "—" : String(l.note).replace(".", ",")),
       el("td", {}, l.sorties == null ? "—" : l.sorties + " (" + Math.round((l.hors_s || 0)) + " s)"), el("td", {}, (l.motif ? MOTIFS[l.motif] : "—") + (l.hors_delai ? " · hors délai" : "")),
       el("td", {}, l.temps_pct > 100 ? l.temps_pct + " %" : "—"),
-      el("td", {}, l.etat !== "a_faire" ? el("button", { class: "btn clair", type: "button", onclick: () => voirCopie(l.eleve_id, l.nom + " " + l.prenom) }, "Voir la copie") : null,
+      el("td", {}, l.etat !== "a_faire" ? el("button", { class: "btn clair", type: "button", onclick: () => voirCopie(l.eleve_id, sel.eval) }, "Voir la copie") : null,
         l.etat !== "a_faire" ? el("button", { class: "btn danger", type: "button", onclick: () => reinitCopie(l.eleve_id, l.nom + " " + l.prenom) }, "Réinitialiser") : null)));
     zone.append(el("div", { class: "defil" }, el("table", { class: "res" },
       el("thead", {}, el("tr", {}, ["Élève", "État", "Note /20", "Sorties", "Fin", "Temps +", ""].map(h => el("th", { scope: "col" }, h)))), el("tbody", {}, lignes))),
@@ -188,17 +200,38 @@
     try { await api("eval_admin_copie_reinit", { p_eleve: eleve, p_eval: sel.eval }); principal(); } catch (e) { alert(e.message); }
   }
   /* Copie détaillée d’un(e) élève (réponses, bonne réponse, explication) */
-  async function voirCopie(eleve) {
-    let r; try { r = await api("eval_admin_copie", { p_eleve: eleve, p_eval: sel.eval }); } catch (e) { return alert(e.message); }
-    const cartes = r.detail.map((d, i) => el("div", { class: "carte corr" + (d.juste ? " juste" : "") },
-      el("p", {}, el("span", { class: "badge" }, "Q" + (i + 1)), " ", d.juste ? el("span", { class: "badge ok" }, "✔ Juste") : el("span", { class: "badge ko" }, "✘ " + (d.repondu ? "Faux" : "Sans réponse")), el("span", { class: "pts" }, d.obtenus + " / " + d.pts)),
-      el("p", {}, el("b", {}, d.enonce)), el("p", {}, "Réponse de l’élève : ", el("b", {}, d.repondu ? (d.donnee == null ? "(non reconnue)" : d.donnee) : "—")),
-      d.juste ? null : el("p", {}, "Attendu : ", el("b", {}, d.attendu))));
-    remplir(app, titrePage(r.titre, r.prenom + " " + r.nom),
-      el("div", { class: "carte accent" }, el("div", { class: "note-grande" }, String(r.note).replace(".", ",") + " / 20"), el("p", {}, r.points + " / " + r.total + " points"),
-        el("p", {}, (r.rendue ? "Copie rendue" : "Copie en cours") + " · début " + dateLocale(r.debut) + " · fin " + dateLocale(r.rendu_le)),
-        el("p", {}, "Sorties : " + r.sorties + " · temps hors page : " + r.hors_s + " s" + (r.motif ? " · " + MOTIFS[r.motif] : "") + (r.hors_delai ? " · rendue hors délai" : ""))),
-      cartes, el("p", { class: "ligne no-print" }, el("button", { class: "btn marque", type: "button", onclick: principal }, "Retour aux résultats"), el("button", { class: "btn clair", type: "button", onclick: () => window.print() }, "Imprimer")));
+  /* Copie d’un(e) élève. En mode « direct » (depuis le suivi), la page se rafraîchit toute seule toutes les 4 secondes : on voit les réponses arriver. */
+  async function voirCopie(eleve, evalId, direct) {
+    clearInterval(minuteSuivi);
+    const id = evalId || sel.eval;
+    const dessiner = async () => {
+      let r; try { r = await api("eval_admin_copie", { p_eleve: eleve, p_eval: id }); } catch (e) { if (!direct) alert(e.message); return false; }
+      const val = r.validees || [];
+      const cartes = r.detail.map((d, i) => {
+        const validee = r.rendue || val.indexOf(d.id) >= 0;
+        const badge = !validee ? (d.repondu ? el("span", { class: "badge" }, "… brouillon (pas validée)") : el("span", { class: "badge" }, "— pas encore répondue"))
+          : d.juste ? el("span", { class: "badge ok" }, "✔ Juste") : el("span", { class: "badge ko" }, "✘ " + (d.repondu ? "Faux" : "Sans réponse"));
+        return el("div", { class: "carte corr" + (validee && d.juste ? " juste" : "") },
+          el("p", {}, el("span", { class: "badge" }, "Q" + (i + 1)), " ", badge, validee ? el("span", { class: "pts" }, d.obtenus + " / " + d.pts) : null),
+          el("p", {}, el("b", {}, d.enonce)), el("p", {}, "Réponse de l’élève : ", el("b", {}, d.repondu ? (d.donnee == null ? "(non reconnue)" : d.donnee) : "—")),
+          validee && !d.juste ? el("p", {}, "Attendu : ", el("b", {}, d.attendu)) : null);
+      });
+      const nbVal = r.rendue ? r.detail.length : val.length;
+      const tr = r.detail.map(d => (r.rendue || val.indexOf(d.id) >= 0) ? (d.juste ? "j" : "f") : (d.repondu ? "b" : "v"));
+      remplir(app, titrePage(r.titre, r.prenom + " " + r.nom),
+        el("div", { class: "carte accent" },
+          r.rendue || !direct ? el("div", { class: "note-grande" }, String(r.note).replace(".", ",") + " / 20") : el("div", { class: "note-grande" }, nbVal + " / " + r.detail.length + " validée(s)"),
+          barreTroncons(tr, r.prenom + " " + r.nom),
+          el("p", {}, r.rendue || !direct ? r.points + " / " + r.total + " points" : "Points des réponses validées uniquement"),
+          el("p", {}, (r.rendue ? "Copie rendue" : "Copie en cours") + " · début " + dateLocale(r.debut) + (r.rendue ? " · fin " + dateLocale(r.rendu_le) : (r.restant_s != null ? " · temps restant " + mmss(r.restant_s) : ""))),
+          el("p", {}, "Sorties : " + r.sorties + " · temps hors page : " + r.hors_s + " s" + (r.motif ? " · " + MOTIFS[r.motif] : "") + (r.hors_delai ? " · rendue hors délai" : "")),
+          direct && !r.rendue ? el("p", { class: "doux" }, "Cette copie se met à jour toute seule toutes les 4 secondes.") : null),
+        cartes, el("p", { class: "ligne no-print" }, el("button", { class: "btn marque", type: "button", onclick: principal }, direct ? "Retour au suivi" : "Retour aux résultats"), el("button", { class: "btn clair", type: "button", onclick: () => window.print() }, "Imprimer")));
+      return !r.rendue;
+    };
+    const defil = window.scrollY; const encore = await dessiner();
+    if (direct && encore) minuteSuivi = setInterval(async () => { const y = window.scrollY; if (!(await dessiner())) clearInterval(minuteSuivi); window.scrollTo(0, y); }, PAS_SUIVI_MS);
+    if (direct) window.scrollTo(0, defil);
   }
 
   /* ===== SECTION : Classes et élèves ===== */

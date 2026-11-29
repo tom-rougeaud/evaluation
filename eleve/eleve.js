@@ -191,10 +191,6 @@
         el("button", { class: "btn clair", type: "button", onclick: () => dlgRendre.close() }, "Non, je continue")));
     const dlgSortie = el("dialog", { id: "dlg-sortie", "aria-labelledby": "ds-titre" }, el("h2", { id: "ds-titre" }, "Tu as quitté la page"),
       el("p", { id: "ds-texte" }, ""), el("p", {}, el("button", { class: "btn marque", type: "button", onclick: () => dlgSortie.close() }, "Je reprends")));
-    const dlgValider = el("dialog", { id: "dlg-valider", "aria-labelledby": "dv-titre" }, el("h2", { id: "dv-titre" }, "Valider cette réponse ?"),
-      el("p", {}, "Elle sera envoyée à ton professeur(e). Après validation, tu ne pourras plus la changer."), el("p", { id: "dv-erreur" }), el("p", { class: "ligne" },
-        el("button", { class: "btn marque", type: "button", id: "dv-oui", onclick: confirmerValidation }, "Oui, je valide"),
-        el("button", { class: "btn clair", type: "button", onclick: () => dlgValider.close() }, "Non, je continue")));
     const dlgBloc = el("dialog", { id: "dlg-bloc", "aria-labelledby": "db-titre" }, el("h2", { id: "db-titre" }, "Tu as dépassé le nombre de sorties autorisées"),
       el("p", {}, "Ta copie est en pause. Tes réponses sont gardées."), el("p", { class: "gros" }, "Appelle ton professeur(e)."),
       el("p", { class: "doux", id: "bloc-etat", role: "status" }, "Ton professeur(e) a été prévu(e). Reste sur cette page."),
@@ -205,7 +201,7 @@
     dlgBloc.addEventListener("cancel", ev => ev.preventDefault());   /* la fenêtre de blocage ne se ferme pas avec Échap */
     remplir(app, barre, titrePage(ep.titre, "Évaluation"), consigne, corps,
       el("p", { class: "centre" }, el("button", { class: "btn marque", type: "button", id: "btn-rendre", onclick: demanderRendre }, "Rendre ma copie")),
-      el("p", { id: "zone-erreur" }), dlgRendre, dlgSortie, dlgValider, dlgBloc);
+      el("p", { id: "zone-erreur" }), dlgRendre, dlgSortie, dlgBloc);
     window.scrollTo(0, 0);
   }
   /* Encadré de contexte (énoncé commun, tableau, source) */
@@ -242,34 +238,30 @@
     champ.addEventListener("input", () => { ep.reponses[q.id] = champ.value; planifierSauvegarde(); });
     return el("div", { class: "question" }, tete, el("label", { class: "etiq", for: "q-" + q.id }, "Ta réponse"), champ, ligneValidation(q, () => [champ]));
   }
-  /* Bouton « Valider ma réponse » : validation définitive, envoyée tout de suite au serveur ; ensuite la question est figée */
+  /* Bouton « Valider ma réponse » : un seul appui = validation définitive, envoyée tout de suite au serveur (aucune seconde confirmation) ;
+     ensuite la question est figée. Le message d’erreur éventuel s’affiche à côté du bouton. */
   function ligneValidation(q, champs) {
     const zone = el("p", { class: "ligne valider" });
     const figer = () => { champs().forEach(c => { c.disabled = true; }); remplir(zone, el("span", { class: "etiquette valide" }, "✔ Réponse validée")); };
     ep.figer[q.id] = figer;
     if (ep.validees.indexOf(q.id) >= 0) { setTimeout(figer, 0); return zone; }
-    remplir(zone, el("button", { class: "btn clair", type: "button", onclick: () => {
-      const v = ep.reponses[q.id];
-      if (v === undefined || v === "") { remplir(zone, el("button", { class: "btn clair", type: "button", onclick: () => ouvrirValidation(q) }, "Valider ma réponse"), el("span", { class: "doux", role: "alert" }, " Écris ou choisis d’abord une réponse.")); return; }
-      ouvrirValidation(q); } }, "Valider ma réponse"));
+    const bouton = el("button", { class: "btn clair", type: "button", onclick: () => valider(q, bouton, msg) }, "Valider ma réponse");
+    const msg = el("span", { class: "doux", role: "alert" });
+    remplir(zone, bouton, msg);
     return zone;
   }
-  function ouvrirValidation(q) {
-    const v = ep.reponses[q.id]; if (v === undefined || v === "") return;
-    E.valQ = q.id; document.getElementById("dv-erreur").textContent = "";
-    const d = document.getElementById("dlg-valider"); if (typeof d.showModal === "function" && !d.open) d.showModal();
-  }
-  async function confirmerValidation() {
-    const id = E.valQ; if (!id || !ep) return; const b = document.getElementById("dv-oui"); b.disabled = true;
+  async function valider(q, bouton, msg) {
+    const v = ep.reponses[q.id];
+    if (v === undefined || v === "") { msg.textContent = " Écris ou choisis d’abord une réponse."; return; }
+    msg.textContent = ""; bouton.disabled = true;
     try {
-      const r = await appel("eval_valider", { p_token: jeton, p_eval: ep.id, p_q: id, p_rep: ep.reponses });
+      const r = await appel("eval_valider", { p_token: jeton, p_eval: ep.id, p_q: q.id, p_rep: ep.reponses });
       ep.validees = r.validees; const z = document.getElementById("nb-validees"); if (z) z.textContent = String(ep.validees.length);
-      if (ep.figer[id]) ep.figer[id](); document.getElementById("dlg-valider").close();
+      if (ep.figer[q.id]) ep.figer[q.id]();
     } catch (e) {
-      if (e.code === "bloquee") { document.getElementById("dlg-valider").close(); afficherBlocage(); }
-      else document.getElementById("dv-erreur").textContent = e.message || "Validation impossible pour le moment. Réessaie.";
+      if (e.code === "bloquee") afficherBlocage();
+      else { msg.textContent = " " + (e.message || "Validation impossible pour le moment. Réessaie."); bouton.disabled = false; }
     }
-    b.disabled = false;
   }
 
   /* ===== SECTION : Blocage après trop de sorties =====
