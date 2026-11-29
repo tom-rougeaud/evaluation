@@ -123,6 +123,21 @@ code.code-eleve { font-family: ui-monospace, Consolas, monospace; font-weight: 7
   body { background: #fff; }
   .barre, .btn, .no-print, nav { display: none !important; }
   .carte { break-inside: avoid; }
-  body.imp-codes main > :not(#zone-codes) { display: none !important; }
+  body.imp-codes > *:not(#feuille-codes) { display: none !important; }
+  body.imp-codes #feuille-codes { display: block; }
 }
+@page { size: A4; margin: 15mm; }
+/* ===== SECTION : Feuille des codes (visible uniquement à l’impression / PDF) ===== */
+#feuille-codes { display: none; color: #1D2240; font-family: "Nunito Sans", sans-serif; }
+#feuille-codes h1 { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 20pt; color: #1D5FC2; margin: 0 0 6pt; }
+#feuille-codes .fc-ctx { font-size: 10.5pt; margin: 2pt 0; }
+#feuille-codes .fc-alerte { border: 1.5pt solid #1D5FC2; background: #E0EBFD; border-radius: 6pt; padding: 7pt 10pt; margin: 10pt 0; font-size: 10.5pt; }
+#feuille-codes .fc-table { width: 100%; border-collapse: collapse; font-size: 11pt; }
+#feuille-codes, #feuille-codes * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+#feuille-codes .fc-table th { color: #1D2240; font-weight: 800; text-align: left; padding: 5pt 8pt; border-bottom: 2pt solid #1D5FC2; }
+#feuille-codes .fc-table td { border-bottom: 0.6pt solid #B9C3DC; padding: 5pt 8pt; }
+#feuille-codes .fc-table tr { break-inside: avoid; }
+#feuille-codes .fc-table tbody tr:nth-child(even) td { background: #F1F5FD; }
+#feuille-codes .fc-code, #feuille-codes td.fc-code { font-family: "DejaVu Sans Mono", monospace; font-weight: 700; font-size: 12.5pt; letter-spacing: 1pt; }
+#feuille-codes .fc-pied { margin-top: 10pt; font-size: 8.5pt; color: #5A6078; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

@@ -158,13 +158,33 @@
     etat.classes.forEach(c => zone.append(carteClasse(c)));
     if (!etat.classes.length) zone.append(el("p", { class: "info" }, "Aucune classe pour le moment."));
   }
+  /* Feuille imprimable des codes : titre, contexte, tableau Nom / Prénom / Code, mention « bien enregistrer ». Sert aussi à l’export PDF (destination « Enregistrer au format PDF »). */
+  function feuilleCodes() {
+    const eleves = dernierCodes.eleves.slice().sort((a, b) => (a.nom + " " + a.prenom).localeCompare(b.nom + " " + b.prenom, "fr"));
+    const date = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+    const lignes = eleves.map(e => el("tr", {}, el("td", {}, e.nom), el("td", {}, e.prenom), el("td", { class: "fc-code" }, e.code)));
+    return el("section", { id: "feuille-codes", "aria-hidden": "true" },
+      el("h1", {}, "Codes personnels de connexion · Évaluations en ligne"),
+      el("p", { class: "fc-ctx" }, "Classe : ", el("b", {}, dernierCodes.classe), " · " + eleves.length + " élève(s) · Édité le " + date),
+      el("p", { class: "fc-ctx" }, "Connexion des élèves : ", el("b", {}, new URL("../eleve/", location.href).href.replace(/index\.html$/, "")), " (choisir sa classe, son nom, puis saisir son code)."),
+      el("div", { class: "fc-alerte" }, el("b", {}, "À bien enregistrer. "), "Chaque code n’est affiché qu’une seule fois : le serveur n’en garde qu’une empreinte et ne peut pas le redonner. En cas de perte, un nouveau code peut être créé pour l’élève (l’ancien cesse alors de fonctionner). Document confidentiel : à remettre en main propre, un code par élève."),
+      el("table", { class: "fc-table" }, el("thead", {}, el("tr", {}, el("th", {}, "Nom"), el("th", {}, "Prénom"), el("th", {}, "Code"))), el("tbody", {}, lignes)),
+      el("p", { class: "fc-pied" }, "Réalisé par Tom Rougeaud · Licence CC BY-NC 4.0 · Aucune donnée n’est envoyée à un tiers."));
+  }
+  /* Lance l’impression de la feuille (le reste de la page est masqué) ; la feuille est retirée après l’impression */
+  function imprimerCodes() {
+    const ancienne = document.getElementById("feuille-codes"); if (ancienne) ancienne.remove();
+    document.body.append(feuilleCodes()); document.body.classList.add("imp-codes");
+    const fin = () => { document.body.classList.remove("imp-codes"); const f = document.getElementById("feuille-codes"); if (f) f.remove(); window.removeEventListener("afterprint", fin); };
+    window.addEventListener("afterprint", fin); window.print();
+  }
   /* Codes personnels : affichés une seule fois (seule l’empreinte est gardée sur le serveur) */
   function carteCodes() {
     const lignes = dernierCodes.eleves.map(e => el("tr", {}, el("td", {}, e.nom + " " + e.prenom), el("td", {}, el("code", { class: "code-eleve" }, e.code))));
     return el("div", { class: "carte accent", id: "zone-codes" }, el("h2", {}, "Codes personnels · " + dernierCodes.classe),
       message("Notez ou imprimez ces codes maintenant : ils ne seront plus affichables (le serveur n’en garde qu’une empreinte). En cas d’oubli, créez un nouveau code pour l’élève.", "info"),
       el("div", { class: "defil" }, el("table", { class: "res" }, el("thead", {}, el("tr", {}, el("th", {}, "Élève"), el("th", {}, "Code"))), el("tbody", {}, lignes))),
-      el("p", { class: "ligne no-print" }, el("button", { class: "btn marque", type: "button", onclick: () => { document.body.classList.add("imp-codes"); window.print(); document.body.classList.remove("imp-codes"); } }, "Imprimer les codes"),
+      el("p", { class: "ligne no-print" }, el("button", { class: "btn marque", type: "button", onclick: imprimerCodes }, "Imprimer / enregistrer en PDF"),
         el("button", { class: "btn clair", type: "button", onclick: () => telecharger("codes.csv", "﻿" + ["Nom", "Prénom", "Code"].map(cellule).join(";") + "\n" + dernierCodes.eleves.map(e => [e.nom, e.prenom, e.code].map(cellule).join(";")).join("\n"), "text/csv") }, "Télécharger en CSV"),
         el("button", { class: "btn clair", type: "button", onclick: () => { dernierCodes = null; principal(); } }, "J’ai noté les codes : masquer")));
   }
