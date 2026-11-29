@@ -40,5 +40,5 @@ Tom Rougeaud · Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic
 
 ## Nombre de questions, notes et durée (v2.5.0)
 - Une évaluation peut avoir autant de questions que nécessaire (pas forcément 20). Chaque question vaut `pts` points (1 par défaut) ; la note est toujours ramenée sur 20 : `points obtenus ÷ total des points × 20`.
-- Durée conseillée, calculée automatiquement à la publication puis proposée dans l’onglet « Évaluations » (modifiable par classe) : QCM 1,5 min, question à valeur 2,5 min, marge de 25 %, arrondi aux 5 minutes supérieures. Pour imposer une autre valeur, ajouter `"duree_min": 60` dans le fichier JSON du chapitre.
+- Durée conseillée, calculée automatiquement à la publication puis proposée dans l’onglet « Évaluations » (modifiable par classe) : QCM 0,75 min, question à valeur 1,5 min, marge de 10 %, arrondi aux 5 minutes supérieures (calé sur le chapitre 1 : 20 questions en 25 min). Pour imposer une autre valeur, ajouter `"duree_min": 60` dans le fichier JSON du chapitre.
 - Accueil élève : après avoir rendu une copie, l’élève retrouve sa note (sur 20 et en points) sur la carte de l’évaluation, un tableau « Mes notes » avec la moyenne, et le bouton « Voir ma correction ».
