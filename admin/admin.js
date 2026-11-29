@@ -172,9 +172,17 @@
     const zoneMsg = el("div", {});
     const zone = el("textarea", { class: "champ", id: "imp-" + c.id, rows: "5", autocomplete: "off", spellcheck: "false", placeholder: "DUPONT Léa\nMARTIN;Sam Louis" });
     const lignes = c.eleves.map(e => ligneEleve(e));
+    /* Collage direct : dès que l’export Pronote est collé, la zone est remplacée par « NOM;Prénom » (un(e) élève par ligne) et le compte s’affiche */
+    const apercu = el("p", { class: "doux", role: "status", "aria-live": "polite" });
+    const maj = () => { const n = analyserListe(zone.value).length; apercu.textContent = zone.value.trim() ? (n ? n + " élève(s) reconnu(e)s." : "Aucun nom reconnu.") : ""; };
+    zone.addEventListener("paste", () => setTimeout(() => {
+      const l = analyserListe(zone.value);
+      if (l.length) zone.value = l.map(x => x.nom + ";" + x.prenom).join("\n");
+      maj(); }, 0));
+    zone.addEventListener("input", maj);
     return el("details", { class: "carte", open: etat.classes.length === 1 }, el("summary", {}, el("b", {}, c.nom + " · " + c.eleves.length + " élève(s)")),
-      el("h3", {}, "Ajouter des élèves"), el("p", { class: "doux" }, "Colle l’export CSV de Pronote tel quel : seuls le NOM et le prénom de chaque élève sont gardés (les professeur(e)s « M. / Mme » et les autres colonnes sont ignorés). Sinon : une ligne « NOM Prénom » ou « NOM;Prénom ». 80 élèves au plus à la fois."),
-      el("label", { class: "etiq", for: "imp-" + c.id }, "Liste de classe"), zone,
+      el("h3", {}, "Ajouter des élèves"), el("p", { class: "doux" }, "Colle l’export CSV de Pronote : la liste se nettoie toute seule, seuls le NOM et le prénom de chaque élève restent (professeur(e)s « M. / Mme » et autres colonnes retirés). Sinon : une ligne « NOM Prénom » ou « NOM;Prénom ». 80 élèves au plus à la fois."),
+      el("label", { class: "etiq", for: "imp-" + c.id }, "Liste de classe"), zone, apercu,
       el("p", {}, el("button", { class: "btn marque", type: "button", onclick: async () => {
         zoneMsg.textContent = ""; const liste = analyserListe(zone.value);
         if (!liste.length) { zoneMsg.append(message("Aucun nom lu. Vérifie le format.")); return; }
