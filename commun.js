@@ -21,8 +21,19 @@
       else if (k.indexOf("on") === 0) e.addEventListener(k.slice(2), attrs[k]);
       else if (attrs[k] !== false && attrs[k] != null) e.setAttribute(k, attrs[k] === true ? "" : attrs[k]);
     });
+    antiAutoremplissage(e);
     enfants.flat(Infinity).forEach(c => { if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c))); });
     return e;
+  }
+  /* Champs de saisie : aucune autocomplétion (nom, carte bancaire, identifiant…). Le navigateur ouvre sinon une fenêtre qui fait perdre le focus à la page
+     et pourrait être prise pour une sortie. Seuls les champs de connexion (identifiant / mot de passe) gardent le comportement normal du gestionnaire de mots de passe. */
+  function antiAutoremplissage(e) {
+    const t = (e.tagName || "").toLowerCase(); if (t !== "input" && t !== "textarea" && t !== "select") return;
+    const ac = e.getAttribute("autocomplete") || "";
+    if (/username|current-password|new-password/.test(ac)) return;
+    e.setAttribute("autocomplete", "off");
+    if (!e.getAttribute("name")) e.setAttribute("name", "champ-" + Math.random().toString(36).slice(2, 8));  /* nom neutre : aucun indice « prénom », « email »… */
+    ["data-lpignore", "data-1p-ignore", "data-bwignore"].forEach(k => e.setAttribute(k, "true")); e.setAttribute("data-form-type", "other");
   }
   /* Vide un conteneur puis y place les enfants */
   function remplir(conteneur, ...enfants) { conteneur.textContent = ""; enfants.flat(Infinity).forEach(c => { if (c != null && c !== false) conteneur.append(c.nodeType ? c : document.createTextNode(String(c))); }); }

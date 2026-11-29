@@ -218,7 +218,8 @@
       });
       const nbVal = r.rendue ? r.detail.length : val.length;
       const tr = r.detail.map(d => (r.rendue || val.indexOf(d.id) >= 0) ? (d.juste ? "j" : "f") : (d.repondu ? "b" : "v"));
-      remplir(app, titrePage(r.titre, r.prenom + " " + r.nom),
+      remplir(app, el("p", { class: "ligne no-print" }, el("button", { class: "btn marque", type: "button", onclick: principal }, direct ? "← Retour au suivi" : "← Retour aux résultats")),
+        titrePage(r.titre, r.prenom + " " + r.nom),
         el("div", { class: "carte accent" },
           r.rendue || !direct ? el("div", { class: "note-grande" }, String(r.note).replace(".", ",") + " / 20") : el("div", { class: "note-grande" }, nbVal + " / " + r.detail.length + " validée(s)"),
           barreTroncons(tr, r.prenom + " " + r.nom),

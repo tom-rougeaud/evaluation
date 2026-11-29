@@ -27,7 +27,7 @@
   let jeton = lire(CLE_SESSION, true);    /* jeton signé par le serveur */
   let vue = null;                         /* { eleve, evaluations } */
   let ep = null;                          /* épreuve en cours (voir demarrer) */
-  const E = { minuterie: null, auto: null, blur: null };
+  const E = { minuterie: null, auto: null, blur: null, champ: 0 };
 
   /* ===== SECTION : Outils d’affichage ===== */
   function appliquerTaille(pct) { document.documentElement.style.setProperty("--taille", (17 * (pct || 100) / 100) + "px"); }
@@ -339,7 +339,16 @@
     annoncerSortie(); garderEcranAllume();
   }
   document.addEventListener("visibilitychange", () => { if (document.hidden) quitter(); else revenir(); });
-  window.addEventListener("blur", () => { clearTimeout(E.blur); E.blur = setTimeout(() => { if (!document.hasFocus()) quitter(); }, 250); });
+  /* Un appui dans un champ de saisie peut faire perdre le focus à la fenêtre (fenêtre de suggestions du navigateur ou du clavier) : ce n’est pas une sortie.
+     On retient l’instant de la dernière interaction avec un champ et on ignore une perte de focus qui la suit de près (4 s). Un vrai changement d’onglet ou d’appli
+     reste détecté par visibilitychange. */
+  const FENETRE_CHAMP_MS = 4000;          /* ms : perte de focus ignorée juste après un appui dans un champ */
+  const champActif = t => t && t.matches && t.matches("input, textarea, select");
+  ["focusin", "pointerdown", "keydown"].forEach(n => document.addEventListener(n, ev => { if (champActif(ev.target)) E.champ = Date.now(); }, true));
+  window.addEventListener("blur", () => {
+    clearTimeout(E.blur);
+    E.blur = setTimeout(() => { if (!document.hasFocus() && !(E.champ && Date.now() - E.champ < FENETRE_CHAMP_MS && !document.hidden)) quitter(); }, 250);
+  });
   window.addEventListener("focus", () => { clearTimeout(E.blur); if (document.hasFocus() && !document.hidden) revenir(); });
   window.addEventListener("pagehide", quitter);
   window.addEventListener("pageshow", revenir);
