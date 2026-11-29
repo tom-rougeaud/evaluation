@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1e3a5f">
 <!-- Politique de sécurité : aucune ressource distante ; seuls le script et la feuille de style de ce fichier sont autorisés (empreintes ajoutées par outils/csp.py) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h18eAWNZmD2U3PKCq9vNCrjtP5xWUPtuvDKi3nL/UDg='; style-src 'sha256-EzadO/ZgIlb3Q0HesmPVJIvJZB3CkGm7SPPhoQNWWqQ='; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OXnbnOqIsvgqICYuHNEdvdLJtq9BZkIhITrObIcYJKA='; style-src 'sha256-EzadO/ZgIlb3Q0HesmPVJIvJZB3CkGm7SPPhoQNWWqQ='; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="icon" href="../../icon-192.png">
 <link rel="apple-touch-icon" href="../../icon-192.png">
 <title>Évaluation 3PM · Nombres entiers et arithmétique</title>
 <!--
-  Projet : Évaluation 3PM — Chapitre 1, nombres entiers et arithmétique (diviseurs)  ·  Version : 1.0.0  ·  Date : 29/11/2026
+  Projet : Évaluation 3PM — Chapitre 1, nombres entiers et arithmétique (diviseurs)  ·  Version : 1.0.1  ·  Date : 29/11/2026
   Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
   Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
   Contenu : copie de l’évaluation du chapitre 1 du manuel de 3ème Prépa-Métiers (l’original n’est pas modifié).
@@ -503,12 +503,28 @@ function compterRetour() {
   const d = document.getElementById("dlg-sortie");
   if (typeof d.showModal === "function" && !d.open) d.showModal();
 }
-/* Réagit au passage de la page au premier plan ou à l’arrière-plan */
-function surVisibilite() {
-  if (!etat || !etat.t0 || etat.rendue) return;
-  if (document.hidden) { etat.cache = Date.now(); sauver(); libererEcran(); }
-  else { compterRetour(); if (!etat.rendue) garderEcranAllume(); }
+/* Plusieurs signaux de secours : « visibilitychange » seul ne suffit pas (fenêtre partagée, autre fenêtre, retour arrière).
+   - visibilitychange : onglet ou appli masqués ;  blur / focus : la page perd le focus (fenêtre partagée, autre fenêtre) ;
+   - pagehide / pageshow : l’élève quitte la page ou y revient avec « retour ».
+   Une même absence n’est comptée qu’une fois, au retour (etat.cache sert de repère). */
+let pauseSurveillance = false;   /* vrai pendant une boîte de dialogue du navigateur (confirm) : elle fait perdre le focus sans que l’élève parte */
+let minuterieBlur = null;        /* petit délai avant de compter une perte de focus (évite les faux positifs) */
+const DUREE_MINI_SORTIE_MS = 400; /* ms : en dessous, on considère que ce n’est pas une vraie sortie */
+/* L’élève part : on note l’heure de départ (une seule fois) */
+function quitter() {
+  if (!etat || !etat.t0 || etat.rendue || pauseSurveillance || etat.cache) return;
+  etat.cache = Date.now(); sauver(); libererEcran();
 }
+/* L’élève revient : on compte la sortie si l’absence a duré au moins 0,4 s */
+function revenir() {
+  if (!etat || !etat.t0 || etat.rendue || !etat.cache) return;
+  if (Date.now() - etat.cache < DUREE_MINI_SORTIE_MS) { etat.cache = null; sauver(); garderEcranAllume(); return; }
+  compterRetour();
+  if (!etat.rendue) garderEcranAllume();
+}
+function surVisibilite() { if (document.hidden) quitter(); else revenir(); }
+function surBlur() { clearTimeout(minuterieBlur); minuterieBlur = setTimeout(() => { if (!document.hasFocus()) quitter(); }, 250); }
+function surFocus() { clearTimeout(minuterieBlur); if (document.hasFocus() && !document.hidden) revenir(); }
 
 /* ============================================================
    SECTION : Rendre la copie et calculer les points
@@ -684,9 +700,16 @@ function tailleCourante() { return parseFloat(getComputedStyle(document.document
 
 document.getElementById("txt-moins").addEventListener("click", () => appliquerTaille(tailleCourante() - 2 * PAS_TEXTE));
 document.getElementById("txt-plus").addEventListener("click", () => appliquerTaille(tailleCourante() + 2 * PAS_TEXTE));
-document.getElementById("btn-rendre").addEventListener("click", () => { if (confirm("Rendre ta copie maintenant ?")) rendre("Copie rendue par l’élève"); });
+document.getElementById("btn-rendre").addEventListener("click", () => {
+  pauseSurveillance = true; const oui = confirm("Rendre ta copie maintenant ?"); pauseSurveillance = false; /* la boîte du navigateur fait perdre le focus */
+  if (oui) rendre("Copie rendue par l’élève");
+});
 document.getElementById("dlg-ok").addEventListener("click", () => document.getElementById("dlg-sortie").close());
 document.addEventListener("visibilitychange", surVisibilite);
+window.addEventListener("blur", surBlur);
+window.addEventListener("focus", surFocus);
+window.addEventListener("pagehide", quitter);
+window.addEventListener("pageshow", () => { if (!document.hidden) revenir(); });
 
 /* Erreur imprévue : message clair, sans détail technique */
 window.addEventListener("error", () => {
