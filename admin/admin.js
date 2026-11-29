@@ -229,9 +229,10 @@
     texte.split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(l => {
       let x;
       if (l.charAt(0) === '"') { const m = l.match(/^"([^"]*)"/); x = m ? nomPronote(m[1]) : null; }
+      else if ((l.match(/[;\t]/g) || []).length >= 2) x = nomPronote(l.split(/[;\t]/)[0].replace(/"/g, ""));   /* ligne Pronote sans guillemets (dont l’en-tête « Élèves / Né(e) le / Classe… » : écartée) */
       else { let p; if (/[;\t]/.test(l)) p = l.split(/[;\t]/); else { const i = l.indexOf(" "); p = i < 0 ? [l, ""] : [l.slice(0, i), l.slice(i + 1)]; }
         x = { nom: (p[0] || "").trim(), prenom: (p.slice(1).join(" ") || "").trim() }; }
-      if (x && x.nom && x.prenom) { const k = x.nom + "|" + x.prenom; if (!vus.has(k)) { vus.add(k); sortie.push(x); } }
+      if (x && x.nom && x.prenom && !/^[ée]l[èe]ves?$/i.test(x.nom)) { const k = x.nom + "|" + x.prenom; if (!vus.has(k)) { vus.add(k); sortie.push(x); } }
     });
     return sortie;
   }
