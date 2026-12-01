@@ -207,3 +207,5 @@ table.res td .btn { min-height: 44px; }
 .mf .katex { font-size: 1.12em; }
 .mf { white-space: nowrap; }
 .option .mf .katex, .corr .mf .katex { font-size: 1.1em; }
+/* Un calcul reste d’un seul bloc ; s’il est trop large, il défile dans son cadre */
+.mf { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding: .12em 0; }
