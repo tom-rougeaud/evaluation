@@ -7,11 +7,12 @@
 
 /* ===== SECTION : Constantes ===== */
 /* Nom du cache : à changer à chaque mise à jour, sinon les anciens fichiers restent servis */
-const NOM_CACHE = "evaluation-v2.5.1";
+const NOM_CACHE = "evaluation-v2.6.0";
 /* Fichiers gardés pour le mode hors ligne (chemins relatifs : l’appli vit dans un sous-dossier GitHub Pages) */
 const FICHIERS = [
-  "./", "index.html", "accueil.js", "commun.js", "config.js", "style.css", "manifest.webmanifest",
+  "./", "index.html", "accueil.js", "commun.js", "mathtex.js", "katex/katex.min.js", "katex/katex.min.css", "config.js", "style.css", "manifest.webmanifest",
   "eleve/", "eleve/index.html", "eleve/eleve.js", "admin/", "admin/index.html", "admin/admin.js", "3pm/diviseurs/", "3pm/diviseurs/index.html", "contenus/3pm-diviseurs.json",
+  "katex/fonts/KaTeX_AMS-Regular.woff2", "katex/fonts/KaTeX_Caligraphic-Bold.woff2", "katex/fonts/KaTeX_Caligraphic-Regular.woff2", "katex/fonts/KaTeX_Fraktur-Bold.woff2", "katex/fonts/KaTeX_Fraktur-Regular.woff2", "katex/fonts/KaTeX_Main-Bold.woff2", "katex/fonts/KaTeX_Main-BoldItalic.woff2", "katex/fonts/KaTeX_Main-Italic.woff2", "katex/fonts/KaTeX_Main-Regular.woff2", "katex/fonts/KaTeX_Math-BoldItalic.woff2", "katex/fonts/KaTeX_Math-Italic.woff2", "katex/fonts/KaTeX_SansSerif-Bold.woff2", "katex/fonts/KaTeX_SansSerif-Italic.woff2", "katex/fonts/KaTeX_SansSerif-Regular.woff2", "katex/fonts/KaTeX_Script-Regular.woff2", "katex/fonts/KaTeX_Size1-Regular.woff2", "katex/fonts/KaTeX_Size2-Regular.woff2", "katex/fonts/KaTeX_Size3-Regular.woff2", "katex/fonts/KaTeX_Size4-Regular.woff2", "katex/fonts/KaTeX_Typewriter-Regular.woff2",
   "polices/NunitoSans-400.woff2", "polices/NunitoSans-400i.woff2", "polices/NunitoSans-600.woff2", "polices/NunitoSans-700.woff2",
   "polices/NunitoSans-800.woff2", "polices/Outfit-800.woff2", "icon-192.png", "icon-512.png", "icon-maskable-512.png"
 ];

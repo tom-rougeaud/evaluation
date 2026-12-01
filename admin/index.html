@@ -8,6 +8,7 @@
 <!-- Politique de sécurité : aucune ressource distante ; seule la base de l’appli (https Supabase) peut être jointe -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="../katex/katex.min.css">
 <link rel="stylesheet" href="../style.css">
 <title>Espace enseignant(e) · Évaluations</title>
 <!--
@@ -19,6 +20,8 @@
 <body class="admin">
 <main id="app" aria-live="polite"><noscript><p class="alerte">Cette page a besoin de JavaScript.</p></noscript></main>
 <script src="../config.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../mathtex.js"></script>
 <script src="../commun.js"></script>
 <script src="admin.js"></script>
 </body>

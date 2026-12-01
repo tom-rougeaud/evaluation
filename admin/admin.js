@@ -217,8 +217,8 @@
           : d.juste ? el("span", { class: "badge ok" }, "✔ Juste") : el("span", { class: "badge ko" }, "✘ " + (d.repondu ? "Faux" : "Sans réponse"));
         return el("div", { class: "carte corr" + (validee && d.juste ? " juste" : "") },
           el("p", {}, el("span", { class: "badge" }, "Q" + (i + 1)), " ", badge, validee ? el("span", { class: "pts" }, d.obtenus + " / " + d.pts) : null),
-          el("p", {}, el("b", {}, d.enonce)), el("p", {}, "Réponse de l’élève : ", el("b", {}, d.repondu ? (d.donnee == null ? "(non reconnue)" : d.donnee) : "—")),
-          validee && !d.juste ? el("p", {}, "Attendu : ", el("b", {}, d.attendu)) : null);
+          el("p", { class: "mt" }, el("b", {}, d.enonce)), el("p", { class: "mt" }, "Réponse de l’élève : ", el("b", {}, d.repondu ? (d.donnee == null ? "(non reconnue)" : d.donnee) : "—")),
+          validee && !d.juste ? el("p", { class: "mt" }, "Attendu : ", el("b", {}, d.attendu)) : null);
       });
       const nbVal = r.rendue ? r.detail.length : val.length;
       const tr = r.detail.map(d => (r.rendue || val.indexOf(d.id) >= 0) ? (d.juste ? "j" : "f") : (d.repondu ? "b" : "v"));

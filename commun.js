@@ -36,7 +36,7 @@
     ["data-lpignore", "data-1p-ignore", "data-bwignore"].forEach(k => e.setAttribute(k, "true")); e.setAttribute("data-form-type", "other");
   }
   /* Vide un conteneur puis y place les enfants */
-  function remplir(conteneur, ...enfants) { conteneur.textContent = ""; enfants.flat(Infinity).forEach(c => { if (c != null && c !== false) conteneur.append(c.nodeType ? c : document.createTextNode(String(c))); }); }
+  function remplir(conteneur, ...enfants) { conteneur.textContent = ""; enfants.flat(Infinity).forEach(c => { if (c != null && c !== false) conteneur.append(c.nodeType ? c : document.createTextNode(String(c))); }); if (window.MathTex) window.MathTex.rendre(conteneur); /* formules LaTeX (KaTeX) dans les éléments « mt » */ }
 
   /* ===== SECTION : Stockage protégé (try/catch + repli en mémoire) ===== */
   const memoire = { local: {}, session: {} };

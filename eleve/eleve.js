@@ -214,23 +214,23 @@
   }
   /* Encadré de contexte (énoncé commun, tableau, source) */
   function blocContexte(x) {
-    const e = el("div", { class: "contexte" }, el("h3", {}, x.titre), el("p", {}, x.texte));
+    const e = el("div", { class: "contexte" }, el("h3", { class: "mt" }, x.titre), el("p", { class: "mt" }, x.texte));
     if (x.tableau) {
       e.append(el("div", { class: "defil" }, el("table", { class: "doc" },
-        el("tr", {}, x.tableau.entetes.map(h => el("th", { scope: "col" }, h))),
-        x.tableau.lignes.map(l => el("tr", {}, l.map((v, i) => i === 0 ? el("th", { scope: "row" }, v) : el("td", {}, v)))))));
+        el("tr", {}, x.tableau.entetes.map(h => el("th", { scope: "col", class: "mt" }, h))),
+        x.tableau.lignes.map(l => el("tr", {}, l.map((v, i) => i === 0 ? el("th", { scope: "row", class: "mt" }, v) : el("td", { class: "mt" }, v)))))));
     }
-    if (x.source) e.append(el("p", { class: "doux" }, x.source));
+    if (x.source) e.append(el("p", { class: "doux mt" }, x.source));
     return e;
   }
   /* Une question : QCM (boutons radio) ou valeur à saisir */
   function blocQuestion(q, n) {
-    const tete = el("p", {}, el("span", { class: "num" }, String(n)), q.enonce, el("span", { class: "pts" }, q.pts + (q.pts > 1 ? " points" : " point")));
+    const tete = el("p", { class: "mt" }, el("span", { class: "num" }, String(n)), q.enonce, el("span", { class: "pts" }, q.pts + (q.pts > 1 ? " points" : " point")));
     if (q.type === "qcm") {
       const options = q.choix.map((txt, i) => {
         const radio = el("input", { type: "radio", name: "q-" + q.id, value: String(i) });
         if (ep.reponses[q.id] === i) radio.checked = true;
-        const lab = el("label", { class: "option" + (radio.checked ? " choisi" : "") }, radio, el("span", {}, txt));
+        const lab = el("label", { class: "option" + (radio.checked ? " choisi" : "") }, radio, el("span", { class: "mt" }, txt));
         radio.addEventListener("change", () => {
           ep.reponses[q.id] = i;
           document.querySelectorAll('input[name="q-' + q.id + '"]').forEach(r => r.closest("label").classList.toggle("choisi", r.checked));
@@ -401,10 +401,10 @@
       const rep = d.repondu ? (d.donnee == null ? "(réponse non reconnue)" : d.donnee) : "—";
       bloc.push(el("div", { class: "carte corr" + (d.juste ? " juste" : "") },
         el("p", {}, el("span", { class: "badge" }, "Question " + (i + 1)), " ", badge, el("span", { class: "pts" }, d.obtenus + " / " + d.pts)),
-        el("p", {}, el("b", {}, d.enonce)),
-        el("p", {}, "Ta réponse : ", el("b", {}, rep)),
-        d.juste ? null : el("p", {}, "Réponse attendue : ", el("b", {}, d.attendu)),
-        d.expl ? el("div", { class: "expl" }, el("b", {}, "Explication. "), d.expl) : null));
+        el("p", { class: "mt" }, el("b", {}, d.enonce)),
+        el("p", { class: "mt" }, "Ta réponse : ", el("b", {}, rep)),
+        d.juste ? null : el("p", { class: "mt" }, "Réponse attendue : ", el("b", {}, d.attendu)),
+        d.expl ? el("div", { class: "expl mt" }, el("b", {}, "Explication. "), d.expl) : null));
       return bloc;
     });
     remplir(app, titrePage(r.titre, "Ta correction"), entete, cartes,
