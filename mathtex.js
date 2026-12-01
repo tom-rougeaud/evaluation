@@ -1,5 +1,5 @@
 /* ============================================================
-   Projet : Maths en LaTeX (KaTeX embarqué)  ·  Version : 1.0.0  ·  Date : 30/11/2026
+   Projet : Maths en LaTeX (KaTeX embarqué)  ·  Version : 1.1.0  ·  Date : 01/12/2026
    Auteur : Tom Rougeaud  ·  Licence : CC BY-NC 4.0
    Réalisé avec l’aide de l’IA : Claude Sonnet 5.5 (Anthropic)
    Rôle : dans les éléments de classe « mt », transforme le texte en formules LaTeX affichées par KaTeX (fichiers locaux, aucun CDN) :
@@ -25,13 +25,15 @@
     const b = UNITES.test(m[1]) ? "\\mathrm{" + m[1] + "}" : m[1];
     return m[2] ? b + "^{" + exposant(m[2]) + "}" : b;
   }
+  /* × et ÷ du texte → commandes LaTeX (dans les fractions écrites {{a ÷ d/b ÷ d}}) */
+  const symboles = t => t.replace(/×/g, "\\times ").replace(/÷/g, "\\div ").replace(/−/g, "-");
   /* Découpe un texte en morceaux : { txt } ou { tex } */
   function convertir(texte) {
     const out = []; let dernier = 0, m; MOTIF.lastIndex = 0;
     while ((m = MOTIF.exec(texte))) {
       let tex;
       if (m[1] != null) tex = m[1];
-      else if (m[2] != null) tex = "\\dfrac{" + m[2] + "}{" + m[3] + "}";
+      else if (m[2] != null) tex = "\\dfrac{" + symboles(m[2]) + "}{" + symboles(m[3]) + "}";
       else if (m[4] != null) tex = "\\dfrac{" + m[4] + "}{" + m[5] + "}";
       else if (m[6] != null) tex = m[6].split(/ ([×·]) /).map(x => x === "×" ? "\\times" : x === "·" ? "\\cdot" : terme(x)).join(" ");
       else tex = "\\sqrt{" + m[7] + "}";
@@ -41,12 +43,13 @@
     if (dernier < texte.length) out.push({ txt: texte.slice(dernier) });
     return out;
   }
-  /* Affiche les formules dans tous les éléments « .mt » de la racine (sans effet si déjà fait ou si KaTeX est absent) */
-  function rendre(racine) {
+  /* Affiche les formules dans les éléments « .mt » de la racine ; avec tout = true, dans tout le texte de la racine
+     (sauf champs, figures SVG et éléments « .nomath »). Sans effet si déjà fait ou si KaTeX est absent. */
+  function rendre(racine, tout) {
     if (typeof window === "undefined" || !window.katex || !racine) return;
-    racine.querySelectorAll(".mt").forEach(zone => {
+    (tout ? [racine] : racine.querySelectorAll(".mt")).forEach(zone => {
       const noeuds = [], tw = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT);
-      while (tw.nextNode()) { const n = tw.currentNode; if (!n.parentNode.closest(".katex")) noeuds.push(n); }
+      while (tw.nextNode()) { const n = tw.currentNode; if (!n.parentNode.closest(".katex, svg, .nomath, input, textarea, script, style")) noeuds.push(n); }
       noeuds.forEach(n => {
         const parts = convertir(n.nodeValue); if (!parts.some(p => p.tex != null)) return;
         const frag = document.createDocumentFragment();
