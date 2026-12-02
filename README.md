@@ -1,4 +1,4 @@
-# Évaluations de maths (version 2.0.0)
+# Évaluations de maths (version 2.7.1)
 
 Évaluations en ligne pour la voie professionnelle : **3PM**, **CAP**, **2de pro**, **1re pro**, **Tle pro**.
 
@@ -53,3 +53,9 @@ Dans les textes des évaluations : `$\dfrac{3}{4}$`, `$2^{5}\times 5^{2}$`, `$\s
 ## Lien vers le manuel de 3e (v2.7.0)
 - Accueil : bouton vers le manuel de 3e.
 - Écran de correction (après la copie rendue seulement) : bouton vers le chapitre du manuel. Aucun lien pendant l’évaluation.
+
+## Version 2.7.1 : audit des fenêtres et des formules
+- Testé de 240 à 1920 px avec les 10 évaluations de 3PM affichées en copie d’élève (base simulée) : aucune formule coupée, aucune erreur KaTeX, aucune erreur de console.
+- Corrigé : exposants négatifs (10⁻²), mots accentués (côté², hypoténuse²), racines de sommes, puissances de parenthèses et polynômes écrits d’un bloc, qui s’affichaient en partie en texte ordinaire.
+- Corrigé : les tableaux des énoncés défilent maintenant sur petit écran au lieu de dépasser (la règle d’empilement des tableaux ne concerne plus que l’espace enseignant(e)).
+- Mise à jour du cache hors ligne : evaluation-v2.7.1.

@@ -166,7 +166,7 @@ table.res td .btn { min-height: 44px; }
 @media (min-width: 1000px) { body.admin .defil { overflow: visible; } }
 @media (max-width: 760px) {
   main { padding: 10px 10px 60px; }
-  .defil { overflow: visible; }
+  body.admin .defil { overflow: visible; }
   table.res, table.res thead, table.res tbody, table.res tr, table.res td { display: block; width: 100%; }
   table.res thead { position: absolute; left: -9999px; }      /* titres masqués visuellement, restent lus par les lecteurs d’écran */
   table.res tr { background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon); margin: 10px 0; padding: 6px 12px; }
