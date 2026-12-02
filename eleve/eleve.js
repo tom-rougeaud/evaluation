@@ -407,7 +407,10 @@
         d.expl ? el("div", { class: "expl mt" }, el("b", {}, "Explication. "), d.expl) : null));
       return bloc;
     });
-    remplir(app, titrePage(r.titre, "Ta correction"), entete, cartes,
+    /* Lien vers le chapitre dans le manuel de 3e : seulement ici, une fois la copie rendue (jamais pendant l’évaluation) */
+    const nCh = (String(r.titre || "").match(/Chapitre (\d+)/) || [])[1];
+    const lienManuel = nCh ? el("p", { class: "ligne no-print" }, el("a", { class: "btn clair", href: "https://tom-rougeaud.github.io/3eme/#/c" + nCh, target: "_blank", rel: "noopener" }, "📘 Revoir ce chapitre dans le manuel de 3e")) : null;
+    remplir(app, titrePage(r.titre, "Ta correction"), entete, lienManuel, cartes,
       el("p", { class: "ligne no-print" }, el("button", { class: "btn clair", type: "button", onclick: () => window.print() }, "Imprimer / enregistrer en PDF"),
         el("button", { class: "btn marque", type: "button", onclick: () => { vue = null; ecranListe(); } }, "Retour à mes évaluations"),
         el("button", { class: "btn clair", type: "button", onclick: () => deconnecter("Tu es déconnecté(e).", true) }, "Me déconnecter (oublier mon code)")));

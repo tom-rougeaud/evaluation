@@ -49,3 +49,7 @@ Un fichier par chapitre dans `contenus/` : `3pm-diviseurs` (ch. 1), `3pm-fractio
 ## Formules en LaTeX (v2.6.1)
 Fractions, puissances, racines et formules s’affichent avec **KaTeX** (dossier `katex/`, fichiers locaux, licence MIT, aucun CDN).
 Dans les textes des évaluations : `$\dfrac{3}{4}$`, `$2^{5}\times 5^{2}$`, `$\sqrt{49}$` ; les écritures simples `3/4` (entiers), `2³`, `m²`, `√49` sont converties automatiquement (voir `mathtex.js`). Une date comme 30/11/2026 reste du texte.
+
+## Lien vers le manuel de 3e (v2.7.0)
+- Accueil : bouton vers le manuel de 3e.
+- Écran de correction (après la copie rendue seulement) : bouton vers le chapitre du manuel. Aucun lien pendant l’évaluation.

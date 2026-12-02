@@ -385,8 +385,27 @@
     /* évaluations ouvertes en premier, encadrées en vert */
     etat.evaluations.slice().sort((x, y) => (nbOuvertes(y.id) > 0) - (nbOuvertes(x.id) > 0)).forEach(ev => {
       const cartes = etat.classes.map(c => carteAffectation(ev, c)), n = nbOuvertes(ev.id);
-      zone.append(el("div", { class: "carte" + (n ? " ouverte" : "") }, el("h2", {}, ev.titre + " · " + ev.nb + " questions ", n ? el("span", { class: "badge-ouv" }, "● OUVERTE · " + n + " classe" + (n > 1 ? "s" : "")) : null), cartes));
+      zone.append(el("div", { class: "carte" + (n ? " ouverte" : "") }, el("h2", {}, ev.titre + " · " + ev.nb + " questions ", n ? el("span", { class: "badge-ouv" }, "● OUVERTE · " + n + " classe" + (n > 1 ? "s" : "")) : null), el("p", { class: "ligne" }, boutonQR(new URL("../eleve/", location.href).href + "#" + ev.id, ev.titre)), cartes));
     });
+  }
+  /* ===== SECTION : QR code d’une évaluation (à projeter au tableau) ===== */
+  /* Bouton « QR code » : plein écran avec le QR de l’adresse élève de l’évaluation (…/eleve/#identifiant). Bibliothèque qrcode-generator (MIT), embarquée dans ../qrcode/.
+     Fermeture : bouton, Échap ou clic hors du carré. Le QR est dessiné dans la page : rien n’est envoyé. */
+  function boutonQR(url, titre) {
+    const b = el("button", { class: "btn clair", type: "button" }, "📱 QR code");
+    b.addEventListener("click", () => {
+      let svgTxt = "";
+      try { const q = window.qrcode(0, "M"); q.addData(url); q.make(); svgTxt = q.createSvgTag({ cellSize: 8, margin: 4, scalable: true }); } catch (e) { svgTxt = ""; }
+      const zone = el("div", { class: "qr-svg" });
+      if (svgTxt) zone.appendChild(document.importNode(new DOMParser().parseFromString(svgTxt, "image/svg+xml").documentElement, true)); else zone.append(el("p", {}, "Le QR code n’a pas pu être dessiné."));
+      const fermer = el("button", { class: "btn marque", type: "button" }, "Fermer");
+      const fond = el("div", { class: "qr-plein", role: "dialog", "aria-modal": "true", "aria-label": "QR code de l’évaluation" }, el("div", { class: "qr-carte" }, el("h2", {}, titre), zone, el("p", { class: "qr-url" }, url.replace(/^https?:\/\//, "")), fermer));
+      const sortir = () => { fond.remove(); document.removeEventListener("keydown", cle); b.focus(); };
+      const cle = ev => { if (ev.key === "Escape") sortir(); };
+      fermer.addEventListener("click", sortir); fond.addEventListener("click", ev => { if (ev.target === fond) sortir(); }); document.addEventListener("keydown", cle);
+      document.body.appendChild(fond); fermer.focus();
+    });
+    return b;
   }
   /* Réglages d’une évaluation pour une classe : durée, seuil de sorties, ouverture, plage horaire */
   function carteAffectation(ev, c) {
