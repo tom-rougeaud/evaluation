@@ -373,7 +373,7 @@
     clearInterval(E.minuterie); clearInterval(E.auto); clearInterval(E.poll); clearTimeout(E.delaiSauv);
     try {
       const r = await appel("eval_rendre", { p_token: jeton, p_eval: ep.id, p_rep: ep.reponses, p_sorties: ep.sorties, p_hors_s: Math.round(ep.horsMs / 1000), p_motif: motif });
-      ep.rendue = true; libererEcran(); ecranCorrection(r);
+      ep.rendue = true; libererEcran(); ecranCorrection(r, ep.id);
     } catch (e) {
       ep.enCours = false;
       if (e.code === "session_invalide" || e.code === "session_expiree" || e.code === "deja_rendue") { ep.rendue = true; return voirCorrectionId(ep.id); }
@@ -385,9 +385,9 @@
   /* ===== SECTION : Correction détaillée ===== */
   async function voirCorrection(ev) { return voirCorrectionId(ev.id); }
   async function voirCorrectionId(id) {
-    try { const r = await appel("eval_correction", { p_token: jeton, p_eval: id }); ecranCorrection(r); } catch (e) { erreur(app, e); }
+    try { const r = await appel("eval_correction", { p_token: jeton, p_eval: id }); ecranCorrection(r, id); } catch (e) { erreur(app, e); }
   }
-  function ecranCorrection(r) {
+  function ecranCorrection(r, idEval) {
     ep = null;
     const motifs = { temps: "Le temps était écoulé : ta copie a été rendue automatiquement.", sorties: "Tu as quitté la page trop de fois : ta copie a été rendue automatiquement." };
     const entete = el("div", { class: "carte accent centre" }, el("div", { class: "doux" }, "Ta note"), el("div", { class: "note-grande" }, String(r.note).replace(".", ",") + " / 20"),
@@ -407,9 +407,11 @@
         d.expl ? el("div", { class: "expl mt" }, el("b", {}, "Explication. "), d.expl) : null));
       return bloc;
     });
-    /* Lien vers le chapitre dans le manuel de 3e : seulement ici, une fois la copie rendue (jamais pendant l’évaluation) */
+    /* Lien vers le chapitre dans le manuel (3e ou 2de, selon l’identifiant de l’évaluation) : seulement ici, une fois la copie rendue (jamais pendant l’évaluation) */
     const nCh = (String(r.titre || "").match(/Chapitre (\d+)/) || [])[1];
-    const lienManuel = nCh ? el("p", { class: "ligne no-print" }, el("a", { class: "btn clair", href: "https://tom-rougeaud.github.io/3eme/#/c" + nCh, target: "_blank", rel: "noopener" }, "📘 Revoir ce chapitre dans le manuel de 3e")) : null;
+    const est2de = String(idEval || "").indexOf("2de-") === 0;
+    const urlManuel = est2de ? "https://tom-rougeaud.github.io/mcv/2de/#/c" : "https://tom-rougeaud.github.io/3eme/#/c";
+    const lienManuel = nCh ? el("p", { class: "ligne no-print" }, el("a", { class: "btn clair", href: urlManuel + nCh, target: "_blank", rel: "noopener" }, "📘 Revoir ce chapitre dans le manuel de " + (est2de ? "2de" : "3e"))) : null;
     remplir(app, titrePage(r.titre, "Ta correction"), entete, lienManuel, cartes,
       el("p", { class: "ligne no-print" }, el("button", { class: "btn clair", type: "button", onclick: () => window.print() }, "Imprimer / enregistrer en PDF"),
         el("button", { class: "btn marque", type: "button", onclick: () => { vue = null; ecranListe(); } }, "Retour à mes évaluations"),

@@ -1,0 +1,321 @@
+{
+ "version": 2,
+ "id": "2de-reductions-factures",
+ "titre": "Chapitre 4 · Réductions, factures et intérêts",
+ "niveau": "2de",
+ "chapitre": "nombre",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "qcm",
+   "partie": "Partie A · Automatismes",
+   "enonce": "Une baisse de 20 % correspond à un coefficient multiplicateur de :",
+   "choix": [
+    "0,2",
+    "1,2",
+    "0,8",
+    "20"
+   ],
+   "ok": 2,
+   "expl": "Une baisse de 20 % retire 20 % du prix : il reste 100 % − 20 % = 80 %, donc le coefficient est 1 − 0,2 = 0,8. 0,2 est la part retirée. 1,2 correspond à une hausse de 20 %. 20 est le pourcentage lui-même.",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "num",
+   "enonce": "Un article à 80 € est soldé à − 25 %. Quel est son nouveau prix en euros ?",
+   "valeur": 60,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Le coefficient est 1 − 0,25 = 0,75. Le nouveau prix est 80 × 0,75 = 60 €. Autre méthode : 25 % de 80 € font 20 €, et 80 − 20 = 60 €.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "qcm",
+   "enonce": "Deux baisses successives : − 10 % puis − 50 %. Quel est le coefficient multiplicateur global ?",
+   "choix": [
+    "0,45",
+    "0,4",
+    "0,6",
+    "0,05"
+   ],
+   "ok": 0,
+   "expl": "Pour deux évolutions successives, on multiplie les coefficients : 0,9 × 0,5 = 0,45. 0,4 vient d’une addition des baisses (10 % + 50 % = 60 %, soit 1 − 0,6). 0,6 est le complément de 40 %. 0,05 multiplie 0,1 × 0,5 : ce sont les pourcentages, pas les coefficients.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "num",
+   "enonce": "Sur une facture, une ligne indique 8 articles à 15 € HT l’unité. Quel est le total HT de la ligne, en euros ?",
+   "valeur": 120,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Total de la ligne = quantité × prix unitaire HT = 8 × 15 = 120 €.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "qcm",
+   "enonce": "Le total HT d’une facture est de 50 €. Avec une TVA de 20 %, quel est le montant de la TVA ?",
+   "choix": [
+    "5 €",
+    "20 €",
+    "60 €",
+    "10 €"
+   ],
+   "ok": 3,
+   "expl": "La TVA est 20 % du total HT : 50 × 0,2 = 10 €. 5 € correspond à 10 % du total HT. 20 € reprend le taux sans le calcul. 60 € est le total TTC (50 + 10), pas la TVA.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "num",
+   "enonce": "Le total HT d’une facture est de 200 €. La TVA est de 20 %. Quel est le total TTC, en euros ?",
+   "valeur": 240,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "TVA = 200 × 0,2 = 40 €. Total TTC = total HT + TVA = 200 + 40 = 240 €. On peut aussi calculer 200 × 1,2 = 240 €.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "num",
+   "enonce": "On place 400 € à 5 % par an. Quel est l’intérêt d’une année, en euros ?",
+   "valeur": 20,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Intérêt d’un an = capital × taux = 400 × 0,05 = 20 €. 5 % de 400 €, c’est 400 ÷ 100 × 5 = 4 × 5 = 20 €.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "qcm",
+   "enonce": "Un devis de 200 € TTC demande un acompte de 30 % à la commande. Quel est le montant de l’acompte ?",
+   "choix": [
+    "30 €",
+    "60 €",
+    "140 €",
+    "230 €"
+   ],
+   "ok": 1,
+   "expl": "L’acompte est 30 % du total : 200 × 0,3 = 60 €. 30 € reprend le taux sans le calcul. 140 € est le reste à payer (200 − 60). 230 € ajoute 30 € au lieu de calculer un pourcentage.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "qcm",
+   "enonce": "Un article baisse de 20 %, puis de nouveau de 20 %. Quelle est la baisse totale ?",
+   "choix": [
+    "40 %",
+    "64 %",
+    "36 %",
+    "4 %"
+   ],
+   "ok": 2,
+   "expl": "Coefficient global : 0,8 × 0,8 = 0,64. Baisse totale : 1 − 0,64 = 0,36, soit 36 %. 40 % additionne les deux baisses, alors que la deuxième porte sur un prix déjà réduit. 64 % est le coefficient global, pas la baisse. 4 % vient de 100 − 96.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "num",
+   "enonce": "On place 1 000 € à 2 % par an, avec des intérêts simples. Quel est le total des intérêts au bout de 3 ans, en euros ?",
+   "valeur": 60,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Intérêt d’une année : 1 000 × 0,02 = 20 €. Les intérêts sont simples, donc identiques chaque année : 20 × 3 = 60 €.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "num",
+   "partie": "Partie B · Situations",
+   "contexte": {
+    "titre": "Les soldes chez Les Foulées",
+    "texte": "La boutique de sport Les Foulées vend une paire de chaussures de running à 90 €. Pour les soldes, elle applique une première remise de 30 %. À la caisse, un code fidélité donne ensuite 10 % de remise sur le prix déjà soldé."
+   },
+   "enonce": "Quel est le prix des chaussures après la première remise de 30 %, en euros ?",
+   "valeur": 63,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Coefficient : 1 − 0,3 = 0,7. Prix après la première remise : 90 × 0,7 = 63 €.",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "num",
+   "enonce": "Quel est le prix final payé après la remise fidélité de 10 %, en euros ?",
+   "valeur": 56.7,
+   "tol": 0.005,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "La deuxième remise s’applique au prix de 63 € : 63 × 0,9 = 56,70 €. Vérification avec le coefficient global : 90 × 0,7 × 0,9 = 90 × 0,63 = 56,70 €.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "qcm",
+   "enonce": "Quelle remise unique donnerait le même prix final que les deux remises ?",
+   "choix": [
+    "40 %",
+    "63 %",
+    "27 %",
+    "37 %"
+   ],
+   "ok": 3,
+   "expl": "Coefficient global : 0,7 × 0,9 = 0,63. Remise unique équivalente : 1 − 0,63 = 0,37, soit 37 %. 40 % additionne 30 % et 10 %. 63 % est le coefficient global, pas la remise. 27 % vient de 100 − 73.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "qcm",
+   "enonce": "Le code fidélité de 10 % est appliqué avant la remise de 30 %, au lieu d’après. Le prix final est alors :",
+   "choix": [
+    "plus haut",
+    "identique",
+    "plus bas",
+    "impossible à savoir"
+   ],
+   "ok": 1,
+   "expl": "Dans les deux cas on multiplie par les mêmes coefficients : 90 × 0,9 × 0,7 = 56,70 € et 90 × 0,7 × 0,9 = 56,70 €. L’ordre des remises ne change donc pas le prix final, car une multiplication se fait dans n’importe quel ordre.",
+   "pts": 1
+  },
+  {
+   "id": "b5",
+   "type": "num",
+   "partie": "Partie B · Situations",
+   "contexte": {
+    "titre": "Une facture de Maison Lumière",
+    "texte": "Maison Lumière, une boutique de bougies et de cadeaux, prépare la facture d’une commande. La TVA est de 20 %.",
+    "tableau": {
+     "entetes": [
+      "Désignation",
+      "Quantité",
+      "Prix unitaire HT"
+     ],
+     "lignes": [
+      [
+       "Bougie parfumée",
+       "12",
+       "7,50 €"
+      ],
+      [
+       "Coffret cadeau",
+       "5",
+       "14,00 €"
+      ]
+     ]
+    }
+   },
+   "enonce": "Calcule le total HT de la facture, en euros.",
+   "valeur": 160,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Bougies : 12 × 7,50 = 90 €. Coffrets : 5 × 14 = 70 €. Total HT = 90 + 70 = 160 €.",
+   "pts": 1
+  },
+  {
+   "id": "b6",
+   "type": "num",
+   "enonce": "Calcule le total TTC de la facture, en euros.",
+   "valeur": 192,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "TVA = 160 × 0,2 = 32 €. Total TTC = 160 + 32 = 192 €. Contrôle : 160 × 1,2 = 192 €.",
+   "pts": 1
+  },
+  {
+   "id": "b7",
+   "type": "num",
+   "enonce": "Le client verse un acompte de 25 % du total TTC à la commande. Quel est le reste à payer, en euros ?",
+   "valeur": 144,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Acompte = 192 × 0,25 = 48 €. Reste à payer = 192 − 48 = 144 €. Contrôle : il reste 75 % du total, et 192 × 0,75 = 144 €.",
+   "pts": 1
+  },
+  {
+   "id": "b8",
+   "type": "qcm",
+   "partie": "Partie B · Situations",
+   "contexte": {
+    "titre": "Le placement de l’Atelier Mosaïque",
+    "texte": "L’Atelier Mosaïque, qui propose des cours de poterie, place 2 000 € à 1,5 % par an. Les intérêts sont simples : ils sont les mêmes chaque année."
+   },
+   "enonce": "Quel est l’intérêt rapporté en une année ?",
+   "choix": [
+    "30 €",
+    "3 €",
+    "300 €",
+    "1,5 €"
+   ],
+   "ok": 0,
+   "expl": "Intérêt d’un an = capital × taux = 2 000 × 0,015 = 30 €. 3 € et 300 € se trompent de rang dans le pourcentage. 1,5 € reprend le taux sans le calcul.",
+   "pts": 1
+  },
+  {
+   "id": "b9",
+   "type": "qcm",
+   "enonce": "Quel est le total des intérêts au bout de 4 ans ?",
+   "choix": [
+    "30 €",
+    "6 €",
+    "8 000 €",
+    "120 €"
+   ],
+   "ok": 3,
+   "expl": "Les intérêts sont simples : 30 € chaque année. Sur 4 ans : 30 × 4 = 120 €. 30 € ne compte qu’une année. 6 € multiplie le taux par 4 (1,5 × 4). 8 000 € multiplie le capital par 4.",
+   "pts": 1
+  },
+  {
+   "id": "b10",
+   "type": "qcm",
+   "enonce": "Quelle expression donne la somme possédée au bout de 3 ans (capital et intérêts) ?",
+   "choix": [
+    "2 000 × 0,015 × 3",
+    "2 000 × 1,015 × 3",
+    "2 000 + 2 000 × 0,015 × 3",
+    "2 000 × 0,015 + 3"
+   ],
+   "ok": 2,
+   "expl": "Somme finale = capital + intérêts. Les intérêts de 3 ans valent 2 000 × 0,015 × 3. La somme est donc 2 000 + 2 000 × 0,015 × 3. La première expression ne donne que les intérêts. Dans la deuxième, 1,015 multiplie le capital par une hausse de 1,5 % puis par 3. La dernière ajoute 3 € au lieu de 3 ans.",
+   "pts": 1
+  }
+ ]
+}

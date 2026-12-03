@@ -1,0 +1,275 @@
+{
+ "version": 2,
+ "id": "2de-fonctions-courbes",
+ "titre": "Chapitre 5 · Fonctions",
+ "niveau": "2de",
+ "chapitre": "fonction",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "num",
+   "partie": "Partie A · Automatismes",
+   "enonce": "La fonction f est définie par $f(x) = 3x + 7$. Calcule $f(5)$.",
+   "valeur": 22,
+   "unites": [],
+   "expl": "On remplace x par 5 : $f(5) = 3 \\times 5 + 7 = 15 + 7 = 22$.",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "qcm",
+   "enonce": "Quels sont les antécédents de 9 par la fonction carré $f(x) = x^{2}$ ?",
+   "choix": [
+    "3 et −3",
+    "3 seulement",
+    "81",
+    "4,5"
+   ],
+   "ok": 0,
+   "expl": "On cherche les nombres x tels que $x^{2} = 9$. On a $3^{2} = 3 \\times 3 = 9$ et $(-3)^{2} = (-3) \\times (-3) = 9$. Les antécédents de 9 sont donc 3 et −3. « 3 seulement » oublie le nombre négatif. 81 est $9 \\times 9$, c’est l’image de 9. 4,5 est $9 \\div 2$, ce qui ne donne pas 9 en le mettant au carré.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "num",
+   "enonce": "La fonction g est définie par $g(x) = 2x + 5$. Quel est l’antécédent de 17 par g ?",
+   "valeur": 6,
+   "unites": [],
+   "expl": "On cherche x tel que $2x + 5 = 17$. On enlève 5 : $2x = 12$. On divise par 2 : $x = 6$. Vérification : $g(6) = 2 \\times 6 + 5 = 17$.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "qcm",
+   "enonce": "Quel est le coefficient directeur de la fonction affine $h(x) = -3x + 8$ ?",
+   "choix": [
+    "8",
+    "3",
+    "−3",
+    "5"
+   ],
+   "ok": 2,
+   "expl": "Dans $h(x) = ax + b$, le coefficient directeur est le nombre a qui multiplie x. Ici $a = -3$, avec son signe. Quand x augmente de 1, $h(x)$ change de −3 : $h(1) - h(0) = 5 - 8 = -3$. Le nombre 8 est l’ordonnée à l’origine. 3 oublie le signe moins. 5 est l’image de 1.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "num",
+   "enonce": "Quelle est l’ordonnée à l’origine de la fonction $f(x) = 5x - 4$ ?",
+   "valeur": -4,
+   "unites": [],
+   "expl": "L’ordonnée à l’origine est $b = f(0)$. On calcule $f(0) = 5 \\times 0 - 4 = -4$. C’est le nombre qui est seul dans la formule, avec son signe.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "qcm",
+   "enonce": "Combien vaut $(-4)^{2}$ ?",
+   "choix": [
+    "−16",
+    "16",
+    "−8",
+    "8"
+   ],
+   "ok": 1,
+   "expl": "Le carré d’un nombre se calcule en le multipliant par lui-même : $(-4)^{2} = (-4) \\times (-4) = 16$. Le produit de deux nombres négatifs est positif. −16 serait le résultat de $-4^{2}$, sans parenthèses. 8 et −8 viennent de $4 \\times 2$, ce qui multiplie par 2 au lieu de multiplier par soi-même.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "num",
+   "enonce": "La fonction carré est définie par $f(x) = x^{2}$. Calcule $f(7)$.",
+   "valeur": 49,
+   "unites": [],
+   "expl": "$f(7) = 7^{2} = 7 \\times 7 = 49$.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "qcm",
+   "enonce": "La fonction affine m est définie par $m(x) = -2x + 9$. Elle est :",
+   "choix": [
+    "croissante",
+    "constante",
+    "ni croissante ni décroissante",
+    "décroissante"
+   ],
+   "ok": 3,
+   "expl": "Le coefficient directeur est $a = -2$. Il est négatif, donc la fonction est décroissante : quand x augmente, $m(x)$ diminue. Exemple : $m(0) = 9$ puis $m(1) = 7$. Une fonction affine n’est constante que si $a = 0$, et elle est toujours croissante ou décroissante.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "num",
+   "enonce": "f est une fonction affine telle que $f(0) = 3$ et $f(1) = 8$. Calcule $f(2)$.",
+   "valeur": 13,
+   "unites": [],
+   "expl": "De $x = 0$ à $x = 1$, $f(x)$ passe de 3 à 8 : elle augmente de 5. Le coefficient directeur est $a = 5$. En ajoutant encore 5 pour passer à $x = 2$ : $f(2) = 8 + 5 = 13$.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "qcm",
+   "enonce": "Un tableau donne $f(1) = 5$, $f(2) = 8$ et $f(3) = 11$. Quel est l’antécédent de 11 par f ?",
+   "choix": [
+    "11",
+    "3",
+    "8",
+    "1"
+   ],
+   "ok": 1,
+   "expl": "$f(3) = 11$ veut dire que 11 est l’image de 3, donc 3 est un antécédent de 11. Dans le tableau, on lit x au-dessus de la valeur 11 : $x = 3$. Le nombre 11 est l’image, pas l’antécédent. 8 est l’image de 2 et 1 est l’antécédent de 5.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "qcm",
+   "partie": "Partie B · Situations",
+   "contexte": {
+    "titre": "Le pressing Clair-Matin",
+    "texte": "Un pressing (entreprise inventée) calcule le prix $p(n)$, en euros, de n articles déposés avec la fonction $p(n) = 2{,}5n + 4$."
+   },
+   "enonce": "Dans la formule $p(n) = 2{,}5n + 4$, que représente le nombre 2,5 ?",
+   "choix": [
+    "Les frais de dépôt, payés une seule fois",
+    "Le prix de 4 articles",
+    "Le prix d’un seul article avec les frais",
+    "Le prix pour un article de plus"
+   ],
+   "ok": 3,
+   "expl": "Dans $p(n) = 2{,}5n + 4$, le coefficient directeur est $a = 2{,}5$ : quand on dépose un article de plus, le prix augmente de 2,5 € ($p(1) - p(0) = 6{,}5 - 4 = 2{,}5$). Les frais de dépôt sont l’ordonnée à l’origine 4, car $p(0) = 4$. Le prix de 4 articles est $p(4) = 14\\,\\text{€}$. Un article seul coûte $p(1) = 6{,}5\\,\\text{€}$.",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "num",
+   "enonce": "Calcule le prix de 10 articles, en euros.",
+   "valeur": 29,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "On remplace n par 10 : $p(10) = 2{,}5 \\times 10 + 4 = 25 + 4 = 29\\,\\text{€}$.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "num",
+   "enonce": "Une cliente a payé 34 €. Combien d’articles a-t-elle déposés ? (Cherche l’antécédent de 34 par p.)",
+   "valeur": 12,
+   "unites": [
+    "article",
+    "articles"
+   ],
+   "expl": "On résout $p(n) = 34$, soit $2{,}5n + 4 = 34$. On enlève 4 : $2{,}5n = 30$. On divise par 2,5 : $n = 12$. Vérification : $2{,}5 \\times 12 + 4 = 30 + 4 = 34$. Elle a déposé 12 articles.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "qcm",
+   "enonce": "Quel point appartient à la courbe représentant p ?",
+   "choix": [
+    "(6 ; 19)",
+    "(6 ; 25)",
+    "(19 ; 6)",
+    "(6 ; 15)"
+   ],
+   "ok": 0,
+   "expl": "Un point (x ; y) est sur la courbe si $p(x) = y$. Ici $p(6) = 2{,}5 \\times 6 + 4 = 15 + 4 = 19$, donc (6 ; 19) est sur la courbe. (6 ; 15) oublie les frais de dépôt de 4 €. (6 ; 25) multiplie 2,5 par $6 + 4$ au lieu d’ajouter 4. (19 ; 6) inverse x et y.",
+   "pts": 1
+  },
+  {
+   "id": "b5",
+   "type": "qcm",
+   "partie": "Partie B · Situations",
+   "contexte": {
+    "titre": "Le stock de la Cave des Coteaux",
+    "texte": "Dans une cave à vin (entreprise inventée), le stock de bouteilles baisse régulièrement. On note $s(j)$ le stock après j jours. La fonction s est affine et on sait que $s(2) = 210$ et $s(6) = 150$."
+   },
+   "enonce": "Que peut-on dire du sens de variation de la fonction s ?",
+   "choix": [
+    "Elle est croissante : le stock augmente avec les jours",
+    "Elle est constante : le stock ne change pas",
+    "Elle est décroissante : le stock diminue avec les jours",
+    "On ne peut pas le savoir sans connaître la formule"
+   ],
+   "ok": 2,
+   "expl": "Le stock passe de 210 bouteilles au jour 2 à 150 bouteilles au jour 6 : il diminue quand j augmente. La fonction s est donc décroissante. On peut le savoir avec ces deux valeurs, sans la formule, car une fonction affine est toujours croissante ou décroissante.",
+   "pts": 1
+  },
+  {
+   "id": "b6",
+   "type": "num",
+   "enonce": "Calcule le coefficient directeur a de la fonction s.",
+   "valeur": -15,
+   "unites": [],
+   "expl": "$a = (s(6) - s(2)) \\div (6 - 2) = (150 - 210) \\div 4 = -60 \\div 4 = -15$. Le coefficient est négatif : le stock baisse de 15 bouteilles par jour.",
+   "pts": 1
+  },
+  {
+   "id": "b7",
+   "type": "num",
+   "enonce": "Calcule le stock au bout de 10 jours, en bouteilles.",
+   "valeur": 90,
+   "unites": [
+    "bouteille",
+    "bouteilles"
+   ],
+   "expl": "Le coefficient est $a = -15$. De $j = 6$ à $j = 10$, il y a 4 jours de plus : le stock baisse de $15 \\times 4 = 60$ bouteilles. Donc $s(10) = 150 - 60 = 90$ bouteilles. Avec la formule $s(j) = 240 - 15j$ : $240 - 15 \\times 10 = 240 - 150 = 90$.",
+   "pts": 1
+  },
+  {
+   "id": "b8",
+   "type": "qcm",
+   "enonce": "Au bout de combien de jours le stock est-il épuisé ($s(j) = 0$) ?",
+   "choix": [
+    "16 jours",
+    "15 jours",
+    "24 jours",
+    "10 jours"
+   ],
+   "ok": 0,
+   "expl": "On cherche j tel que $s(j) = 0$. Avec $s(j) = 240 - 15j$, on résout $240 - 15j = 0$, donc $15j = 240$ et $j = 240 \\div 15 = 16$. Vérification : $240 - 15 \\times 16 = 240 - 240 = 0$. Au bout de 10 jours il reste encore 90 bouteilles.",
+   "pts": 1
+  },
+  {
+   "id": "b9",
+   "type": "num",
+   "partie": "Partie B · Situations",
+   "contexte": {
+    "titre": "Le film adhésif de la vitrine",
+    "texte": "Une boutique de décoration (entreprise inventée) recouvre une vitrine carrée de côté x mètres avec un film adhésif à 8 € le $\\mathrm{m}^{2}$. Le coût, en euros, est donné par la fonction $C(x) = 8x^{2}$."
+   },
+   "enonce": "Calcule le coût du film pour une vitrine de côté 5 m, en euros.",
+   "valeur": 200,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "On remplace x par 5 : $C(5) = 8 \\times 5^{2} = 8 \\times 25 = 200\\,\\text{€}$. L’aire est $5^{2} = 25\\,\\mathrm{m}^{2}$ et chaque $\\mathrm{m}^{2}$ coûte 8 €.",
+   "pts": 1
+  },
+  {
+   "id": "b10",
+   "type": "qcm",
+   "enonce": "Le côté de la vitrine passe de 2 m à 4 m. Par combien le coût du film est-il multiplié ?",
+   "choix": [
+    "par 2",
+    "par 8",
+    "par 16",
+    "par 4"
+   ],
+   "ok": 3,
+   "expl": "Pour 2 m : $C(2) = 8 \\times 2^{2} = 8 \\times 4 = 32\\,\\text{€}$. Pour 4 m : $C(4) = 8 \\times 4^{2} = 8 \\times 16 = 128\\,\\text{€}$. Le rapport est $128 \\div 32 = 4$. Le côté est multiplié par 2, mais le coût est multiplié par $2^{2} = 4$, car la fonction carré élève au carré. Ce n’est pas par 2.",
+   "pts": 1
+  }
+ ]
+}

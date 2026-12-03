@@ -1,4 +1,4 @@
-# Évaluations de maths (version 2.7.1)
+# Évaluations de maths (version 2.8.0)
 
 Évaluations en ligne pour la voie professionnelle : **3PM**, **CAP**, **2de pro**, **1re pro**, **Tle pro**.
 
@@ -59,3 +59,11 @@ Dans les textes des évaluations : `$\dfrac{3}{4}$`, `$2^{5}\times 5^{2}$`, `$\s
 - Corrigé : exposants négatifs (10⁻²), mots accentués (côté², hypoténuse²), racines de sommes, puissances de parenthèses et polynômes écrits d’un bloc, qui s’affichaient en partie en texte ordinaire.
 - Corrigé : les tableaux des énoncés défilent maintenant sur petit écran au lieu de dépasser (la règle d’empilement des tableaux ne concerne plus que l’espace enseignant(e)).
 - Mise à jour du cache hors ligne : evaluation-v2.7.1.
+
+## Version 2.8.0 : évaluations de 2de Bac Pro
+- 8 évaluations de 2de, une par chapitre du manuel « Maths et MCV · 2de » : `contenus/2de-<chapitre>.json` (prix-marges-tva, statistique, premier-degre, reductions-factures, fonctions-courbes, fluctuation-probabilites, geometrie, tableaux-double-entree).
+- Même format que 3PM : 20 questions (10 QCM, 10 valeurs), 1 point chacune, 25 minutes, note sur 20, correction détaillée. Toutes les réponses sont recalculées par un script indépendant et passent le validateur.
+- `contenus/index.json` liste les 18 évaluations (10 de 3PM, 8 de 2de) : un bouton par évaluation dans l’espace enseignant(e).
+- Après la copie rendue, le bouton de manuel renvoie vers le manuel de 3e ou de 2de (https://tom-rougeaud.github.io/mcv/2de/#/cN) selon l’évaluation.
+- Mise à jour du cache hors ligne : evaluation-v2.8.0.
+- À faire par Tom : dans l’espace enseignant(e), onglet Évaluations, cliquer sur chaque évaluation de 2de pour la publier (rien à changer dans Supabase : le champ niveau est libre).

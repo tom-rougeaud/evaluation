@@ -1,0 +1,336 @@
+{
+ "version": 2,
+ "id": "2de-geometrie",
+ "titre": "Chapitre 7 · Géométrie",
+ "niveau": "2de",
+ "chapitre": "geometrie",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "qcm",
+   "partie": "Partie A · Automatismes (sans calculatrice)",
+   "enonce": "Un rectangle mesure 8 m de long et 3 m de large. Quel est son périmètre ?",
+   "choix": [
+    "11 m",
+    "16 m",
+    "22 m",
+    "24 m"
+   ],
+   "ok": 2,
+   "expl": "Le périmètre est la longueur du tour : 2 × (8 + 3) = 2 × 11 = 22 m. 11 m oublie de doubler. 16 m ne compte que les deux longueurs. 24 m est l’aire (8 × 3), pas le périmètre.",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "num",
+   "enonce": "Un rectangle mesure 12 m sur 5 m. Calcule son aire.",
+   "valeur": 60,
+   "unites": [
+    "m²",
+    "m2",
+    "m^2"
+   ],
+   "expl": "L’aire d’un rectangle est longueur × largeur : 12 × 5 = 60 m². Attention : le périmètre, lui, serait 2 × (12 + 5) = 34 m.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "qcm",
+   "enonce": "Un triangle a une base de 10 cm et une hauteur de 4 cm. Quelle est son aire ?",
+   "choix": [
+    "40 cm²",
+    "14 cm²",
+    "28 cm²",
+    "20 cm²"
+   ],
+   "ok": 3,
+   "expl": "Aire du triangle = base × hauteur ÷ 2 = 10 × 4 ÷ 2 = 40 ÷ 2 = 20 cm². 40 cm² oublie de diviser par 2. 14 cm² additionne la base et la hauteur. 28 cm² est un périmètre de rectangle.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "num",
+   "enonce": "Un cube a une arête de 3 cm. Calcule son volume.",
+   "valeur": 27,
+   "unites": [
+    "cm³",
+    "cm3",
+    "cm^3"
+   ],
+   "expl": "Le volume d’un cube est arête × arête × arête : 3 × 3 × 3 = 27 cm³. Ce n’est pas 3 × 3 = 9, qui est l’aire d’une face.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "qcm",
+   "enonce": "Un bidon a un volume de 5 dm³. Quelle est sa capacité ?",
+   "choix": [
+    "5 L",
+    "50 L",
+    "0,5 L",
+    "500 L"
+   ],
+   "ok": 0,
+   "expl": "On utilise 1 dm³ = 1 L : un volume de 5 dm³ correspond à une capacité de 5 L. Il n’y a rien à multiplier ni à diviser par 10 ou par 100.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "num",
+   "enonce": "Dans un triangle rectangle, les côtés de l’angle droit mesurent 30 cm et 40 cm. Calcule la longueur de l’hypoténuse.",
+   "valeur": 50,
+   "unites": [
+    "cm"
+   ],
+   "expl": "Théorème de Pythagore : c² = 30² + 40² = 900 + 1 600 = 2 500. Donc c = √2 500 = 50 cm. On peut aussi reconnaître le triangle 3 – 4 – 5 multiplié par 10.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "qcm",
+   "enonce": "Quel triangle est rectangle ?",
+   "choix": [
+    "Côtés de 3 cm, 4 cm et 6 cm",
+    "Côtés de 9 cm, 12 cm et 15 cm",
+    "Côtés de 5 cm, 6 cm et 7 cm",
+    "Côtés de 4 cm, 5 cm et 8 cm"
+   ],
+   "ok": 1,
+   "expl": "On compare le carré du plus grand côté avec la somme des carrés des deux autres. 9² + 12² = 81 + 144 = 225 et 15² = 225 : égalité, le triangle est rectangle. Pour les autres : 3² + 4² = 25 mais 6² = 36 ; 5² + 6² = 61 mais 7² = 49 ; 4² + 5² = 41 mais 8² = 64.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "num",
+   "enonce": "Une figure d’aire 4 cm² est agrandie avec un coefficient k = 3. Calcule l’aire de la figure agrandie.",
+   "valeur": 36,
+   "unites": [
+    "cm²",
+    "cm2",
+    "cm^2"
+   ],
+   "expl": "Dans un agrandissement de coefficient k, les aires sont multipliées par k². Ici k² = 3 × 3 = 9, donc 4 × 9 = 36 cm². Multiplier par 3 donnerait 12 cm² : c’est faux, car cela ne vaut que pour les longueurs.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "qcm",
+   "enonce": "Toutes les longueurs d’une figure sont multipliées par 5. Par quel nombre son aire est-elle multipliée ?",
+   "choix": [
+    "5",
+    "10",
+    "25",
+    "125"
+   ],
+   "ok": 2,
+   "expl": "Les aires sont multipliées par k² : 5 × 5 = 25. Le nombre 5 convient aux longueurs seulement. 10 double le coefficient. 125 = 5 × 5 × 5 est le coefficient pour les volumes.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "num",
+   "enonce": "Un réservoir a un volume de 2 m³. Combien de litres peut-il contenir ?",
+   "valeur": 2000,
+   "unites": [
+    "L",
+    "litre",
+    "litres"
+   ],
+   "expl": "On utilise 1 m³ = 1 000 L : 2 × 1 000 = 2 000 L.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "num",
+   "partie": "Partie B · Situations · Exercice 1",
+   "contexte": {
+    "titre": "Les tapis de Casa Lumière",
+    "texte": "Le magasin de décoration Casa Lumière vend un tapis rond et un tapis rectangulaire. La calculatrice est autorisée ; utilise la touche π.",
+    "tableau": {
+     "entetes": [
+      "Article",
+      "Dimensions",
+      "Prix"
+     ],
+     "lignes": [
+      [
+       "Tapis rond",
+       "rayon 1,5 m",
+       "—"
+      ],
+      [
+       "Tapis rectangulaire",
+       "2,4 m sur 1,5 m",
+       "39 € le m²"
+      ]
+     ]
+    }
+   },
+   "enonce": "Calcule l’aire du tapis rond. Arrondis le résultat au centième (0,01 m² près).",
+   "valeur": 7.07,
+   "tol": 0.005,
+   "unites": [
+    "m²",
+    "m2",
+    "m^2"
+   ],
+   "expl": "L’aire d’un disque est $\\pi \\times r \\times r$. Ici $r = 1{,}5\\ \\text{m}$ : $A = \\pi \\times 1{,}5 \\times 1{,}5 \\approx 7{,}07\\ \\text{m}^2$. Le tapis rond a une aire d’environ 7,07 m².",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "qcm",
+   "enonce": "Une bordure en tissu est cousue tout autour du tapis rond. Quelle expression donne sa longueur, en mètres ?",
+   "choix": [
+    "$2 \\times \\pi \\times 1{,}5$",
+    "$\\pi \\times 1{,}5 \\times 1{,}5$",
+    "$\\pi \\times 1{,}5$",
+    "$2 \\times 1{,}5 \\times 1{,}5$"
+   ],
+   "ok": 0,
+   "expl": "La bordure fait le tour du disque : c’est le périmètre du cercle, $2 \\times \\pi \\times r$. Avec $r = 1{,}5\\ \\text{m}$, on obtient $2 \\times \\pi \\times 1{,}5$, soit environ 9,42 m. La deuxième expression est l’aire du disque. Les deux autres ne correspondent à aucune formule du cercle.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "num",
+   "enonce": "Calcule le prix du tapis rectangulaire.",
+   "valeur": 140.4,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Aire du tapis : 2,4 × 1,5 = 3,6 m². Prix : 3,6 × 39 = 140,40 €. Le tapis rectangulaire coûte 140,40 €.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "qcm",
+   "enonce": "Casa Lumière vend aussi un tapis rond de diamètre 2 m. Quelle est son aire, arrondie au centième ?",
+   "choix": [
+    "4 m²",
+    "6,28 m²",
+    "12,57 m²",
+    "3,14 m²"
+   ],
+   "ok": 3,
+   "expl": "Le diamètre est 2 m, donc le rayon est 2 ÷ 2 = 1 m. Aire : $\\pi \\times 1 \\times 1 \\approx 3{,}14\\ \\text{m}^2$. 12,57 m² vient de l’utilisation du diamètre à la place du rayon ($\\pi \\times 2 \\times 2$). 6,28 m² est le périmètre du cercle. 4 m² est 2 × 2, sans π.",
+   "pts": 1
+  },
+  {
+   "id": "b5",
+   "type": "num",
+   "partie": "Partie B · Situations · Exercice 2",
+   "contexte": {
+    "titre": "La façade de Tendance Mode",
+    "texte": "La boutique Tendance Mode installe un panneau rectangulaire de 1,2 m de large sur 1,6 m de haut. Un ruban lumineux est fixé le long de sa diagonale. Pour accrocher le panneau, un employé pose une échelle de 6,5 m contre un mur vertical. Le pied de l’échelle est posé sur le sol horizontal, à 2,5 m du mur."
+   },
+   "enonce": "Calcule la longueur du ruban lumineux (la diagonale du panneau).",
+   "valeur": 2,
+   "unites": [
+    "m",
+    "mètre",
+    "mètres"
+   ],
+   "expl": "La diagonale est l’hypoténuse d’un triangle rectangle : c² = 1,2² + 1,6² = 1,44 + 2,56 = 4. Donc c = √4 = 2 m. Le ruban mesure 2 m.",
+   "pts": 1
+  },
+  {
+   "id": "b6",
+   "type": "qcm",
+   "enonce": "On note h la hauteur du mur atteinte par le haut de l’échelle. Quelle égalité permet de calculer h ?",
+   "choix": [
+    "h² = 6,5² + 2,5²",
+    "h² = 6,5² − 2,5²",
+    "h = 6,5 − 2,5",
+    "6,5² = h² − 2,5²"
+   ],
+   "ok": 1,
+   "expl": "L’échelle (6,5 m) est l’hypoténuse : c’est le côté en face de l’angle droit entre le mur et le sol. On cherche un côté de l’angle droit, donc on soustrait : h² = 6,5² − 2,5². Additionner les carrés donnerait l’hypoténuse. Soustraire les longueurs (6,5 − 2,5) n’a pas de sens ici.",
+   "pts": 1
+  },
+  {
+   "id": "b7",
+   "type": "num",
+   "enonce": "Calcule la hauteur h atteinte par l’échelle sur le mur.",
+   "valeur": 6,
+   "unites": [
+    "m",
+    "mètre",
+    "mètres"
+   ],
+   "expl": "h² = 6,5² − 2,5² = 42,25 − 6,25 = 36. Donc h = √36 = 6 m. L’échelle atteint 6 m de hauteur.",
+   "pts": 1
+  },
+  {
+   "id": "b8",
+   "type": "qcm",
+   "partie": "Partie B · Situations · Exercice 3",
+   "contexte": {
+    "titre": "L’animalerie Aqua Passion",
+    "texte": "L’animalerie Aqua Passion vend un aquarium en forme de pavé droit et un bocal cylindrique. Elle propose aussi un modèle XL d’aquarium : c’est un agrandissement du modèle de base, de coefficient 2. La calculatrice est autorisée.",
+    "tableau": {
+     "entetes": [
+      "Article",
+      "Dimensions"
+     ],
+     "lignes": [
+      [
+       "Aquarium",
+       "80 cm de long, 40 cm de large, 50 cm de haut"
+      ],
+      [
+       "Bocal cylindrique",
+       "rayon 10 cm, hauteur 30 cm"
+      ]
+     ]
+    }
+   },
+   "enonce": "Quelle est la capacité de l’aquarium, en litres ?",
+   "choix": [
+    "16 L",
+    "1 600 L",
+    "160 L",
+    "160 000 L"
+   ],
+   "ok": 2,
+   "expl": "Volume : 80 × 40 × 50 = 160 000 cm³. Comme 1 dm³ = 1 000 cm³, on a 160 000 ÷ 1 000 = 160 dm³. Et 1 dm³ = 1 L, donc la capacité est de 160 L. 160 000 L oublie la conversion ; 16 L et 1 600 L se trompent d’un facteur 10.",
+   "pts": 1
+  },
+  {
+   "id": "b9",
+   "type": "qcm",
+   "enonce": "Le modèle XL est un agrandissement de coefficient 2. Par quel nombre son volume est-il multiplié ?",
+   "choix": [
+    "8",
+    "2",
+    "4",
+    "16"
+   ],
+   "ok": 0,
+   "expl": "Dans un agrandissement de coefficient k, les volumes sont multipliés par k³ : 2 × 2 × 2 = 8. Le nombre 2 vaut pour les longueurs, 4 pour les aires. Il n’existe pas de facteur 16 en dimension 3.",
+   "pts": 1
+  },
+  {
+   "id": "b10",
+   "type": "num",
+   "enonce": "Calcule la capacité du bocal cylindrique, en litres. Arrondis le résultat au dixième (0,1 L près).",
+   "valeur": 9.4,
+   "tol": 0.05,
+   "unites": [
+    "L",
+    "litre",
+    "litres"
+   ],
+   "expl": "Volume : $V = \\pi \\times 10 \\times 10 \\times 30 \\approx 9\\,424{,}78\\ \\text{cm}^3$. On convertit : 9 424,78 cm³ ÷ 1 000 ≈ 9,42 dm³, soit 9,42 L. Arrondi au dixième : 9,4 L.",
+   "pts": 1
+  }
+ ]
+}

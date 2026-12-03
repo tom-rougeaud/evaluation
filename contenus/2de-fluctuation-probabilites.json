@@ -1,0 +1,295 @@
+{
+ "version": 2,
+ "id": "2de-fluctuation-probabilites",
+ "titre": "Chapitre 6 · Fluctuation et probabilités",
+ "niveau": "2de",
+ "chapitre": "donnees",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "qcm",
+   "partie": "Partie A · Automatismes",
+   "enonce": "Sur 20 élèves, 5 portent des lunettes. Quelle est la fréquence des élèves qui portent des lunettes ?",
+   "choix": [
+    "4",
+    "0,25",
+    "0,2",
+    "0,15"
+   ],
+   "ok": 1,
+   "expl": "La fréquence est l’effectif divisé par la taille de l’échantillon : 5 ÷ 20 = 0,25. La réponse 4 est le rapport inverse (20 ÷ 5). La réponse 0,2 divise par 25 au lieu de 20. La réponse 0,15 n’est pas un quotient de 5 par 20.",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "num",
+   "enonce": "La fréquence d’un caractère est 0,3 dans un échantillon de 50 personnes. Combien de personnes ont ce caractère ?",
+   "valeur": 15,
+   "unites": [],
+   "expl": "L’effectif est la fréquence multipliée par la taille de l’échantillon : 0,3 × 50 = 15 personnes.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "qcm",
+   "enonce": "Parmi ces nombres, lequel peut être la probabilité d’un événement ?",
+   "choix": [
+    "1,2",
+    "−0,3",
+    "0,6",
+    "110 %"
+   ],
+   "ok": 2,
+   "expl": "Une probabilité est toujours comprise entre 0 et 1 (ou entre 0 % et 100 %). Seul 0,6 convient. 1,2 et 110 % sont supérieurs à 1, et −0,3 est négatif.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "num",
+   "enonce": "On sait que P(A) = 0,35. Quelle est la probabilité de l’événement contraire de A ?",
+   "valeur": 0.65,
+   "unites": [],
+   "expl": "La probabilité du contraire est 1 − P(A) : 1 − 0,35 = 0,65.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "num",
+   "enonce": "On tire une carte au hasard parmi 10 cartes numérotées de 1 à 10. Quelle est la probabilité d’obtenir un multiple de 5 ?",
+   "valeur": 0.2,
+   "unites": [],
+   "expl": "Les cartes sont toutes équiprobables. Les multiples de 5 sont 5 et 10 : 2 cas favorables sur 10 cas possibles. P = 2 ÷ 10 = 0,2.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "qcm",
+   "enonce": "Un jour, 40 % des 30 clients d’une boutique ont payé par carte. Le lendemain, 50 % des 30 clients ont payé par carte. Comment s’appelle cette variation ?",
+   "choix": [
+    "La fluctuation d’échantillonnage",
+    "Une erreur de calcul",
+    "Un événement contraire",
+    "Une probabilité certaine"
+   ],
+   "ok": 0,
+   "expl": "Deux échantillons de même taille donnent rarement la même fréquence : c’est la fluctuation d’échantillonnage. Ce n’est ni une erreur de calcul, ni un événement contraire, ni une probabilité égale à 1.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "num",
+   "enonce": "La probabilité de gagner à un jeu est 0,25. Environ combien de gagnants peut-on prévoir sur 400 joueurs ?",
+   "valeur": 100,
+   "unites": [],
+   "expl": "Nombre prévu ≈ probabilité × nombre de joueurs : 0,25 × 400 = 100 gagnants environ.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "qcm",
+   "enonce": "Quand la taille n des échantillons augmente, les fréquences observées :",
+   "choix": [
+    "fluctuent davantage",
+    "sont toujours identiques",
+    "ne changent jamais d’un échantillon à l’autre",
+    "fluctuent moins"
+   ],
+   "ok": 3,
+   "expl": "Plus les échantillons sont grands, plus les fréquences sont proches les unes des autres : elles fluctuent moins. Elles ne deviennent pas pour autant toutes identiques.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "num",
+   "enonce": "Sur 20 clients, 9 ont acheté un article en promotion. Quelle est leur fréquence, en pourcentage ?",
+   "valeur": 45,
+   "unites": [
+    "%",
+    "pour cent"
+   ],
+   "expl": "9 ÷ 20 = 0,45. En pourcentage : 0,45 × 100 = 45 %.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "qcm",
+   "enonce": "Une boîte contient 10 boules dont 3 rouges, toutes identiques au toucher. On tire une boule au hasard. Quelle est la probabilité de ne pas tirer une boule rouge ?",
+   "choix": [
+    "0,3",
+    "0,7",
+    "0,07",
+    "7"
+   ],
+   "ok": 1,
+   "expl": "Il y a 10 − 3 = 7 boules qui ne sont pas rouges. P = 7 ÷ 10 = 0,7. On peut aussi calculer 1 − 0,3 = 0,7. La réponse 0,3 est la probabilité de tirer une boule rouge.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "num",
+   "partie": "Partie B · Situation 1",
+   "contexte": {
+    "titre": "Le sondage de la boulangerie",
+    "texte": "La boulangerie « Le Fournil de Zoé » (entreprise inventée) interroge ses clients pour savoir s’ils achètent une viennoiserie. Lundi, sur 80 clients interrogés, 28 en achètent une. Mardi, sur 80 autres clients, 36 en achètent une."
+   },
+   "enonce": "Calcule la fréquence des clients qui achètent une viennoiserie lundi, en pourcentage.",
+   "valeur": 35,
+   "unites": [
+    "%",
+    "pour cent"
+   ],
+   "expl": "La fréquence est l’effectif divisé par la taille de l’échantillon : 28 ÷ 80 = 0,35. En pourcentage : 0,35 × 100 = 35 %.",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "qcm",
+   "enonce": "Mardi, la fréquence est différente de celle de lundi. Quelle phrase est juste ?",
+   "choix": [
+    "La boulangerie a forcément changé ses recettes",
+    "Le calcul de lundi est forcément faux",
+    "Les clients de mardi sont forcément différents de ceux de lundi",
+    "La fréquence de mardi est 45 % : cet écart vient de la fluctuation d’échantillonnage"
+   ],
+   "ok": 3,
+   "expl": "Mardi : 36 ÷ 80 = 0,45, soit 45 %. Deux échantillons de même taille donnent rarement la même fréquence : c’est la fluctuation d’échantillonnage. Cet écart ne prouve ni un changement de recette, ni une erreur de calcul.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "qcm",
+   "enonce": "La gérante veut une estimation plus fiable de la part de clients qui achètent une viennoiserie. Que doit-elle faire ?",
+   "choix": [
+    "Interroger un échantillon plus grand",
+    "Interroger un échantillon plus petit",
+    "Interroger seulement 5 clients",
+    "Ne garder que l’échantillon de lundi"
+   ],
+   "ok": 0,
+   "expl": "Plus l’échantillon est grand, moins la fréquence fluctue : elle est donc plus fiable. Un échantillon plus petit ou de 5 clients fluctue davantage. Ne garder que lundi ne rend pas l’estimation plus fiable.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "num",
+   "enonce": "Sur une longue période, la gérante estime que la probabilité qu’un client achète une viennoiserie est 0,3. Environ combien de clients sur 250 en achèteront une ?",
+   "valeur": 75,
+   "unites": [],
+   "expl": "Nombre prévu ≈ probabilité × nombre de clients : 0,3 × 250 = 75 clients environ. C’est une prévision, pas une certitude.",
+   "pts": 1
+  },
+  {
+   "id": "c1",
+   "type": "num",
+   "partie": "Partie B · Situation 2",
+   "contexte": {
+    "titre": "La tombola du magasin de sport",
+    "texte": "Le magasin « SportZen » (entreprise inventée) organise une tombola. Une urne contient 40 tickets identiques : 6 tickets donnent un bon d’achat de 20 € et 10 tickets donnent une réduction. Les 24 autres tickets sont perdants. Un client tire un ticket au hasard."
+   },
+   "enonce": "Calcule la probabilité de tirer un ticket qui donne un bon d’achat.",
+   "valeur": 0.15,
+   "unites": [],
+   "expl": "Les tickets sont équiprobables : 6 cas favorables sur 40 cas possibles. P = 6 ÷ 40 = 0,15.",
+   "pts": 1
+  },
+  {
+   "id": "c2",
+   "type": "qcm",
+   "enonce": "Quelle est la probabilité de tirer un ticket gagnant (bon d’achat ou réduction) ?",
+   "choix": [
+    "0,25",
+    "16",
+    "0,4",
+    "0,15"
+   ],
+   "ok": 2,
+   "expl": "Il y a 6 + 10 = 16 tickets gagnants sur 40 tickets. P = 16 ÷ 40 = 0,4. La réponse 0,25 ne compte que les réductions (10 ÷ 40). La réponse 0,15 ne compte que les bons d’achat. La réponse 16 est le nombre de cas favorables, pas une probabilité.",
+   "pts": 1
+  },
+  {
+   "id": "c3",
+   "type": "qcm",
+   "enonce": "Quelle est la probabilité de tirer un ticket perdant ?",
+   "choix": [
+    "60",
+    "1,4",
+    "0,24",
+    "0,6"
+   ],
+   "ok": 3,
+   "expl": "Il y a 24 tickets perdants sur 40 : 24 ÷ 40 = 0,6. On peut aussi utiliser l’événement contraire : 1 − 0,4 = 0,6. La réponse 60 oublie de diviser par 100 (60 % s’écrit 0,6). La réponse 1,4 additionne au lieu de soustraire. La réponse 0,24 divise par 100 au lieu de 40.",
+   "pts": 1
+  },
+  {
+   "id": "c4",
+   "type": "num",
+   "enonce": "800 clients tirent chacun un ticket (avec remise du ticket dans l’urne). Environ combien le magasin devra-t-il payer de bons d’achat au total, en euros ?",
+   "valeur": 2400,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Nombre prévu de bons d’achat : 0,15 × 800 = 120 bons environ. Coût : 120 × 20 = 2 400 €.",
+   "pts": 1
+  },
+  {
+   "id": "d1",
+   "type": "num",
+   "partie": "Partie B · Situation 3",
+   "contexte": {
+    "titre": "Les soins du salon de coiffure",
+    "texte": "Le salon « Coupe & Style » (entreprise inventée) note, pour 5 échantillons de 25 clients, le nombre de clients qui prennent un soin capillaire.",
+    "tableau": {
+     "entetes": [
+      "Échantillon",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "lignes": [
+      [
+       "Clients avec soin (sur 25)",
+       "6",
+       "9",
+       "5",
+       "8",
+       "7"
+      ]
+     ]
+    }
+   },
+   "enonce": "Calcule l’étendue des fréquences (en pourcentage) des 5 échantillons, en points.",
+   "valeur": 16,
+   "unites": [
+    "points",
+    "point",
+    "pts"
+   ],
+   "expl": "Fréquences : 6 ÷ 25 = 24 %, 9 ÷ 25 = 36 %, 5 ÷ 25 = 20 %, 8 ÷ 25 = 32 %, 7 ÷ 25 = 28 %. La plus grande est 36 % et la plus petite est 20 % : 36 − 20 = 16 points.",
+   "pts": 1
+  },
+  {
+   "id": "d2",
+   "type": "qcm",
+   "enonce": "Quelle est la fréquence de clients qui prennent un soin sur l’ensemble des 5 échantillons ?",
+   "choix": [
+    "28 %",
+    "35 %",
+    "36 %",
+    "7 %"
+   ],
+   "ok": 0,
+   "expl": "Au total : 6 + 9 + 5 + 8 + 7 = 35 clients avec soin. L’ensemble contient 5 × 25 = 125 clients. Fréquence : 35 ÷ 125 = 0,28, soit 28 %. La réponse 35 % confond l’effectif et le pourcentage. La réponse 36 % est la fréquence du plus grand échantillon. La réponse 7 % divise l’effectif moyen par 100.",
+   "pts": 1
+  }
+ ]
+}

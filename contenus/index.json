@@ -38,5 +38,37 @@
  {
   "fichier": "3pm-espace-transformations.json",
   "titre": "3PM · Chapitre 10 · Espace, transformations et programmes"
+ },
+ {
+  "fichier": "2de-prix-marges-tva.json",
+  "titre": "2de · Chapitre 1 · Prix, marges et TVA"
+ },
+ {
+  "fichier": "2de-statistique.json",
+  "titre": "2de · Chapitre 2 · Statistique à une variable"
+ },
+ {
+  "fichier": "2de-premier-degre.json",
+  "titre": "2de · Chapitre 3 · Problèmes du premier degré"
+ },
+ {
+  "fichier": "2de-reductions-factures.json",
+  "titre": "2de · Chapitre 4 · Réductions, factures et intérêts"
+ },
+ {
+  "fichier": "2de-fonctions-courbes.json",
+  "titre": "2de · Chapitre 5 · Fonctions"
+ },
+ {
+  "fichier": "2de-fluctuation-probabilites.json",
+  "titre": "2de · Chapitre 6 · Fluctuation et probabilités"
+ },
+ {
+  "fichier": "2de-geometrie.json",
+  "titre": "2de · Chapitre 7 · Géométrie"
+ },
+ {
+  "fichier": "2de-tableaux-double-entree.json",
+  "titre": "2de · Chapitre 8 · Tableaux à double entrée"
  }
 ]

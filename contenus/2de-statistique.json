@@ -1,0 +1,364 @@
+{
+ "version": 2,
+ "id": "2de-statistique",
+ "titre": "Chapitre 2 · Statistique à une variable",
+ "niveau": "2de",
+ "chapitre": "donnees",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "qcm",
+   "partie": "Partie A · Automatismes",
+   "enonce": "Sur 20 tickets de caisse, 5 contiennent un sac réutilisable. Quelle est la fréquence de ces tickets, en pourcentage ?",
+   "choix": [
+    "25 %",
+    "5 %",
+    "20 %",
+    "4 %"
+   ],
+   "ok": 0,
+   "expl": "La fréquence est l’effectif divisé par l’effectif total : 5 ÷ 20 = 0,25. En pourcentage : 0,25 × 100 = 25 %. 5 % reprend l’effectif sans diviser. 20 % reprend l’effectif total. 4 % divise dans le mauvais sens (20 ÷ 5 = 4).",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "num",
+   "enonce": "Calcule la moyenne de cette série de notes : 5 ; 7 ; 9 ; 11 ; 8.",
+   "valeur": 8,
+   "unites": [],
+   "expl": "On additionne : 5 + 7 + 9 + 11 + 8 = 40. On divise par le nombre de valeurs : 40 ÷ 5 = 8. La moyenne est 8.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "qcm",
+   "enonce": "Quelle est la médiane de la série 7 ; 2 ; 9 ; 4 ; 5 ?",
+   "choix": [
+    "5",
+    "9",
+    "4",
+    "5,4"
+   ],
+   "ok": 0,
+   "expl": "On range d’abord la série dans l’ordre croissant : 2 ; 4 ; 5 ; 7 ; 9. Il y a 5 valeurs : la médiane est la 3e valeur, soit 5. 9 est la valeur du milieu de la liste non rangée. 4 est la valeur qui précède la médiane. 5,4 est la moyenne (27 ÷ 5), pas la médiane.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "num",
+   "enonce": "Calcule l’étendue de la série 3 ; 8 ; 5 ; 12 ; 7.",
+   "valeur": 9,
+   "unites": [],
+   "expl": "L’étendue est la plus grande valeur moins la plus petite : 12 − 3 = 9.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "qcm",
+   "enonce": "Quelle est la médiane de la série rangée 2 ; 4 ; 6 ; 10 ; 12 ; 20 ?",
+   "choix": [
+    "6",
+    "10",
+    "9",
+    "8"
+   ],
+   "ok": 3,
+   "expl": "Il y a 6 valeurs, un nombre pair : la médiane est la moyenne de la 3e et de la 4e valeur. (6 + 10) ÷ 2 = 16 ÷ 2 = 8. 6 et 10 sont chacune une des deux valeurs du milieu, pas leur moyenne. 9 est la moyenne de toute la série (54 ÷ 6).",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "num",
+   "enonce": "Un relevé donne : 6 clients ont acheté 1 article, 9 clients en ont acheté 2, 5 clients en ont acheté 3 et 3 clients en ont acheté 4. Quel est l’effectif total ?",
+   "valeur": 23,
+   "unites": [
+    "client",
+    "clients"
+   ],
+   "expl": "L’effectif total est la somme des effectifs : 6 + 9 + 5 + 3 = 23 clients.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "qcm",
+   "enonce": "Quelle formule donne la fréquence d’une valeur ?",
+   "choix": [
+    "effectif × effectif total",
+    "effectif total ÷ effectif",
+    "effectif ÷ effectif total",
+    "effectif total − effectif"
+   ],
+   "ok": 2,
+   "expl": "La fréquence est la part de la valeur dans l’ensemble : effectif ÷ effectif total. Par exemple, 8 ÷ 20 = 0,4, soit 40 %. Multiplier, soustraire ou diviser dans l’autre sens ne donne pas une part comprise entre 0 et 1.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "num",
+   "enonce": "Pour une série, Q1 = 12 et Q3 = 20. Calcule l’écart interquartile.",
+   "valeur": 8,
+   "unites": [],
+   "expl": "L’écart interquartile est Q3 − Q1 = 20 − 12 = 8.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "qcm",
+   "enonce": "Une série rangée compte 22 valeurs. Quel est le rang de Q3 ?",
+   "choix": [
+    "16e valeur",
+    "17e valeur",
+    "11e valeur",
+    "6e valeur"
+   ],
+   "ok": 1,
+   "expl": "On calcule 3 × 22 ÷ 4 = 16,5. On arrondit au rang supérieur : Q3 est la 17e valeur. La 16e valeur vient d’un arrondi vers le bas. La 11e valeur correspond à la moitié de la série (la médiane). La 6e valeur est le rang de Q1 (22 ÷ 4 = 5,5 donc 6e valeur).",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "num",
+   "enonce": "Sur 50 clients interrogés, 12 ont acheté un article en promotion. Quelle est la fréquence de ces clients, en pourcentage ?",
+   "valeur": 24,
+   "unites": [
+    "%"
+   ],
+   "expl": "On divise l’effectif par l’effectif total : 12 ÷ 50 = 0,24. En pourcentage : 0,24 × 100 = 24 %.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "num",
+   "partie": "Partie B · Situations",
+   "contexte": {
+    "titre": "Les tickets de Sport Horizon",
+    "texte": "Le magasin de sport Sport Horizon a relevé le nombre d’articles de ses tickets de caisse un samedi.",
+    "tableau": {
+     "entetes": [
+      "Articles par ticket",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "lignes": [
+      [
+       "Nombre de tickets",
+       "12",
+       "18",
+       "10",
+       "6",
+       "4"
+      ]
+     ]
+    },
+    "source": "Relevé inventé pour l’exercice."
+   },
+   "enonce": "Quel est l’effectif total, c’est-à-dire le nombre de tickets relevés ?",
+   "valeur": 50,
+   "unites": [
+    "ticket",
+    "tickets"
+   ],
+   "expl": "On additionne les effectifs : 12 + 18 + 10 + 6 + 4 = 50. Il y a 50 tickets.",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "qcm",
+   "enonce": "Quelle est la fréquence des tickets de 2 articles ?",
+   "choix": [
+    "18 %",
+    "2,8 %",
+    "0,36 %",
+    "36 %"
+   ],
+   "ok": 3,
+   "expl": "On divise l’effectif des tickets de 2 articles par l’effectif total : 18 ÷ 50 = 0,36. En pourcentage : 0,36 × 100 = 36 %. 18 % reprend l’effectif comme si le total valait 100. 0,36 % oublie de multiplier correctement par 100. 2,8 % divise dans le mauvais sens (50 ÷ 18 ≈ 2,8).",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "num",
+   "enonce": "Calcule la fréquence des tickets de 3 articles ou plus, en pourcentage.",
+   "valeur": 40,
+   "unites": [
+    "%"
+   ],
+   "expl": "On additionne les effectifs de 3, 4 et 5 articles : 10 + 6 + 4 = 20 tickets. Puis 20 ÷ 50 = 0,4. En pourcentage : 0,4 × 100 = 40 %.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "qcm",
+   "enonce": "Quel est le nombre moyen d’articles par ticket ?",
+   "choix": [
+    "3",
+    "24,4",
+    "2,44",
+    "122"
+   ],
+   "ok": 2,
+   "expl": "On multiplie chaque nombre d’articles par son effectif, puis on additionne : 1 × 12 + 2 × 18 + 3 × 10 + 4 × 6 + 5 × 4 = 12 + 36 + 30 + 24 + 20 = 122. On divise par l’effectif total : 122 ÷ 50 = 2,44 articles par ticket. 3 est la moyenne de 1, 2, 3, 4 et 5 sans tenir compte des effectifs. 122 est la somme, pas la moyenne. 24,4 est une erreur de virgule.",
+   "pts": 1
+  },
+  {
+   "id": "b5",
+   "type": "qcm",
+   "contexte": {
+    "titre": "L’attente à la réception",
+    "texte": "À l’hôtel Les Mouettes, la réception a noté le temps d’attente, en minutes, de 11 clients lors de leur arrivée.",
+    "tableau": {
+     "entetes": [
+      "Client",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+     ],
+     "lignes": [
+      [
+       "Attente (min)",
+       "9",
+       "4",
+       "12",
+       "6",
+       "3",
+       "8",
+       "15",
+       "5",
+       "7",
+       "10",
+       "6"
+      ]
+     ]
+    },
+    "source": "Relevé inventé pour l’exercice."
+   },
+   "enonce": "Quelle est la médiane de ces temps d’attente ?",
+   "choix": [
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "ok": 1,
+   "expl": "On range les 11 valeurs : 3 ; 4 ; 5 ; 6 ; 6 ; 7 ; 8 ; 9 ; 10 ; 12 ; 15. Avec 11 valeurs, la médiane est la 6e valeur : 7 min. 8 est la 6e valeur de la liste non rangée. 6 est la 5e valeur rangée. 9 est le milieu entre le minimum et le maximum ((3 + 15) ÷ 2), ce qui n’est pas la médiane.",
+   "pts": 1
+  },
+  {
+   "id": "b6",
+   "type": "num",
+   "enonce": "Calcule le premier quartile Q1 de cette série.",
+   "valeur": 5,
+   "unites": [
+    "min",
+    "minute",
+    "minutes"
+   ],
+   "expl": "On range la série puis on calcule le rang : 11 ÷ 4 = 2,75. On arrondit au rang supérieur : Q1 est la 3e valeur rangée, soit 5 min.",
+   "pts": 1
+  },
+  {
+   "id": "b7",
+   "type": "qcm",
+   "enonce": "Quel est le troisième quartile Q3 de cette série ?",
+   "choix": [
+    "9",
+    "12",
+    "8",
+    "10"
+   ],
+   "ok": 3,
+   "expl": "On range la série puis on calcule le rang : 3 × 11 ÷ 4 = 8,25. On arrondit au rang supérieur : Q3 est la 9e valeur rangée, soit 10 min. 9 vient d’un arrondi vers le bas (8e valeur). 12 est la 10e valeur. 8 est la 7e valeur.",
+   "pts": 1
+  },
+  {
+   "id": "b8",
+   "type": "num",
+   "enonce": "Calcule l’écart interquartile de cette série.",
+   "valeur": 5,
+   "unites": [
+    "min",
+    "minute",
+    "minutes"
+   ],
+   "expl": "L’écart interquartile est Q3 − Q1 = 10 − 5 = 5 min.",
+   "pts": 1
+  },
+  {
+   "id": "b9",
+   "type": "qcm",
+   "contexte": {
+    "titre": "Deux caisses, deux rythmes",
+    "texte": "La jardinerie Verte Saison compare le temps d’attente, en minutes, à ses deux caisses. Voici les résumés de chaque série.",
+    "tableau": {
+     "entetes": [
+      "Caisse",
+      "Minimum",
+      "Q1",
+      "Médiane",
+      "Q3",
+      "Maximum"
+     ],
+     "lignes": [
+      [
+       "Caisse 1",
+       "2",
+       "4",
+       "6",
+       "9",
+       "14"
+      ],
+      [
+       "Caisse 2",
+       "3",
+       "5",
+       "6",
+       "7",
+       "9"
+      ]
+     ]
+    },
+    "source": "Relevés inventés pour l’exercice."
+   },
+   "enonce": "Les deux caisses ont la même médiane. Laquelle a les temps d’attente les plus réguliers, et pourquoi ?",
+   "choix": [
+    "La caisse 1, car son étendue est plus grande",
+    "La caisse 2, car son minimum est plus grand",
+    "Aucune des deux, car elles ont la même médiane",
+    "La caisse 2, car son écart interquartile est plus petit"
+   ],
+   "ok": 3,
+   "expl": "Pour comparer la régularité, on regarde la dispersion. Caisse 1 : Q3 − Q1 = 9 − 4 = 5. Caisse 2 : Q3 − Q1 = 7 − 5 = 2. L’écart interquartile de la caisse 2 est plus petit : ses temps sont plus resserrés autour de la médiane, donc plus réguliers. Une même médiane ne dit rien de la dispersion. Un minimum plus grand ne mesure pas la régularité. Une étendue plus grande rend la caisse 1 moins régulière, pas plus régulière.",
+   "pts": 1
+  },
+  {
+   "id": "b10",
+   "type": "num",
+   "enonce": "Calcule l’écart interquartile de la caisse 2.",
+   "valeur": 2,
+   "unites": [
+    "min",
+    "minute",
+    "minutes"
+   ],
+   "expl": "L’écart interquartile est Q3 − Q1 = 7 − 5 = 2 min.",
+   "pts": 1
+  }
+ ]
+}

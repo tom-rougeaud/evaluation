@@ -1,0 +1,330 @@
+{
+ "version": 2,
+ "id": "2de-premier-degre",
+ "titre": "Chapitre 3 · Problèmes du premier degré",
+ "niveau": "2de",
+ "chapitre": "algebre",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "num",
+   "partie": "Partie A · Automatismes",
+   "enonce": "Résous l’équation x − 8 = 15.",
+   "valeur": 23,
+   "unites": [],
+   "expl": "On ajoute 8 des deux côtés : x = 15 + 8 = 23. Vérification : 23 − 8 = 15.",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "num",
+   "enonce": "Résous l’équation 5x + 3 = 28.",
+   "valeur": 5,
+   "unites": [],
+   "expl": "On retire 3 des deux côtés : 5x = 28 − 3 = 25. On divise par 5 : x = 25 ÷ 5 = 5, donc x = 5. Vérification : 5 × 5 + 3 = 28.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "qcm",
+   "enonce": "On veut résoudre 3x − 7 = 11. Quelle égalité obtient-on en ajoutant 7 des deux côtés ?",
+   "choix": [
+    "3x = 4",
+    "3x = 18",
+    "3x − 14 = 11",
+    "x = 18"
+   ],
+   "ok": 1,
+   "expl": "On ajoute 7 des deux côtés : 3x = 11 + 7 = 18. On divise ensuite par 3 : x = 6. 3x = 4 retire 7 au lieu de l’ajouter. 3x − 14 = 11 ajoute 7 d’un seul côté, avec le mauvais signe. x = 18 oublie de diviser par 3.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "qcm",
+   "enonce": "Parmi ces nombres, lequel appartient à l’intervalle [ 10 ; 20 [ ?",
+   "choix": [
+    "20",
+    "21",
+    "10",
+    "9"
+   ],
+   "ok": 2,
+   "expl": "Dans [ 10 ; 20 [, la borne 10 est comprise (crochet tourné vers l’intérieur) et la borne 20 est exclue (crochet tourné vers l’extérieur). Donc 10 appartient à l’intervalle. 20 est exclu. 9 et 21 sont en dehors des bornes.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "num",
+   "enonce": "Combien y a-t-il de nombres entiers dans l’intervalle [ 6 ; 14 ] ?",
+   "valeur": 9,
+   "unites": [],
+   "expl": "Les deux bornes sont comprises : les entiers vont de 6 à 14. On compte 14 − 6 + 1 = 9 entiers : 6, 7, 8, 9, 10, 11, 12, 13, 14.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "qcm",
+   "enonce": "Quel intervalle contient tous les nombres x tels que x ≤ 8 ?",
+   "choix": [
+    "] −∞ ; 8 ]",
+    "] −∞ ; 8 [",
+    "[ 8 ; +∞ [",
+    "] 8 ; +∞ ["
+   ],
+   "ok": 0,
+   "expl": "x ≤ 8 signifie tous les nombres plus petits que 8, et 8 lui-même : l’intervalle est ] −∞ ; 8 ]. Le crochet de 8 est tourné vers l’intérieur car 8 est compris. Le crochet de −∞ est toujours tourné vers l’extérieur. ] −∞ ; 8 [ exclut 8. Les deux autres intervalles contiennent les nombres plus grands que 8.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "num",
+   "enonce": "Résous l’équation 4x − 6 = 30.",
+   "valeur": 9,
+   "unites": [],
+   "expl": "On ajoute 6 des deux côtés : 4x = 30 + 6 = 36. On divise par 4 : x = 36 ÷ 4 = 9, donc x = 9. Vérification : 4 × 9 − 6 = 30.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "qcm",
+   "enonce": "Résous l’inéquation $-2x \\geq 6$.",
+   "choix": [
+    "$x \\geq -3$",
+    "$x \\geq 3$",
+    "$x \\leq 3$",
+    "$x \\leq -3$"
+   ],
+   "ok": 3,
+   "expl": "On divise par $-2$. Comme $-2$ est négatif, le sens de l’inégalité s’inverse : $x \\leq 6 \\div (-2) = -3$. Contrôle : pour $x = -4$, on a $-2 \\times (-4) = 8 \\geq 6$ : c’est vrai. Pour $x = 0$, on a $0 \\geq 6$ : c’est faux. Si on garde le sens, on obtient $x \\geq -3$ : c’est une erreur. Les propositions $x \\geq 3$ et $x \\leq 3$ oublient aussi le signe moins.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "num",
+   "enonce": "Quel est le plus grand nombre entier x tel que 4x ≤ 30 ?",
+   "valeur": 7,
+   "unites": [],
+   "expl": "On divise par 4 : x ≤ 30 ÷ 4 = 7,5. Le nombre doit être entier : on prend le plus grand entier inférieur ou égal à 7,5, c’est 7. Contrôle : 4 × 7 = 28 ≤ 30 et 4 × 8 = 32, qui dépasse 30.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "qcm",
+   "enonce": "On résout 5x = 3x + 14. Quelle égalité obtient-on en retirant 3x des deux côtés ?",
+   "choix": [
+    "8x = 14",
+    "2x = 14",
+    "x = 14",
+    "2x + 14 = 0"
+   ],
+   "ok": 1,
+   "expl": "On retire 3x des deux côtés : 5x − 3x = 14, soit 2x = 14. On divise par 2 : x = 7. 8x = 14 additionne 5x et 3x au lieu de les soustraire. x = 14 oublie que 5x − 3x vaut 2x. 2x + 14 = 0 déplace le 14 de l’autre côté sans changer son signe.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "qcm",
+   "partie": "Partie B · Situations",
+   "contexte": {
+    "titre": "Les envois de Rapid’Colis",
+    "texte": "L’entreprise Rapid’Colis (inventée) expédie des colis pour des commerçants. Chaque commerçant paie des frais de dossier une seule fois, puis un prix par colis envoyé.",
+    "tableau": {
+     "entetes": [
+      "Élément",
+      "Tarif"
+     ],
+     "lignes": [
+      [
+       "Prix par colis",
+       "7 €"
+      ],
+      [
+       "Frais de dossier (une seule fois)",
+       "15 €"
+      ]
+     ]
+    }
+   },
+   "enonce": "Un commerçant a payé 92 € en tout. Soit x le nombre de colis envoyés. Quelle équation traduit cette phrase ?",
+   "choix": [
+    "7x = 107",
+    "7x + 15 = 92",
+    "22x = 92",
+    "15x + 7 = 92"
+   ],
+   "ok": 1,
+   "expl": "Le prix total est le prix de x colis, soit 7 × x = 7x, plus les 15 € de frais de dossier : 7x + 15 = 92. 7x = 107 ajoute les 15 € au lieu de les retirer du total payé. 22x = 92 additionne le prix par colis et les frais, comme si les 15 € étaient payés à chaque colis. 15x + 7 = 92 échange les deux nombres.",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "num",
+   "enonce": "Un commerçant a payé 92 € en tout. Combien de colis a-t-il envoyés ?",
+   "valeur": 11,
+   "unites": [
+    "colis"
+   ],
+   "expl": "Soit x le nombre de colis : 7x + 15 = 92. On retire 15 des deux côtés : 7x = 92 − 15 = 77. On divise par 7 : x = 77 ÷ 7 = 11, donc x = 11. Vérification : 7 × 11 + 15 = 77 + 15 = 92.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "num",
+   "enonce": "Un autre commerçant envoie 18 colis. Combien paie-t-il en tout, en euros ?",
+   "valeur": 141,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Les 18 colis coûtent 7 × 18 = 126 €. On ajoute les frais de dossier : 126 + 15 = 141 €.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "qcm",
+   "contexte": {
+    "titre": "Les formules de la salle Tonic’Form",
+    "texte": "La salle de sport Tonic’Form (inventée) propose deux formules. Avec la formule A, on paie chaque séance. Avec la formule B, on paie un abonnement une seule fois, puis un prix réduit par séance.",
+    "tableau": {
+     "entetes": [
+      "Formule",
+      "Prix par séance",
+      "Abonnement"
+     ],
+     "lignes": [
+      [
+       "A",
+       "12 €",
+       "0 €"
+      ],
+      [
+       "B",
+       "8 €",
+       "36 €"
+      ]
+     ]
+    }
+   },
+   "enonce": "Soit x le nombre de séances. Quelle équation traduit « les deux formules coûtent le même prix » ?",
+   "choix": [
+    "12x = 8x + 36",
+    "12x + 8x = 36",
+    "12x = 8x − 36",
+    "12x + 36 = 8x"
+   ],
+   "ok": 0,
+   "expl": "La formule A coûte 12x et la formule B coûte 8x + 36. Les prix sont égaux : 12x = 8x + 36. Dans 12x + 8x = 36, on additionne les deux prix par séance au lieu de les égaliser. 12x = 8x − 36 et 12x + 36 = 8x retirent l’abonnement du mauvais côté ou avec le mauvais signe (aucune ne donne un nombre de séances positif).",
+   "pts": 1
+  },
+  {
+   "id": "b5",
+   "type": "num",
+   "enonce": "Pour combien de séances les deux formules coûtent-elles exactement le même prix ?",
+   "valeur": 9,
+   "unites": [
+    "séances",
+    "séance"
+   ],
+   "expl": "On écrit l’égalité des deux prix : 12x = 8x + 36. On retire 8x des deux côtés : 12x − 8x = 36, soit 4x = 36. On divise par 4 : x = 36 ÷ 4 = 9, donc x = 9. Vérification : A coûte 12 × 9 = 108 € et B coûte 8 × 9 + 36 = 72 + 36 = 108 €.",
+   "pts": 1
+  },
+  {
+   "id": "b6",
+   "type": "num",
+   "enonce": "Calcule le prix de la formule B pour 12 séances, en euros.",
+   "valeur": 132,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Les 12 séances coûtent 8 × 12 = 96 €. On ajoute l’abonnement : 96 + 36 = 132 €.",
+   "pts": 1
+  },
+  {
+   "id": "b7",
+   "type": "qcm",
+   "enonce": "Une adhérente prévoit de venir 15 fois. Quelle formule est la moins chère pour elle ?",
+   "choix": [
+    "La formule A",
+    "La formule B",
+    "Les deux formules au même prix",
+    "On ne peut pas savoir"
+   ],
+   "ok": 1,
+   "expl": "Pour 15 séances, la formule A coûte 12 × 15 = 180 €. La formule B coûte 8 × 15 + 36 = 120 + 36 = 156 €. 156 € est plus petit que 180 € : la formule B est la moins chère. On peut savoir, car il suffit de calculer les deux prix.",
+   "pts": 1
+  },
+  {
+   "id": "b8",
+   "type": "qcm",
+   "contexte": {
+    "titre": "Le budget de Déco’Verte",
+    "texte": "Le magasin Déco’Verte (inventé) dispose de 500 € pour commander des petites plantes pour sa vitrine. Chaque plante coûte 6 €. La livraison coûte 35 € en tout, une seule fois.",
+    "tableau": {
+     "entetes": [
+      "Élément",
+      "Montant"
+     ],
+     "lignes": [
+      [
+       "Budget",
+       "500 €"
+      ],
+      [
+       "Prix d’une plante",
+       "6 €"
+      ],
+      [
+       "Livraison (une seule fois)",
+       "35 €"
+      ]
+     ]
+    }
+   },
+   "enonce": "Soit x le nombre de plantes commandées. Quelle inéquation traduit « la dépense ne dépasse pas le budget » ?",
+   "choix": [
+    "6x + 35 ≥ 500",
+    "6x + 35 = 500",
+    "6x ≤ 500 + 35",
+    "6x + 35 ≤ 500"
+   ],
+   "ok": 3,
+   "expl": "La dépense est 6x + 35 (le prix des x plantes plus la livraison). Elle ne doit pas dépasser 500 € : 6x + 35 ≤ 500. Le signe « plus grand ou égal » dit l’inverse (la dépense dépasse le budget). Le signe « égal » ne permet qu’une seule valeur. Dans 6x ≤ 500 + 35, on ajoute la livraison au budget au lieu de la retirer.",
+   "pts": 1
+  },
+  {
+   "id": "b9",
+   "type": "num",
+   "enonce": "Quel est le plus grand nombre entier de plantes que le magasin peut commander sans dépasser le budget ?",
+   "valeur": 77,
+   "unites": [
+    "plantes",
+    "plante"
+   ],
+   "expl": "On résout 6x + 35 ≤ 500 : 6x ≤ 500 − 35 = 465, puis x ≤ 465 ÷ 6 = 77,5. Le nombre de plantes est entier : on arrondit vers le bas, le maximum est 77. Contrôle : 6 × 77 + 35 = 462 + 35 = 497 €, qui ne dépasse pas 500 €, mais 6 × 78 + 35 = 503 €, qui dépasse 500 €.",
+   "pts": 1
+  },
+  {
+   "id": "b10",
+   "type": "qcm",
+   "enonce": "Le responsable voudrait commander 80 plantes. Que peut-on dire de cette commande ?",
+   "choix": [
+    "Possible : la dépense est de 480 €, il reste 20 €",
+    "Possible : la dépense est de 515 €, soit 15 € de moins que le budget",
+    "Impossible : la dépense est de 515 €, soit 15 € de trop",
+    "Impossible : la dépense est de 485 €, soit 15 € de trop"
+   ],
+   "ok": 2,
+   "expl": "Pour 80 plantes, la dépense est 6 × 80 + 35 = 480 + 35 = 515 €. 515 est plus grand que 500 : la commande est impossible, il manque 515 − 500 = 15 €. La dépense de 480 € oublie la livraison. Écrire « possible » avec 515 € est faux, car 515 est plus grand que 500. La dépense de 485 € est mal calculée.",
+   "pts": 1
+  }
+ ]
+}

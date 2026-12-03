@@ -1,0 +1,358 @@
+{
+ "version": 2,
+ "id": "2de-prix-marges-tva",
+ "titre": "Chapitre 1 · Prix, marges et TVA",
+ "niveau": "2de",
+ "chapitre": "nombre",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "num",
+   "partie": "Partie A · Automatismes",
+   "enonce": "Calcule 30 % de 60 €.",
+   "valeur": 18,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "30 % de 60 €, c’est trois fois 10 % de 60 €. 10 % de 60 € = 60 ÷ 10 = 6 €, donc 3 × 6 = 18 €. On peut aussi calculer 60 × 0,30 = 18 €.",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "qcm",
+   "enonce": "Une hausse de 8 % correspond à un coefficient multiplicateur de :",
+   "choix": [
+    "0,08",
+    "1,8",
+    "1,08",
+    "0,92"
+   ],
+   "ok": 2,
+   "expl": "On garde 100 % du prix et on ajoute 8 % : 100 % + 8 % = 108 %, soit 1,08. 0,08 est seulement la part ajoutée. 1,8 correspond à une hausse de 80 %. 0,92 correspond à une baisse de 8 %.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "num",
+   "enonce": "Un article coûte 200 € HT. La TVA est de 10 %. Calcule son prix TTC.",
+   "valeur": 220,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Le coefficient est 1 + 0,10 = 1,10. Prix TTC : 200 × 1,10 = 220 €. Contrôle : la TVA vaut 200 ÷ 10 = 20 €, et 200 + 20 = 220 €.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "qcm",
+   "enonce": "Une baisse de 12 % correspond à un coefficient multiplicateur de :",
+   "choix": [
+    "0,12",
+    "0,88",
+    "1,12",
+    "88"
+   ],
+   "ok": 1,
+   "expl": "On garde 100 % − 12 % = 88 % du prix, soit 0,88. 0,12 est la part retirée. 1,12 correspond à une hausse de 12 %. 88 est un pourcentage : il faut le diviser par 100 pour obtenir un coefficient.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "qcm",
+   "enonce": "Dans un magasin, 8 clients sur 20 paient en espèces. Quel pourcentage cela représente-t-il ?",
+   "choix": [
+    "40 %",
+    "8 %",
+    "2,5 %",
+    "60 %"
+   ],
+   "ok": 0,
+   "expl": "On divise la partie par le total : 8 ÷ 20 = 0,4, soit 40 %. Autre méthode : 8 sur 20 revient à 4 sur 10, donc 40 %. 8 % confond le nombre de clients avec le pourcentage. 2,5 % vient de 20 ÷ 8, une division à l’envers. 60 % est la part des clients qui paient autrement (12 sur 20).",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "qcm",
+   "enonce": "La marge commerciale est égale à :",
+   "choix": [
+    "Le prix de vente TTC moins le coût d’achat HT",
+    "Le prix de vente HT divisé par le coût d’achat HT",
+    "Le coût d’achat HT moins le prix de vente HT",
+    "Le prix de vente HT moins le coût d’achat HT"
+   ],
+   "ok": 3,
+   "expl": "La marge est ce que le magasin gagne : prix de vente HT moins coût d’achat HT. Exemple : 80 − 50 = 30 €. On compare des prix HT, sans la TVA. Le prix TTC contient la TVA, qui n’est pas un gain pour le magasin. Une division donne un taux, pas une marge. Dans la dernière inversion, le résultat serait négatif.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "num",
+   "enonce": "Un prix passe de 40 € à 46 €. Donne le taux d’évolution, en pourcentage.",
+   "valeur": 15,
+   "unites": [
+    "%"
+   ],
+   "expl": "Variation : 46 − 40 = 6 €. On divise par la valeur de départ : 6 ÷ 40 = 0,15, soit 15 %. Le prix a augmenté de 15 %.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "qcm",
+   "enonce": "Un prix baisse de 10 %, puis baisse de nouveau de 10 %. Au total, il a baissé de :",
+   "choix": [
+    "20 %",
+    "21 %",
+    "19 %",
+    "1 %"
+   ],
+   "ok": 2,
+   "expl": "Chaque baisse de 10 % multiplie par 0,9. Deux baisses : 0,9 × 0,9 = 0,81. On garde 81 % du prix, donc la baisse totale est 100 % − 81 % = 19 %. Les taux ne s’additionnent pas : 20 % est faux. 21 % est la hausse obtenue avec deux hausses de 10 % (1,1 × 1,1 = 1,21). 1 % vient de la multiplication des taux, 10 % × 10 %.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "num",
+   "enonce": "Un article coûte 120 € TTC. La TVA est de 20 %. Calcule son prix HT.",
+   "valeur": 100,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Pour retrouver le prix HT, on divise par le coefficient 1,20 : 120 ÷ 1,20 = 100 €. Contrôle : 100 × 1,20 = 120 €. Retirer 20 % de 120 € donnerait 96 € : c’est faux.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "num",
+   "enonce": "Un commerçant achète un article 40 € HT et le vend 50 € HT. Calcule son taux de marge.",
+   "valeur": 25,
+   "unites": [
+    "%"
+   ],
+   "expl": "Marge : 50 − 40 = 10 €. Le taux de marge se calcule avec le coût d’achat : 10 ÷ 40 = 0,25, soit 25 %.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "num",
+   "partie": "Partie B · Situation 1",
+   "contexte": {
+    "titre": "Les soldes chez Sportivo",
+    "texte": "Le magasin de sport Sportivo (entreprise inventée) fait des soldes : une réduction de 30 % sur tous les articles. Voici trois articles avec leur prix avant les soldes.",
+    "tableau": {
+     "entetes": [
+      "Article",
+      "Prix avant les soldes"
+     ],
+     "lignes": [
+      [
+       "Veste de pluie",
+       "90,00 €"
+      ],
+      [
+       "Sac de sport",
+       "45,00 €"
+      ],
+      [
+       "Baskets de running",
+       "120,00 €"
+      ]
+     ]
+    },
+    "source": "Magasin et prix inventés."
+   },
+   "enonce": "Calcule le prix des baskets de running pendant les soldes.",
+   "valeur": 84,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Une baisse de 30 % donne un coefficient de 1 − 0,30 = 0,7. Prix soldé : 120 × 0,7 = 84 €. Contrôle : la réduction est de 120 × 0,30 = 36 €, et 120 − 36 = 84 €.",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "num",
+   "enonce": "Pendant les soldes, Inès a payé un sweat 42 €. Quel était le prix de ce sweat avant les soldes ?",
+   "valeur": 60,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Le prix soldé est le prix de départ multiplié par 0,7. Pour revenir en arrière, on divise : 42 ÷ 0,7 = 60 €. Contrôle : 60 × 0,7 = 42 €. Ajouter 30 % à 42 € donnerait 54,60 € : c’est faux.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "qcm",
+   "enonce": "À la fin des soldes, le directeur dit : « Je remonte tous les prix de 30 %, on retrouvera ainsi exactement les prix d’avant les soldes. » Que peut-on répondre ?",
+   "choix": [
+    "Il a raison : une baisse de 30 % puis une hausse de 30 % s’annulent.",
+    "Il a raison, car 0,7 × 1,3 = 1.",
+    "Il a tort : les prix seront plus élevés qu’avant les soldes.",
+    "Il a tort : 0,7 × 1,3 = 0,91, les prix resteront 9 % en dessous des prix d’avant les soldes."
+   ],
+   "ok": 3,
+   "expl": "Après une baisse de 30 %, on multiplie par 0,7. Une hausse de 30 % multiplie ensuite par 1,3. Coefficient global : 0,7 × 1,3 = 0,91. Comme 0,91 est plus petit que 1, les prix restent plus bas : 1 − 0,91 = 0,09, soit 9 % de moins qu’avant les soldes. Les taux ne s’annulent pas, car la hausse de 30 % s’applique à un prix déjà plus petit. Les deux réponses « il a raison » sont fausses, et les prix ne peuvent pas être plus élevés puisque 0,91 est plus petit que 1.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "num",
+   "enonce": "Une casquette passe de 25 € à 21 €. De combien de pour cent son prix a-t-il baissé ?",
+   "valeur": 16,
+   "unites": [
+    "%"
+   ],
+   "expl": "Variation : 25 − 21 = 4 €. On divise par le prix de départ : 4 ÷ 25 = 0,16, soit 16 %. Le prix a baissé de 16 %. On ne divise pas par 21 : le prix de départ est 25 €.",
+   "pts": 1
+  },
+  {
+   "id": "b5",
+   "type": "qcm",
+   "partie": "Partie B · Situation 2",
+   "contexte": {
+    "titre": "Le café-librairie Les Pages",
+    "texte": "Le café-librairie Les Pages (entreprise inventée) vend des livres, des desserts consommés sur place et des objets de décoration. Chaque produit a son taux de TVA.",
+    "tableau": {
+     "entetes": [
+      "Produit",
+      "Prix HT",
+      "Taux de TVA"
+     ],
+     "lignes": [
+      [
+       "Roman",
+       "14,00 €",
+       "5,5 %"
+      ],
+      [
+       "Café gourmand (sur place)",
+       "6,00 €",
+       "10 %"
+      ],
+      [
+       "Mug",
+       "8,00 €",
+       "20 %"
+      ]
+     ]
+    },
+    "source": "Entreprise et prix inventés ; taux de TVA en vigueur : 5,5 % (livres), 10 % (restauration sur place), 20 % (autres produits)."
+   },
+   "enonce": "Quel est le prix TTC du roman ?",
+   "choix": [
+    "14,77 €",
+    "21,70 €",
+    "19,50 €",
+    "13,23 €"
+   ],
+   "ok": 0,
+   "expl": "La TVA de 5,5 % donne le coefficient 1 + 0,055 = 1,055. Prix TTC : 14 × 1,055 = 14,77 €. 21,70 € vient de 14 × 1,55 : on a oublié le 0 de 0,055. 19,50 € vient de 14 + 5,5 : on a ajouté 5,5 € au lieu de 5,5 %. 13,23 € vient de 14 × 0,945 : on a retiré la TVA au lieu de l’ajouter.",
+   "pts": 1
+  },
+  {
+   "id": "b6",
+   "type": "num",
+   "enonce": "Une cliente achète 3 mugs. Calcule le montant total de la TVA qu’elle paie.",
+   "valeur": 4.8,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Les 3 mugs coûtent 3 × 8 = 24 € HT. La TVA est de 20 % du prix HT : 24 × 0,20 = 4,80 €. Contrôle : le prix TTC est 24 × 1,2 = 28,80 €, et 28,80 − 24 = 4,80 €.",
+   "pts": 1
+  },
+  {
+   "id": "b7",
+   "type": "qcm",
+   "enonce": "Un client paie un brunch servi sur place 16,50 € TTC (TVA 10 %). Quel est le prix HT du brunch ?",
+   "choix": [
+    "14,85 €",
+    "15,00 €",
+    "18,15 €",
+    "6,50 €"
+   ],
+   "ok": 1,
+   "expl": "Pour retrouver le prix HT, on divise par 1,10 : 16,50 ÷ 1,10 = 15 €, soit 15,00 €. Contrôle : 15 × 1,10 = 16,50 €. 14,85 € vient de 16,50 × 0,9 : on a retiré 10 % du prix TTC, erreur classique. 18,15 € vient de 16,50 × 1,1 : on a ajouté la TVA à un prix qui la contient déjà. 6,50 € vient de 16,50 − 10 : on a retiré 10 € au lieu de 10 %.",
+   "pts": 1
+  },
+  {
+   "id": "b8",
+   "type": "num",
+   "partie": "Partie B · Situation 3",
+   "contexte": {
+    "titre": "Le manteau de la boutique Cap Ouest",
+    "texte": "Léa gère la boutique de vêtements Cap Ouest (entreprise inventée). Elle achète un manteau à son fournisseur et le revend à ses clients. La TVA est de 20 %.",
+    "tableau": {
+     "entetes": [
+      "Manteau",
+      "Prix"
+     ],
+     "lignes": [
+      [
+       "Coût d’achat",
+       "80,00 € HT"
+      ],
+      [
+       "Prix de vente affiché",
+       "150,00 € TTC"
+      ]
+     ]
+    },
+    "source": "Boutique et prix inventés."
+   },
+   "enonce": "Calcule le prix de vente HT du manteau.",
+   "valeur": 125,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Pour passer du TTC au HT, on divise par 1,20 : 150 ÷ 1,20 = 125 €. Contrôle : 125 × 1,20 = 150 €.",
+   "pts": 1
+  },
+  {
+   "id": "b9",
+   "type": "qcm",
+   "enonce": "Quelle est la marge de Léa sur ce manteau ?",
+   "choix": [
+    "70 €",
+    "54 €",
+    "45 €",
+    "58,33 €"
+   ],
+   "ok": 2,
+   "expl": "La marge compare deux prix HT. Prix de vente HT : 150 ÷ 1,20 = 125 €. Marge : 125 − 80 = 45 €. 70 € vient de 150 − 80 : on a utilisé un prix TTC. 54 € vient de 150 − 80 × 1,2 = 150 − 96 : on compare deux prix TTC, ce n’est pas la marge. 58,33 € vient de (150 − 80) ÷ 1,2 ≈ 58,33 € : on a soustrait avant de diviser par 1,2.",
+   "pts": 1
+  },
+  {
+   "id": "b10",
+   "type": "qcm",
+   "enonce": "Quel est le taux de marque de Léa sur ce manteau ?",
+   "choix": [
+    "56,25 %",
+    "30 %",
+    "64 %",
+    "36 %"
+   ],
+   "ok": 3,
+   "expl": "Le taux de marque se calcule avec la marge et le prix de vente HT : 45 ÷ 125 = 0,36, soit 36 %. 56,25 % est le taux de marge (45 ÷ 80 = 0,5625) : il utilise le coût d’achat au lieu du prix de vente HT. 30 % vient de 45 ÷ 150 : on a divisé par le prix TTC. 64 % est la part du coût d’achat dans le prix de vente (80 ÷ 125 = 0,64), pas la marge.",
+   "pts": 1
+  }
+ ]
+}

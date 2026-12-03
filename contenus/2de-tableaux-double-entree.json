@@ -1,0 +1,371 @@
+{
+ "version": 2,
+ "id": "2de-tableaux-double-entree",
+ "titre": "Chapitre 8 · Tableaux à double entrée",
+ "niveau": "2de",
+ "chapitre": "pop",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "num",
+   "partie": "Partie A · Automatismes",
+   "enonce": "Un magasin de sport note les modes de paiement du matin : 24 clients paient par carte et 15 paient en espèces. Combien de clients sont venus le matin ?",
+   "valeur": 39,
+   "unites": [
+    "clients",
+    "client"
+   ],
+   "expl": "Le total d’une ligne est la somme de ses cases : 24 + 15 = 39. Il y a 39 clients le matin.",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "qcm",
+   "enonce": "Dans un tableau à double entrée, où lit-on l’effectif de la case « samedi et carte » ?",
+   "choix": [
+    "Dans le total de la ligne « samedi »",
+    "Dans le total général",
+    "Au croisement de la ligne « samedi » et de la colonne « carte »",
+    "Dans le total de la colonne « carte »"
+   ],
+   "ok": 2,
+   "expl": "L’effectif d’une case se lit au croisement de la ligne et de la colonne. Le total d’une ligne ou d’une colonne regroupe plusieurs cases, et le total général regroupe tout le tableau.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "num",
+   "enonce": "Dans un tableau, le total de la ligne « filles » est 45. La case « filles et carte » vaut 28. Que vaut la case « filles et espèces » ?",
+   "valeur": 17,
+   "unites": [
+    "clients",
+    "client"
+   ],
+   "expl": "Case manquante = total de la ligne − case connue : 45 − 28 = 17. La case « filles et espèces » vaut 17.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "qcm",
+   "enonce": "Sur 30 clients du matin, 12 paient par carte. Quelle est la fréquence des clients du matin qui paient par carte ?",
+   "choix": [
+    "40 %",
+    "12 %",
+    "2,5 %",
+    "60 %"
+   ],
+   "ok": 0,
+   "expl": "On divise l’effectif par le total du groupe : 12 ÷ 30 = 0,4, soit 40 %. 12 % recopie l’effectif. 2,5 % vient de l’inversion 30 ÷ 12. 60 % est la part des clients du matin qui ne paient pas par carte (18 ÷ 30).",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "num",
+   "enonce": "Parmi 20 clients du soir, 5 paient par chèque. Quel pourcentage des clients du soir paient par chèque ?",
+   "valeur": 25,
+   "unites": [
+    "%",
+    "pour cent"
+   ],
+   "expl": "On divise par le total du groupe : 5 ÷ 20 = 0,25, soit 25 %.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "qcm",
+   "enonce": "Sur 20 clients, 8 sont venus en voiture. On choisit un client au hasard. Quelle est la probabilité qu’il soit venu en voiture ?",
+   "choix": [
+    "0,8",
+    "0,6",
+    "2,5",
+    "0,4"
+   ],
+   "ok": 3,
+   "expl": "P = cas favorables ÷ cas possibles = 8 ÷ 20 = 0,4. 0,8 recopie l’effectif divisé par 10. 0,6 est la probabilité de l’événement contraire (12 ÷ 20). 2,5 inverse la division, et une probabilité n’est jamais supérieure à 1.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "num",
+   "enonce": "La probabilité qu’un client paie par carte est 0,3. Quelle est la probabilité qu’il ne paie pas par carte ?",
+   "valeur": 0.7,
+   "tol": 1e-09,
+   "unites": [],
+   "expl": "On utilise l’événement contraire : 1 − 0,3 = 0,7.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "qcm",
+   "enonce": "Dans le magasin A, 70 % des clients achètent un article en promotion. Dans le magasin B, ils sont 45 %. Quel est l’écart entre les deux pourcentages ?",
+   "choix": [
+    "115 points",
+    "25 points",
+    "1,6 point",
+    "15 points"
+   ],
+   "ok": 1,
+   "expl": "L’écart entre deux pourcentages est une différence, donnée en points : 70 − 45 = 25 points. 115 points additionne les pourcentages. 1,6 vient de la division 70 ÷ 45. 15 est une erreur de soustraction.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "qcm",
+   "enonce": "Une boutique a eu 100 clients en deux jours, dont 40 le samedi. Le samedi, 10 clients ont acheté un parfum. Pour calculer le pourcentage de clients du samedi qui ont acheté un parfum, par quel nombre divise-t-on 10 ?",
+   "choix": [
+    "100, le total général",
+    "10, l’effectif de la case",
+    "40, le total du samedi",
+    "60, le total des autres jours"
+   ],
+   "ok": 2,
+   "expl": "Le mot « parmi » (ici, parmi les clients du samedi) limite le calcul à un groupe : on divise par le total du groupe, soit 40. On obtient 10 ÷ 40 = 0,25, soit 25 %. Diviser par 100 donnerait la fréquence sur tous les clients, soit 10 %.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "num",
+   "enonce": "Les totaux des deux colonnes d’un tableau sont 38 et 52. Quel est le total général ?",
+   "valeur": 90,
+   "unites": [
+    "clients",
+    "client"
+   ],
+   "expl": "Le total général est la somme des totaux des colonnes : 38 + 52 = 90.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "num",
+   "partie": "Partie B · Situations",
+   "contexte": {
+    "titre": "La cabine d’essayage",
+    "texte": "La boutique de vêtements Mode Avenue a observé 120 clients : essaient-ils un vêtement en cabine ? Certaines cases du tableau sont à retrouver.",
+    "tableau": {
+     "entetes": [
+      "",
+      "Essaie en cabine",
+      "N’essaie pas",
+      "Total"
+     ],
+     "lignes": [
+      [
+       "Femmes",
+       "56",
+       "…",
+       "80"
+      ],
+      [
+       "Hommes",
+       "…",
+       "18",
+       "…"
+      ],
+      [
+       "Total",
+       "…",
+       "…",
+       "120"
+      ]
+     ]
+    }
+   },
+   "enonce": "Combien d’hommes essaient un vêtement en cabine ?",
+   "valeur": 22,
+   "unites": [
+    "clients",
+    "client"
+   ],
+   "expl": "Total des hommes : 120 − 80 = 40. Hommes qui essaient : 40 − 18 = 22. Contrôle : 22 + 18 = 40.",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "qcm",
+   "enonce": "Au total, combien de clients n’essaient pas de vêtement en cabine ?",
+   "choix": [
+    "42",
+    "24",
+    "78",
+    "18"
+   ],
+   "ok": 0,
+   "expl": "Femmes qui n’essaient pas : 80 − 56 = 24. Total de la colonne « N’essaie pas » : 24 + 18 = 42. 24 et 18 ne comptent qu’une ligne. 78 est le total de la colonne « Essaie en cabine ». Contrôle : 78 + 42 = 120.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "num",
+   "enonce": "Parmi les femmes, quel pourcentage essaie un vêtement en cabine ?",
+   "valeur": 70,
+   "unites": [
+    "%",
+    "pour cent"
+   ],
+   "expl": "Parmi les femmes, on divise par le total des femmes : 56 ÷ 80 = 0,7, soit 70 %.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "qcm",
+   "enonce": "On choisit un client au hasard parmi les 120. Quelle est la probabilité qu’il n’essaie pas de vêtement en cabine ?",
+   "choix": [
+    "0,65",
+    "0,35",
+    "0,525",
+    "0,15"
+   ],
+   "ok": 1,
+   "expl": "Cas favorables : 42 clients n’essaient pas. Cas possibles : 120 clients. P = 42 ÷ 120 = 0,35. 0,65 est la probabilité de l’événement contraire (78 ÷ 120). 0,525 divise par 80 au lieu de 120. 0,15 ne compte que les hommes qui n’essaient pas (18 ÷ 120).",
+   "pts": 1
+  },
+  {
+   "id": "b5",
+   "type": "num",
+   "contexte": {
+    "titre": "Les réservations de l’hôtel",
+    "texte": "L’hôtel Les Tilleuls a relevé le motif et le canal de 200 réservations.",
+    "tableau": {
+     "entetes": [
+      "",
+      "En ligne",
+      "Téléphone",
+      "À l’accueil",
+      "Total"
+     ],
+     "lignes": [
+      [
+       "Loisirs",
+       "72",
+       "18",
+       "30",
+       "120"
+      ],
+      [
+       "Affaires",
+       "24",
+       "30",
+       "26",
+       "80"
+      ],
+      [
+       "Total",
+       "96",
+       "48",
+       "56",
+       "200"
+      ]
+     ]
+    }
+   },
+   "enonce": "Parmi les réservations de loisirs, quel pourcentage est fait en ligne ?",
+   "valeur": 60,
+   "unites": [
+    "%",
+    "pour cent"
+   ],
+   "expl": "Parmi les réservations de loisirs, on divise par leur total, 120 : 72 ÷ 120 = 0,6, soit 60 %.",
+   "pts": 1
+  },
+  {
+   "id": "b6",
+   "type": "qcm",
+   "enonce": "Parmi les réservations faites en ligne, quel pourcentage est une réservation de loisirs ?",
+   "choix": [
+    "60 %",
+    "36 %",
+    "25 %",
+    "75 %"
+   ],
+   "ok": 3,
+   "expl": "Le groupe est la colonne « En ligne », dont le total est 96. On divise : 72 ÷ 96 = 0,75, soit 75 %. 60 % est la part des réservations en ligne parmi les loisirs (72 ÷ 120). 36 % divise par le total général (72 ÷ 200). 25 % est la part des réservations d’affaires (24 ÷ 96).",
+   "pts": 1
+  },
+  {
+   "id": "b7",
+   "type": "qcm",
+   "enonce": "Quelle phrase est vraie ?",
+   "choix": [
+    "Parmi les réservations d’affaires, 15 % se font par téléphone.",
+    "Parmi les réservations d’affaires, 30 % se font par téléphone.",
+    "Parmi les réservations d’affaires, 37,5 % se font par téléphone.",
+    "Parmi les réservations d’affaires, 62,5 % se font par téléphone."
+   ],
+   "ok": 2,
+   "expl": "Parmi les réservations d’affaires, on divise par le total de la ligne, 80 : 30 ÷ 80 = 0,375, soit 37,5 %. 15 % divise par le total général (30 ÷ 200). 30 % recopie l’effectif. 62,5 % divise par le total de la colonne « Téléphone » (30 ÷ 48).",
+   "pts": 1
+  },
+  {
+   "id": "b8",
+   "type": "num",
+   "contexte": {
+    "titre": "Le sondage de satisfaction",
+    "texte": "Le magasin Électro Plus a interrogé 200 clients sur leur satisfaction après un achat. On choisit un client au hasard parmi les 200.",
+    "tableau": {
+     "entetes": [
+      "",
+      "Satisfait(e)",
+      "Non satisfait(e)",
+      "Total"
+     ],
+     "lignes": [
+      [
+       "Moins de 30 ans",
+       "52",
+       "28",
+       "80"
+      ],
+      [
+       "30 ans et plus",
+       "96",
+       "24",
+       "120"
+      ],
+      [
+       "Total",
+       "148",
+       "52",
+       "200"
+      ]
+     ]
+    }
+   },
+   "enonce": "Quelle est la probabilité que le client choisi soit satisfait ? Écris le résultat sous forme décimale.",
+   "valeur": 0.74,
+   "tol": 1e-09,
+   "unites": [],
+   "expl": "Cas favorables : 148 clients satisfaits (52 + 96). Cas possibles : 200 clients. P = 148 ÷ 200 = 0,74.",
+   "pts": 1
+  },
+  {
+   "id": "b9",
+   "type": "qcm",
+   "enonce": "Quelle est la probabilité que le client choisi ait moins de 30 ans et ne soit pas satisfait ?",
+   "choix": [
+    "0,14",
+    "0,35",
+    "0,26",
+    "0,28"
+   ],
+   "ok": 0,
+   "expl": "Cas favorables : la case « moins de 30 ans et non satisfait », soit 28 clients. Cas possibles : 200. P = 28 ÷ 200 = 0,14. 0,35 divise par 80, le total des moins de 30 ans. 0,26 est la probabilité d’être non satisfait (52 ÷ 200). 0,28 recopie l’effectif divisé par 100.",
+   "pts": 1
+  },
+  {
+   "id": "b10",
+   "type": "num",
+   "enonce": "On sait que le client choisi a 30 ans ou plus. Quelle est la probabilité qu’il soit satisfait ? Écris le résultat sous forme décimale.",
+   "valeur": 0.8,
+   "tol": 1e-09,
+   "unites": [],
+   "expl": "Le client est dans le groupe des 30 ans et plus : il y a 120 cas possibles. Cas favorables : 96 satisfaits. P = 96 ÷ 120 = 0,8.",
+   "pts": 1
+  }
+ ]
+}
