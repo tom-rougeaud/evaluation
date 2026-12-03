@@ -409,9 +409,10 @@
     });
     /* Lien vers le chapitre dans le manuel (3e ou 2de, selon l’identifiant de l’évaluation) : seulement ici, une fois la copie rendue (jamais pendant l’évaluation) */
     const nCh = (String(r.titre || "").match(/Chapitre (\d+)/) || [])[1];
-    const est2de = String(idEval || "").indexOf("2de-") === 0;
-    const urlManuel = est2de ? "https://tom-rougeaud.github.io/mcv/2de/#/c" : "https://tom-rougeaud.github.io/3eme/#/c";
-    const lienManuel = nCh ? el("p", { class: "ligne no-print" }, el("a", { class: "btn clair", href: urlManuel + nCh, target: "_blank", rel: "noopener" }, "📘 Revoir ce chapitre dans le manuel de " + (est2de ? "2de" : "3e"))) : null;
+    const est2de = String(idEval || "").indexOf("2de-") === 0, estCap = String(idEval || "").indexOf("cap-") === 0;
+    /* Le manuel de CAP est une seule page sans adresse par chapitre : le lien ouvre l’accueil du manuel */
+    const urlManuel = estCap ? "https://tom-rougeaud.github.io/cap/" : est2de ? "https://tom-rougeaud.github.io/mcv/2de/#/c" : "https://tom-rougeaud.github.io/3eme/#/c";
+    const lienManuel = nCh ? el("p", { class: "ligne no-print" }, el("a", { class: "btn clair", href: urlManuel + (estCap ? "" : nCh), target: "_blank", rel: "noopener" }, "📘 Revoir ce chapitre dans le manuel de " + (estCap ? "CAP" : est2de ? "2de" : "3e"))) : null;
     remplir(app, titrePage(r.titre, "Ta correction"), entete, lienManuel, cartes,
       el("p", { class: "ligne no-print" }, el("button", { class: "btn clair", type: "button", onclick: () => window.print() }, "Imprimer / enregistrer en PDF"),
         el("button", { class: "btn marque", type: "button", onclick: () => { vue = null; ecranListe(); } }, "Retour à mes évaluations"),

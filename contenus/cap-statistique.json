@@ -1,0 +1,333 @@
+{
+ "version": 2,
+ "id": "cap-statistique",
+ "titre": "Chapitre 1 · Statistique à une variable",
+ "niveau": "cap",
+ "chapitre": "donnees",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "num",
+   "partie": "Partie A · Automatismes",
+   "enonce": "Dans un tableau, les effectifs sont 4 ; 7 ; 5 et 4. Calcule l’effectif total.",
+   "valeur": 20,
+   "unites": [],
+   "expl": "L’effectif total est la somme de tous les effectifs : 4 + 7 + 5 + 4 = 20.",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "qcm",
+   "enonce": "Une valeur a un effectif de 6. L’effectif total est 24. Quelle est la fréquence de cette valeur ?",
+   "choix": [
+    "4",
+    "1/4",
+    "6/18",
+    "3/4"
+   ],
+   "ok": 1,
+   "expl": "Fréquence = effectif ÷ effectif total = 6/24 = 1/4. La réponse 4 vient de 24 ÷ 6 : on a divisé à l’envers. 6/18 oublie que l’effectif total est 24. 3/4 est la fréquence des 18 autres éléments.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "num",
+   "enonce": "Dans une classe de 20 élèves, 6 élèves portent des lunettes. Quel pourcentage cela représente-t-il ?",
+   "valeur": 30,
+   "unites": [
+    "%"
+   ],
+   "expl": "On calcule la fréquence : 6 ÷ 20 = 0,3. On multiplie par 100 : 0,3 × 100 = 30. Cela fait 30 % des élèves.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "qcm",
+   "enonce": "Dans un diagramme circulaire, une valeur a un effectif de 5 sur un effectif total de 20. Quel est l’angle de son secteur ?",
+   "choix": [
+    "5°",
+    "25°",
+    "72°",
+    "90°"
+   ],
+   "ok": 3,
+   "expl": "L’angle est proportionnel à l’effectif : 5/20 × 360 = 90°. 5° et 25° ne sont pas calculés sur 360°. 72° vient de 360 ÷ 5 : on a oublié l’effectif total.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "num",
+   "enonce": "Calcule la moyenne des nombres 5 ; 9 ; 10 et 12.",
+   "valeur": 9,
+   "unites": [],
+   "expl": "On additionne les valeurs : 5 + 9 + 10 + 12 = 36. On divise par le nombre de valeurs, 4 : 36 ÷ 4 = 9. La moyenne est 9.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "qcm",
+   "enonce": "Dans un diagramme en bâtons, que représente la hauteur d’un bâton ?",
+   "choix": [
+    "L’effectif de la valeur",
+    "La moyenne de la série",
+    "L’angle d’un secteur",
+    "Le nombre de valeurs différentes"
+   ],
+   "ok": 0,
+   "expl": "La hauteur d’un bâton est l’effectif de la valeur (ou de la classe). La moyenne se calcule, elle ne se lit pas sur un bâton. L’angle appartient au diagramme circulaire. Le nombre de valeurs différentes est le nombre de bâtons.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "num",
+   "enonce": "Une série a trois valeurs avec les fréquences 0,2 ; 0,5 et une troisième. Calcule la troisième fréquence, en nombre décimal.",
+   "valeur": 0.3,
+   "unites": [],
+   "expl": "La somme de toutes les fréquences vaut 1. On calcule : 1 − 0,2 − 0,5 = 0,3. La troisième fréquence est 0,3.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "qcm",
+   "enonce": "Parmi ces nombres, lequel ne peut pas être une fréquence ?",
+   "choix": [
+    "1,2",
+    "3/5",
+    "25 %",
+    "0,4"
+   ],
+   "ok": 0,
+   "expl": "Une fréquence est comprise entre 0 et 1 (entre 0 % et 100 %). 1,2 est plus grand que 1 : c’est impossible. 3/5 = 0,6, 25 % = 0,25 et 0,4 sont entre 0 et 1.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "num",
+   "enonce": "Sur un contrôle, 3 élèves ont eu la note 10 et 1 élève a eu la note 14. Calcule la moyenne de ces 4 notes.",
+   "valeur": 11,
+   "unites": [],
+   "expl": "On multiplie chaque note par son effectif : 10 × 3 + 14 × 1 = 30 + 14 = 44. L’effectif total est 3 + 1 = 4. On divise : 44 ÷ 4 = 11.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "qcm",
+   "enonce": "On veut ranger les durées de 0 à 29 minutes en trois classes. Quel regroupement est correct ?",
+   "choix": [
+    "[0 ; 10] ; [10 ; 20] ; [20 ; 29]",
+    "[0 ; 9] ; [10 ; 19] ; [20 ; 29]",
+    "[0 ; 9] ; [11 ; 19] ; [20 ; 29]",
+    "[0 ; 15] ; [10 ; 19] ; [20 ; 29]"
+   ],
+   "ok": 1,
+   "expl": "Chaque valeur doit être dans une seule classe. [0 ; 9] ; [10 ; 19] ; [20 ; 29] convient. Dans la première proposition, 10 et 20 sont dans deux classes. Dans la troisième, 10 n’est dans aucune classe. Dans la dernière, 10 à 15 sont dans deux classes.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "num",
+   "partie": "Partie B · Situations professionnelles",
+   "contexte": {
+    "titre": "La boutique de sport",
+    "texte": "La boutique « Sport Express » note la pointure des baskets vendues samedi.",
+    "tableau": {
+     "entetes": [
+      "Pointure",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42"
+     ],
+     "lignes": [
+      [
+       "Paires vendues",
+       "3",
+       "5",
+       "8",
+       "6",
+       "2"
+      ]
+     ]
+    }
+   },
+   "enonce": "Calcule le nombre total de paires vendues samedi.",
+   "valeur": 24,
+   "unites": [
+    "paires",
+    "paire"
+   ],
+   "expl": "On additionne les effectifs : 3 + 5 + 8 + 6 + 2 = 24 paires.",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "qcm",
+   "enonce": "Quelle est la pointure la plus vendue ?",
+   "choix": [
+    "38",
+    "8",
+    "40",
+    "42"
+   ],
+   "ok": 2,
+   "expl": "La pointure la plus vendue est celle qui a le plus grand effectif : 8 paires pour la pointure 40. Attention : 8 est l’effectif, pas la pointure.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "num",
+   "enonce": "Quelle est la fréquence de la pointure 40, en pourcentage, arrondie à l’unité ?",
+   "valeur": 33,
+   "tol": 0.5,
+   "unites": [
+    "%"
+   ],
+   "expl": "Fréquence = 8 ÷ 24 ≈ 0,333. On multiplie par 100 : 0,333 × 100 = 33,3. À l’unité près, cela fait 33 %.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "qcm",
+   "enonce": "On fait un diagramme circulaire. Quel est l’angle du secteur de la pointure 41 ?",
+   "choix": [
+    "60°",
+    "6°",
+    "25°",
+    "90°"
+   ],
+   "ok": 3,
+   "expl": "L’angle est proportionnel à l’effectif : 6/24 × 360 = 90°. 60° vient de 360 ÷ 6. 6° est l’effectif. 25° est la fréquence en pourcentage, pas un angle.",
+   "pts": 1
+  },
+  {
+   "id": "b5",
+   "type": "num",
+   "partie": "Partie B · Situations professionnelles",
+   "contexte": {
+    "titre": "Le restaurant",
+    "texte": "Le restaurant « Chez Léna » compte les repas servis chaque soir de la semaine, du lundi au vendredi.",
+    "tableau": {
+     "entetes": [
+      "Soir",
+      "Lun.",
+      "Mar.",
+      "Mer.",
+      "Jeu.",
+      "Ven."
+     ],
+     "lignes": [
+      [
+       "Repas servis",
+       "42",
+       "38",
+       "55",
+       "47",
+       "48"
+      ]
+     ]
+    }
+   },
+   "enonce": "Calcule le nombre moyen de repas servis par soir.",
+   "valeur": 46,
+   "unites": [
+    "repas"
+   ],
+   "expl": "On additionne : 42 + 38 + 55 + 47 + 48 = 230. On divise par 5 soirs : 230 ÷ 5 = 46 repas par soir.",
+   "pts": 1
+  },
+  {
+   "id": "b6",
+   "type": "num",
+   "enonce": "Léna veut une moyenne de 50 repas par soir sur 6 soirs (du lundi au samedi). Combien de repas doit-elle servir le samedi ?",
+   "valeur": 70,
+   "unites": [
+    "repas"
+   ],
+   "expl": "Pour 6 soirs à 50 repas en moyenne, il faut un total de 50 × 6 = 300 repas. Du lundi au vendredi, elle en a servi 230. Il reste 300 − 230 = 70 repas à servir le samedi.",
+   "pts": 1
+  },
+  {
+   "id": "b7",
+   "type": "qcm",
+   "enonce": "Un employé affirme : « La moyenne de ces 5 soirs est 60 repas. » Pourquoi est-ce impossible ?",
+   "choix": [
+    "Parce que 60 n’est pas dans le tableau",
+    "Parce que 60 est un nombre pair",
+    "Parce que 60 est plus grand que la plus grande valeur, 55",
+    "Parce que 60 est plus petit que la somme"
+   ],
+   "ok": 2,
+   "expl": "Une moyenne est toujours comprise entre la plus petite et la plus grande valeur, ici entre 38 et 55. Comme 60 est plus grand que 55, c’est impossible. Une moyenne n’est pas obligée d’être dans le tableau : la vraie moyenne, 46, n’y est pas.",
+   "pts": 1
+  },
+  {
+   "id": "b8",
+   "type": "qcm",
+   "partie": "Partie B · Situations professionnelles",
+   "contexte": {
+    "titre": "La salle de jeux vidéo",
+    "texte": "Une salle de jeux vidéo note la durée de 40 parties, en minutes, rangées par classes.",
+    "tableau": {
+     "entetes": [
+      "Durée (min)",
+      "[0 ; 9]",
+      "[10 ; 19]",
+      "[20 ; 29]"
+     ],
+     "lignes": [
+      [
+       "Parties",
+       "12",
+       "20",
+       "8"
+      ]
+     ]
+    }
+   },
+   "enonce": "Quelle est la fréquence de la classe [10 ; 19] ?",
+   "choix": [
+    "20",
+    "1/4",
+    "2",
+    "1/2"
+   ],
+   "ok": 3,
+   "expl": "Fréquence = effectif ÷ effectif total = 20/40 = 1/2, soit 50 % des parties. 20 est l’effectif, pas la fréquence. 2 vient de 40 ÷ 20 : division à l’envers. 1/4 est la fréquence de 10 parties.",
+   "pts": 1
+  },
+  {
+   "id": "b9",
+   "type": "num",
+   "enonce": "Quel est l’angle du secteur de la classe [20 ; 29] dans un diagramme circulaire ?",
+   "valeur": 72,
+   "unites": [
+    "°",
+    "degré",
+    "degrés"
+   ],
+   "expl": "L’angle est proportionnel à l’effectif : 8/40 × 360 = 72°.",
+   "pts": 1
+  },
+  {
+   "id": "b10",
+   "type": "qcm",
+   "enonce": "Dans un diagramme circulaire de ces parties, quel secteur est le plus grand ?",
+   "choix": [
+    "La classe [0 ; 9]",
+    "La classe [20 ; 29]",
+    "La classe [10 ; 19]",
+    "Les trois secteurs sont égaux"
+   ],
+   "ok": 2,
+   "expl": "Le plus grand secteur correspond au plus grand effectif : 20 parties dans la classe [10 ; 19], contre 12 et 8. Les effectifs sont différents : les secteurs ne sont pas égaux.",
+   "pts": 1
+  }
+ ]
+}

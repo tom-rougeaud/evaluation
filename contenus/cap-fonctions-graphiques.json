@@ -1,0 +1,354 @@
+{
+ "version": 2,
+ "id": "cap-fonctions-graphiques",
+ "titre": "Chapitre 6 · Fonctions et graphiques",
+ "niveau": "cap",
+ "chapitre": "fonction",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "qcm",
+   "partie": "Partie A · Automatismes",
+   "enonce": "On sait que $f(4) = 9$. Quelle phrase est vraie ?",
+   "choix": [
+    "4 est l’image de 9",
+    "9 est l’image de 4",
+    "9 est un antécédent de 4",
+    "$f(9) = 4$"
+   ],
+   "ok": 1,
+   "expl": "$f(4) = 9$ veut dire : on part de 4 et on arrive à 9. Donc 9 est l’image de 4, et 4 est un antécédent de 9. Les autres phrases inversent l’image et l’antécédent.",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "num",
+   "enonce": "Dans un tableau de valeurs, la ligne des x est 2 ; 4 ; 6 ; 8 et la ligne des $f(x)$ est 5 ; 9 ; 13 ; 17. Quelle est l’image de 6 ?",
+   "valeur": 13,
+   "unites": [],
+   "expl": "L’image de 6 se lit sous 6, dans la ligne des $f(x)$. Sous 6, on trouve 13. Donc l’image de 6 est 13.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "qcm",
+   "enonce": "Un point a pour abscisse 2 et pour ordonnée 7. Quelles sont ses coordonnées ?",
+   "choix": [
+    "(7 ; 2)",
+    "(9 ; 0)",
+    "(0 ; 9)",
+    "(2 ; 7)"
+   ],
+   "ok": 3,
+   "expl": "On écrit toujours l’abscisse en premier, puis l’ordonnée : (2 ; 7). (7 ; 2) inverse les deux nombres. (9 ; 0) et (0 ; 9) additionnent 2 et 7 : ce n’est pas ce qu’on demande.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "num",
+   "enonce": "Le point M a pour coordonnées (3 ; 9). Quelle est son ordonnée ?",
+   "valeur": 9,
+   "unites": [],
+   "expl": "Dans (3 ; 9), l’abscisse est le premier nombre, 3, et l’ordonnée est le deuxième nombre, 9. L’ordonnée de M est 9.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "qcm",
+   "enonce": "Une courbe monte quand on la lit de gauche à droite. La fonction est :",
+   "choix": [
+    "croissante",
+    "décroissante",
+    "constante",
+    "toujours nulle"
+   ],
+   "ok": 0,
+   "expl": "Une fonction est croissante quand sa courbe monte, en lisant de gauche à droite. Elle est décroissante quand sa courbe descend. Constante veut dire que la courbe ne monte pas et ne descend pas.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "num",
+   "enonce": "On donne $h = 5 × t - t × t$. Calcule $h$ pour $t = 2$.",
+   "valeur": 6,
+   "unites": [],
+   "expl": "On remplace t par 2 : 5 × 2 = 10 et 2 × 2 = 4. Puis 10 − 4 = 6. Donc h = 6.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "qcm",
+   "enonce": "Le maximum d’une fonction est :",
+   "choix": [
+    "la plus petite valeur de la fonction",
+    "le plus grand nombre de l’axe horizontal",
+    "la plus grande valeur de la fonction",
+    "le nombre de points de la courbe"
+   ],
+   "ok": 2,
+   "expl": "Le maximum est la plus grande valeur de la fonction : c’est le point le plus haut de la courbe. La plus petite valeur s’appelle le minimum.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "num",
+   "enonce": "Un cycliste passe à 100 m après 8,5 s, puis à 200 m après 15,5 s. Combien de secondes met-il pour aller de 100 m à 200 m ?",
+   "valeur": 7,
+   "unites": [
+    "s",
+    "seconde",
+    "secondes"
+   ],
+   "expl": "On soustrait les deux temps : 15,5 − 8,5 = 7. Il met 7 secondes.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "qcm",
+   "enonce": "Quelle phrase est vraie ?",
+   "choix": [
+    "Un nombre a toujours un seul antécédent",
+    "Un nombre a une seule image, mais peut avoir plusieurs antécédents",
+    "Un nombre a toujours plusieurs images",
+    "L’image et l’antécédent d’un nombre sont toujours égaux"
+   ],
+   "ok": 1,
+   "expl": "Une fonction donne une seule image à chaque nombre. Mais un même résultat peut venir de plusieurs nombres de départ : il peut donc avoir plusieurs antécédents, ou aucun.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "num",
+   "enonce": "Dans une boutique, on compte les clients : à 9 h il y en a 5, à 11 h il y en a 12, à 13 h il y en a 18 et à 15 h il y en a 25. À quelle heure y a-t-il 18 clients ?",
+   "valeur": 13,
+   "unites": [
+    "h",
+    "heure",
+    "heures"
+   ],
+   "expl": "On cherche l’antécédent de 18 : l’heure où on lit 18 clients. C’est 13 h.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "qcm",
+   "partie": "Partie B · Situations professionnelles",
+   "contexte": {
+    "titre": "La soupe qui refroidit",
+    "texte": "Au restaurant Chez Marta (entreprise inventée), une cuisinière suit la température d’une soupe qui refroidit. Elle note la température T, en degrés Celsius, selon le temps t, en minutes.",
+    "tableau": {
+     "entetes": [
+      "t (min)",
+      "0",
+      "10",
+      "20",
+      "30",
+      "40"
+     ],
+     "lignes": [
+      [
+       "T (°C)",
+       "90",
+       "70",
+       "56",
+       "46",
+       "40"
+      ]
+     ]
+    }
+   },
+   "enonce": "Quelle est la température de la soupe après 20 minutes ?",
+   "choix": [
+    "20 °C",
+    "70 °C",
+    "56 °C",
+    "46 °C"
+   ],
+   "ok": 2,
+   "expl": "On cherche l’image de 20 : on lit sous t = 20 dans la ligne des températures. On trouve 56 °C. 70 °C est la température après 10 minutes, 46 °C après 30 minutes, et 20 est le temps, pas la température.",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "num",
+   "enonce": "Après combien de minutes la soupe est-elle à 46 °C ?",
+   "valeur": 30,
+   "unites": [
+    "min",
+    "minute",
+    "minutes"
+   ],
+   "expl": "On cherche l’antécédent de 46 : on lit le temps au-dessus de 46. C’est 30 minutes.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "qcm",
+   "enonce": "Quand le temps augmente, la température de la soupe :",
+   "choix": [
+    "diminue : la fonction est décroissante",
+    "augmente : la fonction est croissante",
+    "augmente puis diminue",
+    "reste la même"
+   ],
+   "ok": 0,
+   "expl": "Dans le tableau, la température passe de 90 à 70, puis à 56, 46 et 40 : elle baisse tout le temps. La fonction est décroissante. Sa courbe descend, de gauche à droite.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "num",
+   "partie": "Partie B · Situations professionnelles",
+   "contexte": {
+    "titre": "Les 100 mètres du club",
+    "texte": "Au club d’athlétisme Les Foulées Rapides (club inventé), un jeune court un 100 m. L’entraîneur note le temps de passage t, en secondes, selon la distance d, en mètres.",
+    "tableau": {
+     "entetes": [
+      "d (m)",
+      "25",
+      "50",
+      "75",
+      "100"
+     ],
+     "lignes": [
+      [
+       "t (s)",
+       "3,9",
+       "6,8",
+       "9,6",
+       "12,5"
+      ]
+     ]
+    }
+   },
+   "enonce": "Combien de secondes le jeune met-il pour aller de 50 m à 100 m ?",
+   "valeur": 5.7,
+   "tol": 1e-09,
+   "unites": [
+    "s",
+    "seconde",
+    "secondes"
+   ],
+   "expl": "On lit le temps à 100 m : 12,5 s. On lit le temps à 50 m : 6,8 s. On soustrait : 12,5 − 6,8 = 5,7. Il met 5,7 secondes.",
+   "pts": 1
+  },
+  {
+   "id": "b5",
+   "type": "num",
+   "enonce": "Calcule la vitesse moyenne du jeune sur les 100 m, en m/s : divise la distance par le temps total.",
+   "valeur": 8,
+   "unites": [
+    "m/s"
+   ],
+   "expl": "La distance est 100 m et le temps total est 12,5 s. Vitesse = distance ÷ temps : 100 ÷ 12,5 = 8. La vitesse moyenne est 8 m/s.",
+   "pts": 1
+  },
+  {
+   "id": "b6",
+   "type": "qcm",
+   "partie": "Partie B · Situations professionnelles",
+   "contexte": {
+    "titre": "Le ballon du jeu vidéo",
+    "texte": "Dans un jeu de basket (jeu inventé), un ballon est lancé en l’air. Le tableau donne sa hauteur h, en mètres, selon le temps t, en secondes.",
+    "tableau": {
+     "entetes": [
+      "t (s)",
+      "0",
+      "0,5",
+      "1",
+      "1,5",
+      "2",
+      "2,5",
+      "3"
+     ],
+     "lignes": [
+      [
+       "h (m)",
+       "0",
+       "2,5",
+       "4",
+       "4,5",
+       "4",
+       "2,5",
+       "0"
+      ]
+     ]
+    }
+   },
+   "enonce": "Entre quels instants la hauteur du ballon est-elle croissante ?",
+   "choix": [
+    "de 1,5 s à 3 s",
+    "de 0 s à 3 s",
+    "de 0 s à 4,5 s",
+    "de 0 s à 1,5 s"
+   ],
+   "ok": 3,
+   "expl": "La hauteur augmente de 0 à 2,5, puis à 4 et à 4,5 : elle monte de t = 0 jusqu’à t = 1,5. Ensuite elle baisse jusqu’à 0. La fonction est donc croissante de 0 s à 1,5 s. 4,5 est une hauteur, pas un instant.",
+   "pts": 1
+  },
+  {
+   "id": "b7",
+   "type": "qcm",
+   "enonce": "Quelle est la hauteur maximale du ballon ?",
+   "choix": [
+    "1,5 m",
+    "4,5 m",
+    "3 m",
+    "6 m"
+   ],
+   "ok": 1,
+   "expl": "Le maximum est la plus grande valeur de la ligne des hauteurs : 4,5 m, atteint à t = 1,5 s. 1,5 est l’instant du maximum, pas la hauteur. 3 est la durée totale du lancer.",
+   "pts": 1
+  },
+  {
+   "id": "b8",
+   "type": "num",
+   "enonce": "Pendant combien de secondes le ballon reste-t-il en l’air ?",
+   "valeur": 3,
+   "unites": [
+    "s",
+    "seconde",
+    "secondes"
+   ],
+   "expl": "Au départ, h = 0 : le ballon est lancé. Il retombe quand h revient à 0, ici à t = 3. Il reste 3 secondes en l’air.",
+   "pts": 1
+  },
+  {
+   "id": "b9",
+   "type": "qcm",
+   "partie": "Partie B · Situations professionnelles",
+   "contexte": {
+    "titre": "Le plan de l’atelier",
+    "texte": "À l’atelier Dumont (entreprise inventée), le plan est un quadrillage. Un carreau représente un mètre. Les machines sont placées ainsi : la perceuse en (2 ; 5), la scie en (6 ; 3) et l’établi en (4 ; 1)."
+   },
+   "enonce": "Quelle est l’abscisse et l’ordonnée de la scie ? Choisis ses coordonnées.",
+   "choix": [
+    "(3 ; 6)",
+    "(2 ; 5)",
+    "(6 ; 3)",
+    "(6 ; 1)"
+   ],
+   "ok": 2,
+   "expl": "La scie est en (6 ; 3) : l’abscisse est 6 et l’ordonnée est 3. (3 ; 6) inverse les deux nombres. (2 ; 5) est la perceuse. (6 ; 1) mélange l’abscisse de la scie et l’ordonnée de l’établi.",
+   "pts": 1
+  },
+  {
+   "id": "b10",
+   "type": "num",
+   "enonce": "Pour aller de la perceuse à la scie, de combien de carreaux se déplace-t-on vers la droite ?",
+   "valeur": 4,
+   "unites": [
+    "carreau",
+    "carreaux"
+   ],
+   "expl": "On compare les abscisses : celle de la scie est 6 et celle de la perceuse est 2. On calcule 6 − 2 = 4. On se déplace de 4 carreaux vers la droite, soit 4 mètres.",
+   "pts": 1
+  }
+ ]
+}

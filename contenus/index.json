@@ -1,74 +1,110 @@
 [
- {
-  "fichier": "3pm-diviseurs.json",
-  "titre": "3PM · Chapitre 1 · Nombres entiers et arithmétique"
- },
- {
-  "fichier": "3pm-fractions-puissances.json",
-  "titre": "3PM · Chapitre 2 · Fractions, puissances et écriture scientifique"
- },
- {
-  "fichier": "3pm-calcul-litteral.json",
-  "titre": "3PM · Chapitre 3 · Calcul littéral et équations"
- },
- {
-  "fichier": "3pm-proportionnalite.json",
-  "titre": "3PM · Chapitre 4 · Proportionnalité, pourcentages et grandeurs composées"
- },
- {
-  "fichier": "3pm-fonctions.json",
-  "titre": "3PM · Chapitre 5 · Fonctions linéaires et affines"
- },
- {
-  "fichier": "3pm-statistiques.json",
-  "titre": "3PM · Chapitre 6 · Statistiques"
- },
- {
-  "fichier": "3pm-probabilites.json",
-  "titre": "3PM · Chapitre 7 · Probabilités"
- },
- {
-  "fichier": "3pm-pythagore-trigo.json",
-  "titre": "3PM · Chapitre 8 · Pythagore et trigonométrie"
- },
- {
-  "fichier": "3pm-echelles-thales.json",
-  "titre": "3PM · Chapitre 9 · Échelles, agrandissements et Thalès"
- },
- {
-  "fichier": "3pm-espace-transformations.json",
-  "titre": "3PM · Chapitre 10 · Espace, transformations et programmes"
- },
- {
-  "fichier": "2de-prix-marges-tva.json",
-  "titre": "2de · Chapitre 1 · Prix, marges et TVA"
- },
- {
-  "fichier": "2de-statistique.json",
-  "titre": "2de · Chapitre 2 · Statistique à une variable"
- },
- {
-  "fichier": "2de-premier-degre.json",
-  "titre": "2de · Chapitre 3 · Problèmes du premier degré"
- },
- {
-  "fichier": "2de-reductions-factures.json",
-  "titre": "2de · Chapitre 4 · Réductions, factures et intérêts"
- },
- {
-  "fichier": "2de-fonctions-courbes.json",
-  "titre": "2de · Chapitre 5 · Fonctions"
- },
- {
-  "fichier": "2de-fluctuation-probabilites.json",
-  "titre": "2de · Chapitre 6 · Fluctuation et probabilités"
- },
- {
-  "fichier": "2de-geometrie.json",
-  "titre": "2de · Chapitre 7 · Géométrie"
- },
- {
-  "fichier": "2de-tableaux-double-entree.json",
-  "titre": "2de · Chapitre 8 · Tableaux à double entrée"
- }
+  {
+    "fichier": "3pm-diviseurs.json",
+    "titre": "3PM · Chapitre 1 · Nombres entiers et arithmétique"
+  },
+  {
+    "fichier": "3pm-fractions-puissances.json",
+    "titre": "3PM · Chapitre 2 · Fractions, puissances et écriture scientifique"
+  },
+  {
+    "fichier": "3pm-calcul-litteral.json",
+    "titre": "3PM · Chapitre 3 · Calcul littéral et équations"
+  },
+  {
+    "fichier": "3pm-proportionnalite.json",
+    "titre": "3PM · Chapitre 4 · Proportionnalité, pourcentages et grandeurs composées"
+  },
+  {
+    "fichier": "3pm-fonctions.json",
+    "titre": "3PM · Chapitre 5 · Fonctions linéaires et affines"
+  },
+  {
+    "fichier": "3pm-statistiques.json",
+    "titre": "3PM · Chapitre 6 · Statistiques"
+  },
+  {
+    "fichier": "3pm-probabilites.json",
+    "titre": "3PM · Chapitre 7 · Probabilités"
+  },
+  {
+    "fichier": "3pm-pythagore-trigo.json",
+    "titre": "3PM · Chapitre 8 · Pythagore et trigonométrie"
+  },
+  {
+    "fichier": "3pm-echelles-thales.json",
+    "titre": "3PM · Chapitre 9 · Échelles, agrandissements et Thalès"
+  },
+  {
+    "fichier": "3pm-espace-transformations.json",
+    "titre": "3PM · Chapitre 10 · Espace, transformations et programmes"
+  },
+  {
+    "fichier": "2de-prix-marges-tva.json",
+    "titre": "2de · Chapitre 1 · Prix, marges et TVA"
+  },
+  {
+    "fichier": "2de-statistique.json",
+    "titre": "2de · Chapitre 2 · Statistique à une variable"
+  },
+  {
+    "fichier": "2de-premier-degre.json",
+    "titre": "2de · Chapitre 3 · Problèmes du premier degré"
+  },
+  {
+    "fichier": "2de-reductions-factures.json",
+    "titre": "2de · Chapitre 4 · Réductions, factures et intérêts"
+  },
+  {
+    "fichier": "2de-fonctions-courbes.json",
+    "titre": "2de · Chapitre 5 · Fonctions"
+  },
+  {
+    "fichier": "2de-fluctuation-probabilites.json",
+    "titre": "2de · Chapitre 6 · Fluctuation et probabilités"
+  },
+  {
+    "fichier": "2de-geometrie.json",
+    "titre": "2de · Chapitre 7 · Géométrie"
+  },
+  {
+    "fichier": "2de-tableaux-double-entree.json",
+    "titre": "2de · Chapitre 8 · Tableaux à double entrée"
+  },
+  {
+    "fichier": "cap-statistique.json",
+    "titre": "CAP · Chapitre 1 · Statistique à une variable"
+  },
+  {
+    "fichier": "cap-probabilites.json",
+    "titre": "CAP · Chapitre 2 · Probabilités"
+  },
+  {
+    "fichier": "cap-proportionnalite.json",
+    "titre": "CAP · Chapitre 3 · Proportionnalité"
+  },
+  {
+    "fichier": "cap-pourcentages-echelles.json",
+    "titre": "CAP · Chapitre 4 · Pourcentages et échelles"
+  },
+  {
+    "fichier": "cap-equations-formules.json",
+    "titre": "CAP · Chapitre 5 · Équations et formules"
+  },
+  {
+    "fichier": "cap-fonctions-graphiques.json",
+    "titre": "CAP · Chapitre 6 · Fonctions et graphiques"
+  },
+  {
+    "fichier": "cap-lineaires-affines.json",
+    "titre": "CAP · Chapitre 7 · Fonctions linéaires et affines"
+  },
+  {
+    "fichier": "cap-calculs-commerciaux.json",
+    "titre": "CAP · Chapitre 8 · Calculs commerciaux"
+  },
+  {
+    "fichier": "cap-perimetres-aires-volumes.json",
+    "titre": "CAP · Chapitre 9 · Périmètres, aires et volumes"
+  }
 ]

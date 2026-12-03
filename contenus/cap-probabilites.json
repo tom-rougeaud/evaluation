@@ -1,0 +1,296 @@
+{
+ "version": 2,
+ "id": "cap-probabilites",
+ "titre": "Chapitre 2 · Probabilités",
+ "niveau": "cap",
+ "chapitre": "donnees",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "qcm",
+   "partie": "Partie A · Automatismes",
+   "enonce": "Lequel de ces nombres ne peut pas être une probabilité ?",
+   "choix": [
+    "0,4",
+    "1,2",
+    "0",
+    "1"
+   ],
+   "ok": 1,
+   "expl": "Une probabilité est toujours comprise entre 0 et 1. Le nombre 1,2 est plus grand que 1 : ce n’est pas une probabilité. 0,4 convient. 0 convient (événement impossible). 1 convient (événement certain).",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "num",
+   "enonce": "On lance une pièce équilibrée. Quelle est la probabilité d’obtenir pile ?",
+   "valeur": 0.5,
+   "unites": [],
+   "expl": "Il y a 2 issues possibles : pile et face. Une seule est favorable. La probabilité est 1 ÷ 2 = 0,5.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "num",
+   "enonce": "On lance un dé à 10 faces numérotées de 1 à 10. Quelle est la probabilité d’obtenir un multiple de 5 ?",
+   "valeur": 0.2,
+   "unites": [],
+   "expl": "Les multiples de 5 sont 5 et 10 : 2 issues favorables sur 10 issues possibles. La probabilité est 2 ÷ 10 = 0,2.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "qcm",
+   "enonce": "On lance un dé à 6 faces. « Obtenir un nombre inférieur à 7 » est un événement :",
+   "choix": [
+    "impossible",
+    "rare",
+    "certain",
+    "de probabilité 0,5"
+   ],
+   "ok": 2,
+   "expl": "Toutes les faces (1 à 6) sont inférieures à 7. Toutes les issues sont favorables : l’événement est certain et sa probabilité est 1.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "num",
+   "enonce": "Sur 20 lancers d’une pièce, on obtient 9 fois pile. Quelle est la fréquence de pile ?",
+   "valeur": 0.45,
+   "unites": [],
+   "expl": "Fréquence = nombre de piles ÷ nombre de lancers = 9 ÷ 20 = 0,45.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "qcm",
+   "enonce": "La probabilité de gagner à un jeu est 0,35. Quelle est la probabilité de ne pas gagner ?",
+   "choix": [
+    "0,35",
+    "1,35",
+    "0,45",
+    "0,65"
+   ],
+   "ok": 3,
+   "expl": "Ne pas gagner est l’événement contraire de gagner. On calcule 1 − 0,35 = 0,65. Les choix 0,35 et 1,35 ne font pas 1 avec 0,35.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "num",
+   "enonce": "On lance une pièce, puis un dé à 6 faces. Combien y a-t-il de résultats possibles ?",
+   "valeur": 12,
+   "unites": [],
+   "expl": "On multiplie les nombres d’issues de chaque épreuve : 2 × 6 = 12 résultats possibles.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "qcm",
+   "enonce": "On lance un dé un très grand nombre de fois. Que peut-on dire de la fréquence d’un « 6 » ?",
+   "choix": [
+    "Elle est toujours égale à 1/6",
+    "Elle se rapproche de la probabilité quand le nombre de lancers augmente",
+    "Elle s’éloigne de la probabilité quand le nombre de lancers augmente",
+    "Un « 6 » devient plus probable s’il n’est pas sorti depuis longtemps"
+   ],
+   "ok": 1,
+   "expl": "Avec peu de lancers, la fréquence fluctue. Avec beaucoup de lancers, elle se stabilise et se rapproche de la probabilité. Le hasard n’a pas de mémoire : un « 6 » absent depuis longtemps n’a pas plus de chances de sortir.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "num",
+   "enonce": "On tire au hasard une carte dans un jeu de 32 cartes. Il y a 4 as. Quelle est la probabilité de tirer un as ?",
+   "valeur": 0.125,
+   "unites": [],
+   "expl": "Il y a 32 issues possibles et 4 issues favorables. La probabilité est 4 ÷ 32 = 0,125.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "qcm",
+   "enonce": "Une loterie vend 200 billets dont 10 sont gagnants. Quelle est la probabilité de gagner avec un billet ?",
+   "choix": [
+    "0,5",
+    "0,1",
+    "0,05",
+    "0,95"
+   ],
+   "ok": 2,
+   "expl": "Issues favorables : 10 billets gagnants. Issues possibles : 200 billets. La probabilité est 10 ÷ 200 = 0,05. Le choix 0,95 est la probabilité de perdre.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "num",
+   "partie": "Partie B · Situations professionnelles",
+   "contexte": {
+    "titre": "La roue de la chance",
+    "texte": "Le magasin Sport’Express organise un jeu pour ses clients. La roue a 12 secteurs identiques. On la fait tourner une seule fois.",
+    "tableau": {
+     "entetes": [
+      "Secteur",
+      "Bon de 20 €",
+      "Bon de 10 €",
+      "Bon de 5 €",
+      "Perdu"
+     ],
+     "lignes": [
+      [
+       "Nombre de secteurs",
+       "1",
+       "2",
+       "3",
+       "6"
+      ]
+     ]
+    }
+   },
+   "enonce": "Quelle est la probabilité de gagner le bon de 20 € ? Arrondis au centième.",
+   "valeur": 0.08,
+   "tol": 0.005,
+   "unites": [],
+   "expl": "Il y a 12 secteurs possibles et 1 secteur favorable. La probabilité est 1 ÷ 12 ≈ 0,0833. Arrondie au centième : 0,08.",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "qcm",
+   "enonce": "Quelle est la probabilité de perdre ?",
+   "choix": [
+    "0,25",
+    "0,6",
+    "0,5",
+    "1/12"
+   ],
+   "ok": 2,
+   "expl": "Il y a 6 secteurs « perdu » sur 12. La probabilité est 6 ÷ 12 = 0,5. Le choix 1/12 est la probabilité d’un seul secteur.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "num",
+   "enonce": "Quelle est la probabilité de gagner un bon d’au moins 10 € ?",
+   "valeur": 0.25,
+   "unites": [],
+   "expl": "Les bons de 20 € et de 10 € comptent : 1 + 2 = 3 secteurs favorables sur 12. La probabilité est 3 ÷ 12 = 0,25.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "num",
+   "contexte": {
+    "titre": "Le coffre du jeu vidéo",
+    "texte": "Dans le jeu Arcadia, un coffre donne un objet « légendaire » une fois sur 20 en théorie. Ewen fait une simulation : il ouvre le coffre 400 fois et obtient 36 objets légendaires."
+   },
+   "enonce": "Calcule la fréquence d’objets légendaires obtenus par Ewen.",
+   "valeur": 0.09,
+   "unites": [],
+   "expl": "Fréquence = nombre d’objets légendaires ÷ nombre d’ouvertures = 36 ÷ 400 = 0,09.",
+   "pts": 1
+  },
+  {
+   "id": "b5",
+   "type": "qcm",
+   "enonce": "Ewen veut une fréquence plus proche de la probabilité théorique. Que doit-il faire ?",
+   "choix": [
+    "Ouvrir le coffre beaucoup plus de fois, par exemple 5 000 fois",
+    "Ouvrir le coffre 10 fois seulement",
+    "Arrêter dès qu’il obtient un objet légendaire",
+    "Ne rien faire : la fréquence est toujours égale à la probabilité"
+   ],
+   "ok": 0,
+   "expl": "La fréquence se stabilise quand le nombre d’essais augmente. Avec beaucoup d’ouvertures, elle se rapproche de la probabilité. Avec 10 ouvertures seulement, elle fluctue beaucoup. Elle n’est pas toujours égale à la probabilité.",
+   "pts": 1
+  },
+  {
+   "id": "b6",
+   "type": "num",
+   "enonce": "Dans un autre jeu, on lance un dé équilibré à 20 faces. Quelle est la probabilité d’obtenir au moins 17 ?",
+   "valeur": 0.2,
+   "unites": [],
+   "expl": "« Au moins 17 » veut dire 17, 18, 19 ou 20 : 4 issues favorables sur 20. La probabilité est 4 ÷ 20 = 0,2.",
+   "pts": 1
+  },
+  {
+   "id": "b7",
+   "type": "qcm",
+   "contexte": {
+    "titre": "Les menus de Chez Nino",
+    "texte": "Au restaurant Chez Nino, un menu comprend une entrée et un plat. Il y a 3 entrées (salade, soupe, tarte) et 4 plats (pizza, poisson, pâtes, steak). Un client choisit son menu au hasard."
+   },
+   "enonce": "Combien de menus différents peut-on composer ?",
+   "choix": [
+    "7",
+    "12",
+    "34",
+    "16"
+   ],
+   "ok": 1,
+   "expl": "On multiplie le nombre d’entrées par le nombre de plats : 3 × 4 = 12 menus différents. Le choix 7 vient d’une addition (3 + 4), ce qui est faux.",
+   "pts": 1
+  },
+  {
+   "id": "b8",
+   "type": "qcm",
+   "enonce": "Quelle est la probabilité que le menu choisi ne contienne pas de poisson ?",
+   "choix": [
+    "0,25",
+    "0,75",
+    "0,5",
+    "3"
+   ],
+   "ok": 1,
+   "expl": "Menus avec poisson : 3 (une entrée sur 3, avec le plat poisson), sur 12 menus : 3 ÷ 12 = 0,25. Le contraire donne 1 − 0,25 = 0,75. On peut aussi compter directement : 9 menus sans poisson sur 12, soit 9 ÷ 12 = 0,75.",
+   "pts": 1
+  },
+  {
+   "id": "b9",
+   "type": "qcm",
+   "contexte": {
+    "titre": "Le contrôle des pièces",
+    "texte": "Dans l’atelier de Karim, un lot de 50 pièces est contrôlé. On prend une pièce au hasard dans le lot.",
+    "tableau": {
+     "entetes": [
+      "Pièces",
+      "Conformes",
+      "Défectueuses"
+     ],
+     "lignes": [
+      [
+       "Nombre",
+       "47",
+       "3"
+      ]
+     ]
+    }
+   },
+   "enonce": "Quelle est la probabilité de prendre une pièce défectueuse ?",
+   "choix": [
+    "0,03",
+    "0,3",
+    "0,06",
+    "0,94"
+   ],
+   "ok": 2,
+   "expl": "Il y a 3 pièces défectueuses sur 50 : la probabilité est 3 ÷ 50 = 0,06. Le choix 0,94 est la probabilité de prendre une pièce conforme.",
+   "pts": 1
+  },
+  {
+   "id": "b10",
+   "type": "num",
+   "enonce": "Quelle est la probabilité de prendre une pièce conforme ?",
+   "valeur": 0.94,
+   "unites": [],
+   "expl": "L’événement « conforme » est le contraire de « défectueuse » : 1 − 0,06 = 0,94. On vérifie : 47 ÷ 50 = 0,94.",
+   "pts": 1
+  }
+ ]
+}

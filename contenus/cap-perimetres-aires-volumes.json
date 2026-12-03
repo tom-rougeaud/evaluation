@@ -1,0 +1,293 @@
+{
+ "version": 2,
+ "id": "cap-perimetres-aires-volumes",
+ "titre": "Chapitre 9 · Périmètres, aires et volumes",
+ "niveau": "cap",
+ "chapitre": "mesure",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "qcm",
+   "partie": "Partie A · Automatismes",
+   "enonce": "Un rectangle mesure 9 m sur 4 m. Quel est son périmètre ?",
+   "choix": [
+    "13 m",
+    "36 m",
+    "26 m",
+    "17 m"
+   ],
+   "ok": 2,
+   "expl": "Le périmètre est la longueur du tour : P = 2 × (9 + 4) = 2 × 13 = 26 m. 13 m est seulement la longueur plus la largeur. 36 m est l’aire (9 × 4), pas le périmètre. 17 m oublie un côté.",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "num",
+   "enonce": "Un rectangle mesure 7 m sur 6 m. Calcule son aire.",
+   "valeur": 42,
+   "unites": [
+    "m²",
+    "m2"
+   ],
+   "expl": "L’aire d’un rectangle est la longueur fois la largeur : A = 7 × 6 = 42 m².",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "qcm",
+   "enonce": "Un triangle a une base de 8 cm et une hauteur de 5 cm. Quelle est son aire ?",
+   "choix": [
+    "20 cm²",
+    "40 cm²",
+    "13 cm²",
+    "26 cm²"
+   ],
+   "ok": 0,
+   "expl": "L’aire d’un triangle est base × hauteur ÷ 2 : A = 8 × 5 ÷ 2 = 40 ÷ 2 = 20 cm². 40 cm² oublie de diviser par 2. 13 cm² additionne au lieu de multiplier. 26 cm² est le périmètre d’un rectangle, pas l’aire d’un triangle.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "num",
+   "enonce": "Un carré a un côté de 12 cm. Calcule son périmètre.",
+   "valeur": 48,
+   "unites": [
+    "cm"
+   ],
+   "expl": "Un carré a 4 côtés égaux : P = 4 × 12 = 48 cm.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "qcm",
+   "enonce": "Combien de cm² y a-t-il dans 2 m² ?",
+   "choix": [
+    "200 cm²",
+    "2 000 cm²",
+    "200 000 cm²",
+    "20 000 cm²"
+   ],
+   "ok": 3,
+   "expl": "1 m² = 10 000 cm². Donc 2 m² = 2 × 10 000 = 20 000 cm². Multiplier par 100 est la conversion des longueurs (1 m = 100 cm), pas des aires.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "num",
+   "enonce": "Un aquarium a un volume de 0,05 m³. Combien de litres d’eau contient-il ? (1 m³ = 1 000 L)",
+   "valeur": 50,
+   "unites": [
+    "L",
+    "l",
+    "litres",
+    "litre"
+   ],
+   "expl": "1 m³ = 1 000 L. Donc 0,05 m³ = 0,05 × 1 000 = 50 L.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "qcm",
+   "enonce": "Un pavé mesure 10 cm, 5 cm et 2 cm. Quel est son volume ?",
+   "choix": [
+    "17 cm³",
+    "100 cm³",
+    "50 cm³",
+    "20 cm³"
+   ],
+   "ok": 1,
+   "expl": "Le volume d’un pavé est L × l × h : V = 10 × 5 × 2 = 50 × 2 = 100 cm³. 17 cm³ additionne les trois mesures. 50 cm³ oublie la hauteur. 20 cm³ oublie la largeur.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "num",
+   "enonce": "Un cercle a un rayon de 7 cm. Quel est son diamètre ?",
+   "valeur": 14,
+   "unites": [
+    "cm"
+   ],
+   "expl": "Le diamètre vaut deux rayons : d = 2 × 7 = 14 cm.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "qcm",
+   "enonce": "Pour mesurer l’aire d’un terrain, quelle unité faut-il utiliser ?",
+   "choix": [
+    "le mètre (m)",
+    "le mètre carré (m²)",
+    "le mètre cube (m³)",
+    "le litre (L)"
+   ],
+   "ok": 1,
+   "expl": "Une aire mesure une surface : on l’écrit en m² ou en cm². Le mètre sert aux longueurs et aux périmètres. Le mètre cube et le litre servent aux volumes.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "num",
+   "enonce": "Un rectangle mesure 0,5 m sur 8 m. Calcule son aire.",
+   "valeur": 4,
+   "unites": [
+    "m²",
+    "m2"
+   ],
+   "expl": "A = 0,5 × 8 = 4 m². Moitié de 8 : 4.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "qcm",
+   "partie": "Partie B · Situations professionnelles",
+   "contexte": {
+    "titre": "L’atelier de menuiserie",
+    "texte": "Nadia travaille à l’atelier Dubois. Elle fabrique un plateau de table rectangulaire de 1,8 m sur 0,9 m. Elle colle une baguette de bois tout autour du plateau."
+   },
+   "enonce": "Quelle longueur de baguette Nadia doit-elle prévoir ?",
+   "choix": [
+    "5,4 m",
+    "2,7 m",
+    "3,6 m",
+    "4,5 m"
+   ],
+   "ok": 0,
+   "expl": "La baguette fait le tour du plateau : c’est le périmètre. P = 2 × (1,8 + 0,9) = 2 × 2,7 = 5,4 m. 2,7 m est seulement la longueur plus la largeur. 3,6 m ne compte que les deux grands côtés. 4,5 m oublie un petit côté.",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "num",
+   "enonce": "Elle vernit le dessus du plateau. Calcule l’aire à vernir, en mètres carrés.",
+   "valeur": 1.62,
+   "unites": [
+    "m²",
+    "m2"
+   ],
+   "expl": "L’aire du plateau est A = 1,8 × 0,9 = 1,62 m².",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "qcm",
+   "enonce": "Quel calcul donne le volume de la casserole en cm³ ?",
+   "choix": [
+    "$\\pi \\times 12 \\times 10$",
+    "$\\pi \\times 24^{2} \\times 10$",
+    "$2 \\times \\pi \\times 12 \\times 10$",
+    "$\\pi \\times 12^{2} \\times 10$"
+   ],
+   "ok": 3,
+   "expl": "Le volume d’un cylindre est $V = \\pi \\times r^{2} \\times h$. Ici r = 12 cm et h = 10 cm, donc $V = \\pi \\times 12^{2} \\times 10$. Dans $\\pi \\times 12 \\times 10$, on a oublié le carré du rayon. Dans $\\pi \\times 24^{2} \\times 10$, on a pris le diamètre à la place du rayon. $2 \\times \\pi \\times 12 \\times 10$ est une autre formule (celle du périmètre) et ne donne pas le volume.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "num",
+   "enonce": "Calcule le volume de la casserole en litres, arrondi au dixième. (1 000 cm³ = 1 L)",
+   "valeur": 4.5,
+   "tol": 0.05,
+   "unites": [
+    "L",
+    "l",
+    "litres",
+    "litre"
+   ],
+   "expl": "On calcule $V = \\pi \\times 12^{2} \\times 10 = \\pi \\times 1\\,440 \\approx 4\\,523{,}9\\ \\text{cm}^{3}$. On convertit : 4 523,9 ÷ 1 000 ≈ 4,5 L (arrondi au dixième).",
+   "pts": 1
+  },
+  {
+   "id": "b5",
+   "type": "qcm",
+   "contexte": {
+    "titre": "La salle de jeux vidéo",
+    "texte": "L’entreprise Level Up installe une salle de jeux vidéo de 9 m sur 6 m. Le sol est recouvert de dalles de moquette carrées. Chaque dalle mesure 50 cm de côté."
+   },
+   "enonce": "Quelle est l’aire d’une dalle, en mètres carrés ? (50 cm = 0,5 m)",
+   "choix": [
+    "0,5 m²",
+    "25 m²",
+    "0,25 m²",
+    "2 500 m²"
+   ],
+   "ok": 2,
+   "expl": "On convertit d’abord : 50 cm = 0,5 m. Puis A = 0,5 × 0,5 = 0,25 m². 0,5 m² oublie de multiplier le côté par lui-même. 25 m² et 2 500 m² viennent d’une erreur de conversion (cm² au lieu de m²).",
+   "pts": 1
+  },
+  {
+   "id": "b6",
+   "type": "num",
+   "enonce": "Combien de dalles faut-il pour couvrir tout le sol de la salle, sans chutes ?",
+   "valeur": 216,
+   "unites": [],
+   "expl": "Aire de la salle : 9 × 6 = 54 m². Une dalle couvre 0,25 m². Nombre de dalles : 54 ÷ 0,25 = 216 dalles.",
+   "pts": 1
+  },
+  {
+   "id": "b7",
+   "type": "qcm",
+   "contexte": {
+    "titre": "Le terrain de basket",
+    "texte": "Le club Les Aigles repeint son terrain de basket, un rectangle de 28 m sur 15 m. Le cercle central a un diamètre de 3,6 m."
+   },
+   "enonce": "Le club commande de la peinture pour couvrir la surface du terrain. Quelle mesure doit-il calculer, et que vaut-elle ?",
+   "choix": [
+    "le périmètre : 86 m",
+    "l’aire : 420 m²",
+    "l’aire : 840 m²",
+    "le périmètre : 43 m"
+   ],
+   "ok": 1,
+   "expl": "Pour couvrir une surface, on calcule l’aire : A = 28 × 15 = 420 m². Le périmètre (2 × (28 + 15) = 86 m) est la longueur du tour, utile pour les lignes. 840 m² est le double de l’aire. 43 m est seulement la longueur plus la largeur.",
+   "pts": 1
+  },
+  {
+   "id": "b8",
+   "type": "num",
+   "enonce": "Calcule le périmètre du cercle central, arrondi au dixième, en mètres.",
+   "valeur": 11.3,
+   "tol": 0.05,
+   "unites": [
+    "m"
+   ],
+   "expl": "Le périmètre d’un cercle est $P = \\pi \\times d$. Ici $P = \\pi \\times 3{,}6 \\approx 11{,}31\\ \\text{m}$. Arrondi au dixième : 11,3 m.",
+   "pts": 1
+  },
+  {
+   "id": "b9",
+   "type": "num",
+   "contexte": {
+    "titre": "L’animalerie",
+    "texte": "Dans la boutique Aqua Passion, un aquarium a la forme d’un pavé de 60 cm de long, 30 cm de large et 40 cm de haut."
+   },
+   "enonce": "Calcule le volume de l’aquarium, en centimètres cubes.",
+   "valeur": 72000,
+   "unites": [
+    "cm³",
+    "cm3"
+   ],
+   "expl": "Le volume d’un pavé est V = L × l × h = 60 × 30 × 40 = 1 800 × 40 = 72 000 cm³.",
+   "pts": 1
+  },
+  {
+   "id": "b10",
+   "type": "qcm",
+   "enonce": "Combien de litres d’eau peut contenir l’aquarium quand il est plein ? (1 L = 1 000 cm³)",
+   "choix": [
+    "72 L",
+    "7,2 L",
+    "720 L",
+    "7 200 L"
+   ],
+   "ok": 0,
+   "expl": "1 L = 1 000 cm³. On divise le volume par 1 000 : 72 000 ÷ 1 000 = 72 L. Les autres réponses se trompent de rang dans la division par 1 000.",
+   "pts": 1
+  }
+ ]
+}

@@ -1,0 +1,318 @@
+{
+ "version": 2,
+ "id": "cap-pourcentages-echelles",
+ "titre": "Chapitre 4 · Pourcentages et échelles",
+ "niveau": "cap",
+ "chapitre": "nombre",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "qcm",
+   "partie": "Partie A · Automatismes",
+   "enonce": "Combien font 10 % de 70 € ?",
+   "choix": [
+    "0,7 €",
+    "7 €",
+    "63 €",
+    "700 €"
+   ],
+   "ok": 1,
+   "expl": "Pour calculer 10 % d’une quantité, on la divise par 10 : 70 ÷ 10 = 7 €. 0,7 € vient d’une division par 100. 63 € est le prix après une baisse de 10 % (70 − 7). 700 € vient d’une multiplication par 10.",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "num",
+   "enonce": "Calcule 20 % de 150 €.",
+   "valeur": 30,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "10 % de 150 € font 150 ÷ 10 = 15 €. 20 % = 2 × 10 %, donc 2 × 15 = 30 €. Contrôle : 150 × 20 ÷ 100 = 30 €.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "qcm",
+   "enonce": "Quel est le coefficient multiplicateur d’une hausse de 30 % ?",
+   "choix": [
+    "1,3",
+    "0,3",
+    "0,7",
+    "13"
+   ],
+   "ok": 0,
+   "expl": "Une hausse de 30 % : on paie 100 % + 30 % = 130 % du prix, donc le coefficient est 1 + 0,30 = 1,3. 0,3 est seulement la part ajoutée. 0,7 correspond à une baisse de 30 %. 13 est une erreur de virgule.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "num",
+   "enonce": "Dans une classe de 40 élèves, 12 élèves jouent au foot. Quel pourcentage de la classe cela représente-t-il ?",
+   "valeur": 30,
+   "unites": [
+    "%",
+    "pour cent"
+   ],
+   "expl": "On divise la partie par le total : 12 ÷ 40 = 0,3. On multiplie par 100 : 0,3 × 100 = 30 %.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "qcm",
+   "enonce": "Un article à 200 € baisse de 10 %. Quel est son nouveau prix ?",
+   "choix": [
+    "20 €",
+    "190 €",
+    "220 €",
+    "180 €"
+   ],
+   "ok": 3,
+   "expl": "10 % de 200 € font 200 ÷ 10 = 20 €. Le nouveau prix est 200 − 20 = 180 €. Autre méthode : 200 × 0,9 = 180 €. 20 € est seulement la remise. 190 € enlève 10 € au lieu de 10 %. 220 € correspond à une hausse.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "num",
+   "enonce": "Quel est le coefficient multiplicateur d’une baisse de 15 % ?",
+   "valeur": 0.85,
+   "unites": [],
+   "expl": "Une baisse de 15 % : on garde 100 % − 15 % = 85 % du prix. Le coefficient est 1 − 0,15 = 0,85.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "qcm",
+   "enonce": "Sur un plan à l’échelle 1/100, une longueur mesure 4 cm. Quelle est sa longueur réelle ?",
+   "choix": [
+    "4 cm",
+    "40 cm",
+    "4 m",
+    "400 m"
+   ],
+   "ok": 2,
+   "expl": "À l’échelle 1/100, 1 cm sur le plan représente 100 cm en vrai. 4 × 100 = 400 cm, soit 4 m. 4 cm oublie l’échelle. 40 cm multiplie par 10 seulement. 400 m confond les cm et les m.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "num",
+   "enonce": "Sur un plan à l’échelle 1/50, un mur mesure 3 cm. Quelle est sa longueur réelle, en centimètres ?",
+   "valeur": 150,
+   "unites": [
+    "cm",
+    "centimètre",
+    "centimètres"
+   ],
+   "expl": "À l’échelle 1/50, 1 cm sur le plan représente 50 cm en vrai. 3 × 50 = 150 cm.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "qcm",
+   "enonce": "Un prix passe de 20 € à 25 €. Quel est le taux d’évolution ?",
+   "choix": [
+    "+ 20 %",
+    "+ 25 %",
+    "+ 5 %",
+    "− 25 %"
+   ],
+   "ok": 1,
+   "expl": "L’écart est 25 − 20 = 5 €. On divise par la valeur de départ : 5 ÷ 20 = 0,25, soit + 25 %. + 20 % vient d’une division par la valeur d’arrivée (5 ÷ 25 = 0,2). + 5 % reprend l’écart en euros. − 25 % se trompe de sens : le prix augmente.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "num",
+   "enonce": "Un jeu passe de 50 € à 40 €. Quel est le taux d’évolution ? Écris-le avec son signe.",
+   "valeur": -20,
+   "unites": [
+    "%",
+    "pour cent"
+   ],
+   "expl": "L’écart est 40 − 50 = −10 €. On divise par la valeur de départ : −10 ÷ 50 = −0,2. Le taux est −20 % : c’est une baisse.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "qcm",
+   "partie": "Partie B · Situations professionnelles",
+   "contexte": {
+    "titre": "Le menu étudiant du Petit Bistrot",
+    "texte": "Le restaurant Le Petit Bistrot propose un menu du midi à 15 €. Le mardi, le patron fait une baisse de 20 % pour les étudiant(e)s."
+   },
+   "enonce": "Par quel nombre multiplie-t-on 15 € pour obtenir le prix du menu du mardi ?",
+   "choix": [
+    "0,2",
+    "1,2",
+    "0,8",
+    "20"
+   ],
+   "ok": 2,
+   "expl": "Une baisse de 20 % : on paie 100 % − 20 % = 80 % du prix. Le coefficient est 1 − 0,2 = 0,8. 0,2 est la part retirée. 1,2 correspond à une hausse de 20 %. 20 est le pourcentage lui-même.",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "num",
+   "enonce": "Quel est le prix du menu du mardi, en euros ?",
+   "valeur": 12,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Le coefficient est 0,8. Le prix du mardi est 15 × 0,8 = 12 €. Contrôle : 20 % de 15 € font 3 €, et 15 − 3 = 12 €.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "qcm",
+   "enonce": "Le patron vend un dessert 5 €. Il augmente son prix de 20 %. Puis, le mois suivant, il baisse le nouveau prix de 20 %. Quel est le prix final du dessert ?",
+   "choix": [
+    "4,80 €",
+    "5 €",
+    "4 €",
+    "6 €"
+   ],
+   "ok": 0,
+   "expl": "Hausse de 20 % : 5 × 1,2 = 6 €. Baisse de 20 % du nouveau prix : 6 × 0,8 = 4,80 €. On ne retrouve pas 5 €, car chaque pourcentage s’applique au prix du moment. 4 € enlève 20 % de 5 € au lieu de 20 % de 6 €. 6 € oublie la baisse.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "qcm",
+   "partie": "Partie B · Situations professionnelles",
+   "contexte": {
+    "titre": "Les abonnements PixelBox",
+    "texte": "PixelBox est une plateforme de jeux vidéo en ligne. Ses abonnements mensuels ont augmenté au 1er janvier.",
+    "tableau": {
+     "entetes": [
+      "Offre",
+      "Avant (€/mois)",
+      "Après (€/mois)"
+     ],
+     "lignes": [
+      [
+       "Solo",
+       "8",
+       "10"
+      ],
+      [
+       "Famille",
+       "18",
+       "21"
+      ]
+     ]
+    }
+   },
+   "enonce": "Quel calcul donne le taux d’évolution de l’offre Solo ?",
+   "choix": [
+    "(10 − 8) ÷ 10",
+    "10 ÷ 8",
+    "(10 − 8) × 8",
+    "(10 − 8) ÷ 8"
+   ],
+   "ok": 3,
+   "expl": "Taux d’évolution = (valeur d’arrivée − valeur de départ) ÷ valeur de départ. Ici : (10 − 8) ÷ 8. Diviser par 10 revient à diviser par la valeur d’arrivée : c’est faux. 10 ÷ 8 donne le coefficient multiplicateur, pas le taux. (10 − 8) × 8 multiplie au lieu de diviser.",
+   "pts": 1
+  },
+  {
+   "id": "b5",
+   "type": "num",
+   "enonce": "Calcule le taux d’évolution de l’offre Solo, en pourcentage.",
+   "valeur": 25,
+   "unites": [
+    "%",
+    "pour cent"
+   ],
+   "expl": "L’écart est 10 − 8 = 2 €. On divise par la valeur de départ : 2 ÷ 8 = 0,25. Le taux est 0,25 × 100 = 25 % : c’est une hausse.",
+   "pts": 1
+  },
+  {
+   "id": "b6",
+   "type": "num",
+   "enonce": "Calcule le taux d’évolution de l’offre Famille, en pourcentage, arrondi au dixième.",
+   "valeur": 16.7,
+   "tol": 0.05,
+   "unites": [
+    "%",
+    "pour cent"
+   ],
+   "expl": "L’écart est 21 − 18 = 3 €. On divise par la valeur de départ : 3 ÷ 18 ≈ 0,167. Le taux est environ 16,7 % : c’est une hausse.",
+   "pts": 1
+  },
+  {
+   "id": "b7",
+   "type": "num",
+   "partie": "Partie B · Situations professionnelles",
+   "contexte": {
+    "titre": "Le plan du gymnase des Aigles",
+    "texte": "Le club de basket Les Aigles dessine le plan de son gymnase à l’échelle 1/500."
+   },
+   "enonce": "Sur le plan, le terrain mesure 5,6 cm de long. Quelle est sa longueur réelle, en mètres ?",
+   "valeur": 28,
+   "unites": [
+    "m",
+    "mètre",
+    "mètres"
+   ],
+   "expl": "À l’échelle 1/500, 1 cm sur le plan représente 500 cm en vrai. 5,6 × 500 = 2 800 cm. On convertit : 2 800 cm = 28 m.",
+   "pts": 1
+  },
+  {
+   "id": "b8",
+   "type": "qcm",
+   "enonce": "Le panneau d’affichage du club mesure 3 m de large en vrai. Quelle est sa largeur sur le plan ?",
+   "choix": [
+    "6 cm",
+    "0,6 cm",
+    "1 500 cm",
+    "0,6 m"
+   ],
+   "ok": 1,
+   "expl": "On écrit d’abord les longueurs dans la même unité : 3 m = 300 cm. Du réel vers le plan, on divise par l’échelle : 300 ÷ 500 = 0,6 cm. 6 cm se trompe d’un facteur 10. 1 500 cm multiplie au lieu de diviser. 0,6 m confond les unités.",
+   "pts": 1
+  },
+  {
+   "id": "b9",
+   "type": "num",
+   "partie": "Partie B · Situations professionnelles",
+   "contexte": {
+    "titre": "Le plan d’étagère de l’atelier Martin",
+    "texte": "L’atelier de menuiserie Martin dessine le plan d’une étagère à l’échelle 1/20."
+   },
+   "enonce": "Une planche mesure 1,80 m en vrai. Quelle est sa longueur sur le plan, en centimètres ?",
+   "valeur": 9,
+   "unites": [
+    "cm",
+    "centimètre",
+    "centimètres"
+   ],
+   "expl": "On convertit : 1,80 m = 180 cm. Du réel vers le plan, on divise par l’échelle : 180 ÷ 20 = 9 cm.",
+   "pts": 1
+  },
+  {
+   "id": "b10",
+   "type": "qcm",
+   "enonce": "Sur le plan, un montant de l’étagère mesure 4,5 cm. Quelle est sa longueur réelle ?",
+   "choix": [
+    "90 cm",
+    "0,225 cm",
+    "24,5 cm",
+    "9 m"
+   ],
+   "ok": 0,
+   "expl": "À l’échelle 1/20, 1 cm sur le plan représente 20 cm en vrai. 4,5 × 20 = 90 cm. 0,225 cm divise au lieu de multiplier. 24,5 cm additionne 4,5 et 20. 9 m confond les cm et les m (90 cm = 0,9 m).",
+   "pts": 1
+  }
+ ]
+}

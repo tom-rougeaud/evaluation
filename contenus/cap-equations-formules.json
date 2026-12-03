@@ -1,0 +1,299 @@
+{
+ "version": 2,
+ "id": "cap-equations-formules",
+ "titre": "Chapitre 5 · Équations et formules",
+ "niveau": "cap",
+ "chapitre": "algebre",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "qcm",
+   "partie": "Partie A · Automatismes",
+   "enonce": "On donne la formule P = 3 × n + 4. Calcule P pour n = 5.",
+   "choix": [
+    "35",
+    "19",
+    "27",
+    "12"
+   ],
+   "ok": 1,
+   "expl": "On remplace n par 5 : P = 3 × 5 + 4. On multiplie avant d’additionner : 3 × 5 = 15, puis 15 + 4 = 19. La réponse 35 additionne d’abord 3 + 4. La réponse 27 additionne d’abord 5 + 4. La réponse 12 additionne tous les nombres.",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "num",
+   "enonce": "L’aire d’un rectangle est A = L × l. Un rectangle a une aire de 54 m² et une longueur L de 9 m. Calcule sa largeur l, en mètres.",
+   "valeur": 6,
+   "unites": [
+    "m"
+   ],
+   "expl": "On remplace : 54 = 9 × l. On divise par 9 : l = 54 ÷ 9 = 6 m. Vérification : 9 × 6 = 54.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "qcm",
+   "enonce": "Quelle est la solution de l’équation x + 15 = 40 ?",
+   "choix": [
+    "55",
+    "35",
+    "25",
+    "15"
+   ],
+   "ok": 2,
+   "expl": "L’addition se défait par la soustraction. On retire 15 des deux côtés : x = 40 − 15 = 25. Vérification : 25 + 15 = 40. La réponse 55 additionne au lieu de soustraire.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "num",
+   "enonce": "Résous l’équation 6x = 72.",
+   "valeur": 12,
+   "unites": [],
+   "expl": "x est multiplié par 6. On divise les deux côtés par 6 : x = 72 ÷ 6 = 12. Vérification : 6 × 12 = 72.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "qcm",
+   "enonce": "Pour résoudre 4x + 3 = 27, quelle est la première étape ?",
+   "choix": [
+    "Diviser 27 par 4 seulement",
+    "Retirer 3 des deux côtés",
+    "Ajouter 3 des deux côtés",
+    "Retirer 4 des deux côtés"
+   ],
+   "ok": 1,
+   "expl": "On défait d’abord le nombre seul : on retire 3 des deux côtés, 4x = 27 − 3 = 24. Ensuite on divise par 4 : x = 24 ÷ 4 = 6. Ajouter 3 ou retirer 4 ne laisse pas x seul. Diviser 27 par 4 seulement oublie le 3.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "num",
+   "enonce": "Résous l’équation 3x − 5 = 16.",
+   "valeur": 7,
+   "unites": [],
+   "expl": "On ajoute 5 des deux côtés : 3x = 16 + 5 = 21. On divise par 3 : x = 21 ÷ 3 = 7. Vérification : 3 × 7 − 5 = 16.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "qcm",
+   "enonce": "Quelle opération défait une multiplication par 5 ?",
+   "choix": [
+    "Ajouter 5",
+    "Retirer 5",
+    "Multiplier par 5 encore",
+    "Diviser par 5"
+   ],
+   "ok": 3,
+   "expl": "L’opération inverse de la multiplication par 5 est la division par 5 : (x × 5) ÷ 5 = x. Ajouter ou retirer 5 défait une addition ou une soustraction, pas une multiplication.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "num",
+   "enonce": "La formule est U = R × I (U en volts, R en ohms, I en ampères). Avec U = 24 V et I = 3 A, calcule R, en ohms.",
+   "valeur": 8,
+   "unites": [
+    "Ω",
+    "ohm",
+    "ohms"
+   ],
+   "expl": "On remplace : 24 = R × 3. On divise par 3 : R = 24 ÷ 3 = 8 Ω. Vérification : 8 × 3 = 24.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "qcm",
+   "enonce": "Dans l’équation 2x + 5 = 17, comment appelle-t-on la lettre x ?",
+   "choix": [
+    "L’inconnue",
+    "La formule",
+    "L’opération inverse",
+    "L’unité"
+   ],
+   "ok": 0,
+   "expl": "La lettre x représente un nombre à trouver : c’est l’inconnue. La formule est une égalité qui relie des grandeurs. L’opération inverse sert à défaire un calcul. L’unité (m, €, A) mesure une grandeur.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "num",
+   "enonce": "Un coureur roule à 12 km/h pendant 2,5 h. La formule est d = v × t. Calcule la distance d, en kilomètres.",
+   "valeur": 30,
+   "unites": [
+    "km"
+   ],
+   "expl": "On remplace : d = 12 × 2,5 = 30 km.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "qcm",
+   "partie": "Partie B · Situations professionnelles",
+   "contexte": {
+    "titre": "La location d’outils",
+    "texte": "L’atelier Loc’Outils (inventé) loue du matériel de chantier. Le client paie 10 € de frais de dossier une seule fois, puis 6 € par heure de location. On note h le nombre d’heures.",
+    "tableau": {
+     "entetes": [
+      "Élément",
+      "Tarif"
+     ],
+     "lignes": [
+      [
+       "Frais de dossier (une seule fois)",
+       "10 €"
+      ],
+      [
+       "Prix par heure",
+       "6 €"
+      ]
+     ]
+    }
+   },
+   "enonce": "Quelle formule donne le prix P, en euros, pour h heures de location ?",
+   "choix": [
+    "P = 6 × h + 10",
+    "P = 10 × h + 6",
+    "P = 16 × h",
+    "P = 6 + h + 10"
+   ],
+   "ok": 0,
+   "expl": "Chaque heure coûte 6 €, donc h heures coûtent 6 × h. Les frais de dossier de 10 € ne sont payés qu’une fois : on les ajoute. P = 6 × h + 10. La réponse P = 10 × h + 6 échange les deux nombres. La réponse P = 16 × h multiplie aussi les frais de dossier. La réponse P = 6 + h + 10 n’utilise pas la multiplication.",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "num",
+   "enonce": "Calcule le prix d’une location de 5 heures, en euros.",
+   "valeur": 40,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "On remplace h par 5 : P = 6 × 5 + 10 = 30 + 10 = 40 €.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "num",
+   "enonce": "Un client a payé 58 € en tout. Résous 6h + 10 = 58 pour trouver le nombre d’heures de location.",
+   "valeur": 8,
+   "unites": [
+    "h",
+    "heure",
+    "heures"
+   ],
+   "expl": "On retire 10 des deux côtés : 6h = 58 − 10 = 48. On divise par 6 : h = 48 ÷ 6 = 8 heures. Vérification : 6 × 8 + 10 = 58.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "num",
+   "enonce": "Une cliente a 45 € au maximum. Combien d’heures entières peut-elle louer ?",
+   "valeur": 5,
+   "unites": [
+    "h",
+    "heure",
+    "heures"
+   ],
+   "expl": "On résout 6h + 10 = 45 : 6h = 35, puis h = 35 ÷ 6, soit environ 5,83. On ne paie pas une heure incomplète : on garde 5 heures entières. Contrôle : 6 × 5 + 10 = 40 € (moins de 45 €), mais 6 × 6 + 10 = 46 € (trop cher).",
+   "pts": 1
+  },
+  {
+   "id": "b5",
+   "type": "qcm",
+   "enonce": "Pour trouver l’intensité I d’un appareil, quelle formule utilise-t-on ?",
+   "choix": [
+    "I = P × U",
+    "I = U ÷ P",
+    "I = P ÷ U",
+    "I = P − U"
+   ],
+   "ok": 2,
+   "expl": "On sait que P = U × I. Pour isoler I, on divise par U des deux côtés : I = P ÷ U. Avec le lave-vaisselle, 2 070 ÷ 230 donne bien une intensité raisonnable. Multiplier P par U donne un nombre énorme. U ÷ P est le calcul à l’envers. P − U ne défait pas une multiplication.",
+   "pts": 1
+  },
+  {
+   "id": "b6",
+   "type": "num",
+   "enonce": "Calcule l’intensité du lave-vaisselle, en ampères.",
+   "valeur": 9,
+   "unites": [
+    "A",
+    "ampère",
+    "ampères"
+   ],
+   "expl": "I = P ÷ U = 2 070 ÷ 230 = 9 A. Vérification : 230 × 9 = 2 070.",
+   "pts": 1
+  },
+  {
+   "id": "b7",
+   "type": "num",
+   "enonce": "Un autre appareil a une intensité de 5 A sous 230 V. Calcule sa puissance, en watts.",
+   "valeur": 1150,
+   "unites": [
+    "W",
+    "watt",
+    "watts"
+   ],
+   "expl": "P = U × I = 230 × 5 = 1 150 W.",
+   "pts": 1
+  },
+  {
+   "id": "b8",
+   "type": "qcm",
+   "enonce": "Peut-on brancher la plaque de cuisson et le réfrigérateur en même temps sur cette prise ?",
+   "choix": [
+    "Oui, car 15 A est inférieur à 16 A",
+    "Oui, car 16,5 A est inférieur à 16 A",
+    "Non, car 3 450 W dépasse 16 A",
+    "Non, car 16,5 A dépasse 16 A"
+   ],
+   "ok": 3,
+   "expl": "Plaque : 3 450 ÷ 230 = 15 A. Réfrigérateur : 345 ÷ 230 = 1,5 A. Total : 15 + 1,5 = 16,5 A. Comme 16,5 A est plus grand que 16 A, la prise serait surchargée. Il faut comparer des ampères avec des ampères : on ne compare pas des watts avec une intensité. Vérifier un seul appareil (15 A) ne suffit pas.",
+   "pts": 1
+  },
+  {
+   "id": "b9",
+   "type": "qcm",
+   "contexte": {
+    "titre": "Les potions d’Inès",
+    "texte": "Dans le jeu vidéo Cité des Dragons (inventé), Inès a 120 pièces d’or. Elle achète des potions à 15 pièces chacune. Elle veut garder 30 pièces pour acheter une épée. On note x le nombre de potions achetées."
+   },
+   "enonce": "Quelle équation traduit la situation (toutes les pièces sont dépensées en potions et pour l’épée) ?",
+   "choix": [
+    "15x + 30 = 120",
+    "15 + x + 30 = 120",
+    "15x − 30 = 120",
+    "45x = 120"
+   ],
+   "ok": 0,
+   "expl": "Chaque potion coûte 15 pièces : x potions coûtent 15x. On ajoute les 30 pièces de l’épée. Le total vaut 120 pièces : 15x + 30 = 120. L’équation 15 + x + 30 = 120 n’utilise pas la multiplication. L’équation 15x − 30 = 120 retire les 30 pièces au lieu de les ajouter. L’équation 45x = 120 multiplie aussi les 30 pièces de l’épée.",
+   "pts": 1
+  },
+  {
+   "id": "b10",
+   "type": "qcm",
+   "enonce": "On résout 15x + 30 = 120. Quel est le nombre de potions x ?",
+   "choix": [
+    "8",
+    "10",
+    "90",
+    "6"
+   ],
+   "ok": 3,
+   "expl": "On retire 30 des deux côtés : 15x = 120 − 30 = 90. On divise par 15 : x = 90 ÷ 15 = 6 potions. Vérification : 15 × 6 + 30 = 90 + 30 = 120. La réponse 90 oublie de diviser par 15. La réponse 8 oublie de retirer 30 (120 ÷ 15 = 8). La réponse 10 additionne 30 au lieu de le retirer.",
+   "pts": 1
+  }
+ ]
+}

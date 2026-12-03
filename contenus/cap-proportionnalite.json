@@ -1,0 +1,318 @@
+{
+ "version": 2,
+ "id": "cap-proportionnalite",
+ "titre": "Chapitre 3 · Proportionnalité",
+ "niveau": "cap",
+ "chapitre": "algebre",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "num",
+   "partie": "Partie A · Automatismes",
+   "enonce": "2 places de cinéma coûtent 10 €. Si le prix est proportionnel au nombre de places, combien coûtent 4 places ?",
+   "valeur": 20,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "4 places, c’est 2 fois 2 places : 2 × 10 = 20 €. On peut aussi calculer 10 ÷ 2 = 5 € par place, puis 4 × 5 = 20 €.",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "qcm",
+   "partie": "Partie A · Automatismes",
+   "enonce": "Chaque proposition donne deux colonnes d’un tableau. Laquelle est une colonne de proportionnalité (les deux colonnes sont proportionnelles) ?",
+   "choix": [
+    "2 → 5 et 4 → 9",
+    "1 → 3 et 2 → 5",
+    "2 → 6 et 5 → 15",
+    "3 → 7 et 6 → 15"
+   ],
+   "ok": 2,
+   "expl": "On calcule les quotients 2e nombre ÷ 1er nombre. Pour 2 → 6 et 5 → 15 : 6 ÷ 2 = 3 et 15 ÷ 5 = 3. Les quotients sont égaux : c’est proportionnel. Les autres propositions ont des quotients différents (2,5 et 2,25 ; 3 et 2,5 ; environ 2,33 et 2,5).",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "num",
+   "enonce": "Dans un tableau de proportionnalité, la colonne 4 → 20 est donnée. Quel est le coefficient de proportionnalité ?",
+   "valeur": 5,
+   "unites": [],
+   "expl": "Le coefficient est la 2e ligne divisée par la 1re : 20 ÷ 4 = 5.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "num",
+   "enonce": "Un camion roule 120 km en 2 h. Quelle est sa vitesse moyenne, en km/h ?",
+   "valeur": 60,
+   "unites": [
+    "km/h"
+   ],
+   "expl": "Vitesse moyenne = distance ÷ durée = 120 ÷ 2 = 60 km/h.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "qcm",
+   "enonce": "Dans un tableau de proportionnalité, comment passe-t-on de la 1re ligne à la 2e ligne ?",
+   "choix": [
+    "On additionne toujours le même nombre",
+    "On soustrait toujours le même nombre",
+    "On divise toujours par le même nombre",
+    "On multiplie toujours par le même nombre"
+   ],
+   "ok": 3,
+   "expl": "En proportionnalité, on passe de la 1re ligne à la 2e en multipliant par le coefficient de proportionnalité, toujours le même. Additionner ou soustraire un même nombre ne donne pas un tableau de proportionnalité. Diviser par le coefficient sert à revenir de la 2e ligne à la 1re.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "num",
+   "enonce": "Dans un tableau de proportionnalité, 3 correspond à 12. Quelle valeur correspond à 9 ?",
+   "valeur": 36,
+   "unites": [],
+   "expl": "Le coefficient est 12 ÷ 3 = 4. Donc 9 correspond à 9 × 4 = 36. Autre méthode : 9 = 3 × 3, donc 3 × 12 = 36.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "qcm",
+   "enonce": "Pour trouver le coefficient de proportionnalité d’un tableau, on calcule :",
+   "choix": [
+    "la 1re ligne ÷ la 2e ligne",
+    "la 2e ligne ÷ la 1re ligne",
+    "la 2e ligne − la 1re ligne",
+    "la 2e ligne + la 1re ligne"
+   ],
+   "ok": 1,
+   "expl": "Le coefficient est le nombre par lequel on multiplie la 1re ligne pour obtenir la 2e. On le trouve donc en divisant la 2e ligne par la 1re. Exemple : 4 → 20 donne 20 ÷ 4 = 5. Diviser dans l’autre sens donne l’inverse (4 ÷ 20 = 0,2).",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "num",
+   "enonce": "5 stylos identiques coûtent 10 €. Quel est le prix d’un seul stylo, en euros ?",
+   "valeur": 2,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Passage par l’unité : 10 ÷ 5 = 2. Un stylo coûte 2 €.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "qcm",
+   "enonce": "Dans un tableau de proportionnalité, 3 correspond à 12. Quelle est la valeur correspondant à 5 (quatrième proportionnelle) ?",
+   "choix": [
+    "14",
+    "7,2",
+    "20",
+    "180"
+   ],
+   "ok": 2,
+   "expl": "Produit en croix : 5 × 12 ÷ 3 = 60 ÷ 3 = 20. Contrôle avec le coefficient : 12 ÷ 3 = 4, puis 5 × 4 = 20. 14 vient d’une addition (12 + 2), ce qui n’est pas de la proportionnalité. 7,2 vient de 3 × 12 ÷ 5 (nombres mal placés). 180 vient de 5 × 12 × 3 (on a multiplié par 3 au lieu de diviser).",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "num",
+   "enonce": "Un scooter roule à 8 m/s. Quelle est sa vitesse en km/h ? (1 m/s = 3,6 km/h)",
+   "valeur": 28.8,
+   "tol": 0.005,
+   "unites": [
+    "km/h"
+   ],
+   "expl": "Pour passer des m/s aux km/h, on multiplie par 3,6 : 8 × 3,6 = 28,8 km/h.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "qcm",
+   "partie": "Partie B · Situations professionnelles",
+   "contexte": {
+    "titre": "Le gâteau du restaurant",
+    "texte": "Au restaurant Chez Mamie Lou, la recette du gâteau au yaourt est proportionnelle au nombre de personnes. Pour 6 personnes, le cuisinier utilise 480 g de farine.",
+    "tableau": {
+     "entetes": [
+      "Personnes",
+      "6",
+      "9",
+      "7"
+     ],
+     "lignes": [
+      [
+       "Farine (g)",
+       "480",
+       "?",
+       "?"
+      ]
+     ]
+    }
+   },
+   "enonce": "Quelle quantité de farine faut-il pour une personne ?",
+   "choix": [
+    "80 g",
+    "474 g",
+    "0,0125 g",
+    "2 880 g"
+   ],
+   "ok": 0,
+   "expl": "Passage par l’unité : 480 ÷ 6 = 80. Il faut 80 g de farine par personne. 474 vient de 480 − 6 (on a soustrait). 0,0125 vient de 6 ÷ 480 (division à l’envers). 2 880 vient de 480 × 6 (on a multiplié).",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "num",
+   "enonce": "Quelle quantité de farine faut-il pour 9 personnes, en grammes ?",
+   "valeur": 720,
+   "unites": [
+    "g",
+    "gramme",
+    "grammes"
+   ],
+   "expl": "Le coefficient est 80 g par personne. Pour 9 personnes : 9 × 80 = 720 g.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "num",
+   "enonce": "Le cuisinier dispose de 560 g de farine. Pour combien de personnes la recette suffit-elle ?",
+   "valeur": 7,
+   "unites": [
+    "personnes",
+    "personne"
+   ],
+   "expl": "Pour trouver le nombre de personnes, on divise la farine par le coefficient : 560 ÷ 80 = 7 personnes. Contrôle : 7 × 80 = 560 g.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "qcm",
+   "contexte": {
+    "titre": "Les potions de Dragonia",
+    "texte": "Dans le jeu vidéo Dragonia, la boutique du village vend des potions de soin. Le prix en pièces d’or est proportionnel au nombre de potions.",
+    "tableau": {
+     "entetes": [
+      "Potions",
+      "2",
+      "5",
+      "9"
+     ],
+     "lignes": [
+      [
+       "Pièces d’or",
+       "14",
+       "35",
+       "63"
+      ]
+     ]
+    }
+   },
+   "enonce": "Comment peut-on prouver que le prix est proportionnel au nombre de potions ?",
+   "choix": [
+    "Parce que le prix augmente quand le nombre de potions augmente",
+    "Parce que les quotients 14 ÷ 2, 35 ÷ 5 et 63 ÷ 9 sont tous égaux à 7",
+    "Parce que 14 + 21 = 35 : on ajoute toujours un nombre",
+    "Parce que 35 − 14 = 21 et 63 − 35 = 28"
+   ],
+   "ok": 1,
+   "expl": "On calcule les quotients « pièces ÷ potions » : 14 ÷ 2 = 7, 35 ÷ 5 = 7 et 63 ÷ 9 = 7. Ils sont tous égaux : le tableau est proportionnel, avec un coefficient de 7 pièces par potion. Dire que le prix augmente ne suffit pas : beaucoup de tableaux non proportionnels augmentent aussi.",
+   "pts": 1
+  },
+  {
+   "id": "b5",
+   "type": "num",
+   "enonce": "Combien de pièces d’or coûtent 12 potions ?",
+   "valeur": 84,
+   "unites": [
+    "pièces d’or",
+    "pièces",
+    "pièce"
+   ],
+   "expl": "Le coefficient est 35 ÷ 5 = 7 pièces par potion. Pour 12 potions : 12 × 7 = 84 pièces d’or.",
+   "pts": 1
+  },
+  {
+   "id": "b6",
+   "type": "qcm",
+   "enonce": "Léa a 140 pièces d’or. Quel calcul donne le nombre de potions qu’elle peut acheter ?",
+   "choix": [
+    "140 × 7",
+    "140 ÷ 7",
+    "140 − 7",
+    "7 ÷ 140"
+   ],
+   "ok": 1,
+   "expl": "Pour trouver un nombre de potions, on divise le prix par le coefficient : 140 ÷ 7 = 20 potions. Multiplier (140 × 7 = 980) donnerait un nombre de pièces, pas de potions. 140 − 7 = 133 et 7 ÷ 140 = 0,05 n’ont aucun sens ici.",
+   "pts": 1
+  },
+  {
+   "id": "b7",
+   "type": "num",
+   "contexte": {
+    "titre": "La sortie du club cycliste",
+    "texte": "Nolan, du club cycliste de Beaumont, a roulé 45 km en 3 h. Ensuite il garde la même vitesse sur tout le parcours."
+   },
+   "enonce": "Quelle est la vitesse moyenne de Nolan, en km/h ?",
+   "valeur": 15,
+   "unites": [
+    "km/h"
+   ],
+   "expl": "Vitesse moyenne = distance ÷ durée = 45 ÷ 3 = 15 km/h.",
+   "pts": 1
+  },
+  {
+   "id": "b8",
+   "type": "qcm",
+   "enonce": "Avec cette vitesse constante, quelle distance Nolan parcourt-il en 5 h ?",
+   "choix": [
+    "48 km",
+    "225 km",
+    "75 km",
+    "20 km"
+   ],
+   "ok": 2,
+   "expl": "À vitesse constante, la distance est proportionnelle à la durée. Le coefficient est la vitesse, 15 km/h : 5 × 15 = 75 km. 225 km vient de 45 × 5 (on a pris la distance de 3 h pour 1 h). 48 km vient de 45 + 3 et 20 km de 15 + 5 : on a additionné.",
+   "pts": 1
+  },
+  {
+   "id": "b9",
+   "type": "qcm",
+   "enonce": "Combien de pots faut-il pour couvrir 56 m² ?",
+   "choix": [
+    "448 pots",
+    "7 pots",
+    "48 pots",
+    "21 pots"
+   ],
+   "ok": 1,
+   "expl": "Un pot couvre 24 ÷ 3 = 8 m². Pour 56 m², on divise : 56 ÷ 8 = 7 pots. 448 vient de 56 × 8 (multiplication au lieu de division). 48 vient de 56 − 8. 21 vient de 56 × 3 ÷ 8 : un calcul de produit en croix mal placé.",
+   "pts": 1
+  },
+  {
+   "id": "b10",
+   "type": "qcm",
+   "enonce": "Le tarif du plombier est-il proportionnel au nombre d’heures ?",
+   "choix": [
+    "Oui, car le prix augmente avec le nombre d’heures",
+    "Oui, car 45 + 35 = 80",
+    "Non, car les quotients 45, 40 et 37,5 ne sont pas égaux",
+    "Non, car 150 est trop grand"
+   ],
+   "ok": 2,
+   "expl": "On calcule les quotients « prix ÷ heures » : 45 ÷ 1 = 45, 80 ÷ 2 = 40 et 150 ÷ 4 = 37,5. Les quotients ne sont pas égaux : ce n’est pas un tableau de proportionnalité. Un seul quotient différent suffit. Le prix qui augmente ne prouve rien.",
+   "pts": 1
+  }
+ ]
+}

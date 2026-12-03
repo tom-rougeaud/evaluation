@@ -1,0 +1,326 @@
+{
+ "version": 2,
+ "id": "cap-lineaires-affines",
+ "titre": "Chapitre 7 · Fonctions linéaires et affines",
+ "niveau": "cap",
+ "chapitre": "fonction",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "num",
+   "partie": "Partie A · Automatismes",
+   "enonce": "On donne f(x) = 3x. Calcule f(7).",
+   "valeur": 21,
+   "unites": [],
+   "expl": "f(7) = 3 × 7 = 21.",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "qcm",
+   "enonce": "Laquelle de ces fonctions est une fonction linéaire ?",
+   "choix": [
+    "f(x) = x + 5",
+    "f(x) = 5x + 1",
+    "f(x) = 5x",
+    "f(x) = 5 + 2x"
+   ],
+   "ok": 2,
+   "expl": "Une fonction linéaire s’écrit f(x) = a × x, sans nombre ajouté. f(x) = 5x convient : f(0) = 0. Les trois autres ajoutent un nombre b (1, 5 ou 5) : ce sont des fonctions affines, et leur image de 0 n’est pas 0.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "num",
+   "enonce": "On donne h(x) = 6x + 14. Quelle est la valeur de b ?",
+   "valeur": 14,
+   "unites": [],
+   "expl": "Dans h(x) = a × x + b, le nombre b est celui qui est ajouté. Ici a = 6 et b = 14.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "qcm",
+   "enonce": "On donne f(x) = 4x + 5. Combien vaut f(3) ?",
+   "choix": [
+    "32",
+    "12",
+    "9",
+    "17"
+   ],
+   "ok": 3,
+   "expl": "On remplace x par 3 : f(3) = 4 × 3 + 5 = 12 + 5 = 17. On trouve 32 si on additionne avant de multiplier (4 × 8). On trouve 12 si on oublie d’ajouter 5. On trouve 9 en additionnant 4 et 5.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "num",
+   "enonce": "La droite de la fonction f(x) = 7x passe par le point de coordonnées (2 ; y). Calcule y.",
+   "valeur": 14,
+   "unites": [],
+   "expl": "Le point (2 ; y) est sur la droite si y = f(2). f(2) = 7 × 2 = 14, donc y = 14.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "qcm",
+   "enonce": "La droite d’une fonction linéaire passe toujours par :",
+   "choix": [
+    "le point (0 ; 1)",
+    "l’origine (0 ; 0)",
+    "le point (1 ; 0)",
+    "le point (0 ; a)"
+   ],
+   "ok": 1,
+   "expl": "Pour une fonction linéaire, f(0) = a × 0 = 0 : la droite passe par l’origine (0 ; 0). Les points (0 ; 1) et (0 ; a) supposent f(0) différent de 0, ce qui est faux. Le point (1 ; 0) supposerait a = 0.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "num",
+   "enonce": "Résous l’équation 5x + 20 = 45.",
+   "valeur": 5,
+   "unites": [],
+   "expl": "On enlève 20 des deux côtés : 5x = 25. On divise par 5 : x = 5. Vérification : 5 × 5 + 20 = 45.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "qcm",
+   "enonce": "Une droite passe par le point (0 ; 3). Quand x augmente de 1, y augmente de 2. Quelle est sa formule ?",
+   "choix": [
+    "f(x) = 3x + 2",
+    "f(x) = 2x",
+    "f(x) = x + 5",
+    "f(x) = 2x + 3"
+   ],
+   "ok": 3,
+   "expl": "Le point (0 ; 3) donne b = 3 : f(0) = 3. Quand x augmente de 1, y augmente de 2 : a = 2. La formule est f(x) = 2x + 3. 3x + 2 échange a et b. 2x oublie b. x + 5 ne donne ni f(0) = 3 ni a = 2.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "num",
+   "enonce": "6 cahiers coûtent 18 €. Le prix est proportionnel au nombre de cahiers : f(x) = a × x. Calcule le coefficient a.",
+   "valeur": 3,
+   "unites": [],
+   "expl": "a = prix ÷ nombre de cahiers = 18 ÷ 6 = 3. Donc a = 3. Un cahier coûte 3 €.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "qcm",
+   "enonce": "Deux formules coûtent A(x) = 5x et B(x) = 3x + 8. Pour combien de séances x les prix sont-ils égaux ?",
+   "choix": [
+    "4",
+    "8",
+    "2",
+    "3"
+   ],
+   "ok": 0,
+   "expl": "On résout 5x = 3x + 8. On enlève 3x : 2x = 8, donc x = 4. Vérification : 5 × 4 = 20 et 3 × 4 + 8 = 20. On trouve 8 en prenant b, 2 en prenant 5 − 3, 3 en prenant le coefficient de B : ces nombres ne donnent pas le même prix.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "qcm",
+   "partie": "Partie B · Situations professionnelles",
+   "contexte": {
+    "titre": "Les quiches du traiteur",
+    "texte": "Le traiteur Délices de Samir (entreprise inventée) vend des quiches à 6 € la pièce. Pour x quiches, le prix à payer est f(x) = 6x.",
+    "tableau": {
+     "entetes": [
+      "Nombre de quiches x",
+      "1",
+      "2",
+      "3"
+     ],
+     "lignes": [
+      [
+       "Prix f(x) (€)",
+       "6",
+       "12",
+       "18"
+      ]
+     ]
+    }
+   },
+   "enonce": "Quelle écriture est correcte pour le prix de x quiches ?",
+   "choix": [
+    "6 + x",
+    "6x",
+    "x − 6",
+    "6x + 6"
+   ],
+   "ok": 1,
+   "expl": "Chaque quiche coûte 6 €. Pour x quiches, on multiplie : 6 × x = 6x. Avec 6 + x, on ajoute x euros au lieu de compter x quiches. x − 6 retire 6. 6x + 6 ajoute 6 € qui ne figurent pas dans l’offre.",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "qcm",
+   "enonce": "Quel est le prix de 9 quiches ?",
+   "choix": [
+    "15 €",
+    "45 €",
+    "54 €",
+    "36 €"
+   ],
+   "ok": 2,
+   "expl": "f(9) = 6 × 9 = 54 €. On trouve 15 € en additionnant 6 et 9. On trouve 45 € avec 9 × 5, et 36 € avec 9 × 4 : ce ne sont pas des multiples de 6.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "num",
+   "enonce": "Un client paie 78 € pour des quiches. Combien de quiches achète-t-il ?",
+   "valeur": 13,
+   "unites": [
+    "quiche",
+    "quiches"
+   ],
+   "expl": "On cherche x tel que 6x = 78. On divise par 6 : x = 78 ÷ 6 = 13. Vérification : 6 × 13 = 78.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "qcm",
+   "partie": "Partie B · Situations professionnelles",
+   "contexte": {
+    "titre": "Le club de jeux Pixel’Arena",
+    "texte": "Le club Pixel’Arena (inventé) propose des parties en ligne. On paie une carte d’accès 15 € une seule fois, puis 4 € par partie. Pour x parties, le prix est P(x) = 4x + 15.",
+    "tableau": {
+     "entetes": [
+      "Élément",
+      "Tarif"
+     ],
+     "lignes": [
+      [
+       "Carte d’accès (une seule fois)",
+       "15 €"
+      ],
+      [
+       "Une partie",
+       "4 €"
+      ]
+     ]
+    }
+   },
+   "enonce": "Dans P(x) = 4x + 15, que représente le nombre 15 ?",
+   "choix": [
+    "Le prix de la carte d’accès, payé une seule fois",
+    "Le prix d’une partie",
+    "Le nombre de parties jouées",
+    "Le prix total à payer"
+   ],
+   "ok": 0,
+   "expl": "Le nombre b = 15 est celui qui est ajouté : c’est le prix de la carte, payé une seule fois, même sans jouer (P(0) = 15). Le prix d’une partie est le coefficient a = 4. Le nombre de parties est x. Le prix total est P(x).",
+   "pts": 1
+  },
+  {
+   "id": "b5",
+   "type": "num",
+   "enonce": "Calcule le prix de 8 parties, en euros.",
+   "valeur": 47,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "P(8) = 4 × 8 + 15 = 32 + 15 = 47 €.",
+   "pts": 1
+  },
+  {
+   "id": "b6",
+   "type": "num",
+   "enonce": "Un joueur a payé 59 € en tout. Combien de parties a-t-il jouées ? Résous 4x + 15 = 59.",
+   "valeur": 11,
+   "unites": [
+    "partie",
+    "parties"
+   ],
+   "expl": "On enlève 15 des deux côtés : 4x = 44. On divise par 4 : x = 11. Vérification : 4 × 11 + 15 = 44 + 15 = 59.",
+   "pts": 1
+  },
+  {
+   "id": "b7",
+   "type": "qcm",
+   "enonce": "Quel point appartient à la droite de la fonction P ?",
+   "choix": [
+    "(2 ; 8)",
+    "(2 ; 19)",
+    "(2 ; 30)",
+    "(2 ; 23)"
+   ],
+   "ok": 3,
+   "expl": "Un point (2 ; y) est sur la droite si y = P(2). P(2) = 4 × 2 + 15 = 8 + 15 = 23, donc (2 ; 23) convient. 8 oublie d’ajouter 15. 19 additionne 4 et 15. 30 multiplie 15 par 2.",
+   "pts": 1
+  },
+  {
+   "id": "b8",
+   "type": "num",
+   "partie": "Partie B · Situations professionnelles",
+   "contexte": {
+    "titre": "Deux formules de salle de sport",
+    "texte": "La salle Forme Active (inventée) propose deux formules. Formule A : 10 € la séance, soit A(x) = 10x. Formule B : une carte à 20 € puis 6 € la séance, soit B(x) = 6x + 20.",
+    "tableau": {
+     "entetes": [
+      "Formule",
+      "Prix de x séances"
+     ],
+     "lignes": [
+      [
+       "A",
+       "10 × x"
+      ],
+      [
+       "B",
+       "6 × x + 20"
+      ]
+     ]
+    }
+   },
+   "enonce": "Calcule le prix de 8 séances avec la formule B, en euros.",
+   "valeur": 68,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "B(8) = 6 × 8 + 20 = 48 + 20 = 68 €.",
+   "pts": 1
+  },
+  {
+   "id": "b9",
+   "type": "num",
+   "enonce": "Pour combien de séances les deux formules coûtent-elles le même prix ? Résous 10x = 6x + 20.",
+   "valeur": 5,
+   "unites": [
+    "séance",
+    "séances"
+   ],
+   "expl": "On enlève 6x des deux côtés : 4x = 20. On divise par 4 : x = 5. Vérification : 10 × 5 = 50 et 6 × 5 + 20 = 50. Les prix sont égaux pour 5 séances.",
+   "pts": 1
+  },
+  {
+   "id": "b10",
+   "type": "qcm",
+   "enonce": "Une cliente fait 9 séances. Quelle formule coûte le moins cher ?",
+   "choix": [
+    "La formule A",
+    "Les deux coûtent pareil",
+    "On ne peut pas savoir",
+    "La formule B"
+   ],
+   "ok": 3,
+   "expl": "Pour 9 séances : A(9) = 10 × 9 = 90 € et B(9) = 6 × 9 + 20 = 54 + 20 = 74 €. 74 est plus petit que 90 : la formule B coûte le moins cher. Les prix ne sont égaux que pour 5 séances, et on peut les calculer, donc on peut savoir.",
+   "pts": 1
+  }
+ ]
+}

@@ -1,0 +1,349 @@
+{
+ "version": 2,
+ "id": "cap-calculs-commerciaux",
+ "titre": "Chapitre 8 · Calculs commerciaux",
+ "niveau": "cap",
+ "chapitre": "nombre",
+ "duree_min": 25,
+ "consigne": [
+  "Réponds à toutes les questions : QCM (une seule bonne réponse) ou valeur à écrire.",
+  "Pour une fraction, écris-la sous la forme a/b.",
+  "Ta correction complète s’affiche dès que tu rends ta copie."
+ ],
+ "questions": [
+  {
+   "id": "a1",
+   "type": "qcm",
+   "partie": "Partie A · Automatismes",
+   "enonce": "Pour passer d’un prix HT à un prix TTC avec 10 % de TVA, on multiplie par :",
+   "choix": [
+    "0,10",
+    "1,10",
+    "0,90",
+    "1,01"
+   ],
+   "ok": 1,
+   "expl": "Le prix TTC est le prix HT plus la TVA : 100 % + 10 % = 110 %, soit 1,10. 0,10 est seulement la part de TVA. 0,90 retirerait 10 % au lieu de les ajouter. 1,01 ne correspond pas à 10 %.",
+   "pts": 1
+  },
+  {
+   "id": "a2",
+   "type": "num",
+   "enonce": "Une facture est de 40 € HT. La TVA est de 20 %. Calcule la TVA, en euros.",
+   "valeur": 8,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "On calcule 20 % de 40 : 40 × 0,20 = 8 €. Autre méthode : 10 % de 40 = 4, donc 20 % = 2 × 4 = 8 €.",
+   "pts": 1
+  },
+  {
+   "id": "a3",
+   "type": "qcm",
+   "enonce": "Un commerçant achète un article 30 € HT et le revend 45 € HT. Comment calcule-t-on sa marge ?",
+   "choix": [
+    "45 − 30",
+    "45 ÷ 30",
+    "30 − 45",
+    "45 × 30"
+   ],
+   "ok": 0,
+   "expl": "La marge est la différence entre le prix de vente HT et le prix d’achat HT : 45 − 30 = 15 €. 45 ÷ 30 est un quotient, pas une marge. 30 − 45 donne −15 : on a inversé les prix. 45 × 30 n’a pas de sens ici.",
+   "pts": 1
+  },
+  {
+   "id": "a4",
+   "type": "num",
+   "enonce": "Un article coûte 40 € brut. Le magasin accorde 25 % de remise. Calcule la remise, en euros.",
+   "valeur": 10,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "25 % correspond au quart : 40 ÷ 4 = 10 €. On peut aussi calculer 40 × 0,25 = 10 €.",
+   "pts": 1
+  },
+  {
+   "id": "a5",
+   "type": "qcm",
+   "enonce": "Le taux de marge se calcule en divisant la marge par :",
+   "choix": [
+    "le prix de vente HT",
+    "le prix d’achat HT",
+    "le prix de vente TTC",
+    "la TVA"
+   ],
+   "ok": 1,
+   "expl": "Le taux de marge est la marge divisée par le prix d’achat HT : taux = marge ÷ prix d’achat. On ne divise ni par le prix de vente, ni par un prix TTC, ni par la TVA.",
+   "pts": 1
+  },
+  {
+   "id": "a6",
+   "type": "num",
+   "enonce": "Un article acheté 20 € HT est vendu 30 € HT. Calcule le taux de marge, en pourcentage.",
+   "valeur": 50,
+   "unites": [
+    "%"
+   ],
+   "expl": "Marge : 30 − 20 = 10 €. Taux de marge : 10 ÷ 20 = 0,5, soit 50 %.",
+   "pts": 1
+  },
+  {
+   "id": "a7",
+   "type": "qcm",
+   "enonce": "On place 1 000 € à 2 % par an pendant 1 an (intérêts simples). Quel est l’intérêt ?",
+   "choix": [
+    "2 €",
+    "200 €",
+    "20 €",
+    "1 020 €"
+   ],
+   "ok": 2,
+   "expl": "I = C × t × n = 1 000 × 0,02 × 1 = 20 €. 2 € vient d’un taux mal converti (2 % = 0,02, pas 0,002). 200 € utilise 0,2. 1 020 € est la valeur acquise (capital plus intérêt), pas l’intérêt.",
+   "pts": 1
+  },
+  {
+   "id": "a8",
+   "type": "num",
+   "enonce": "On place 500 € à 4 % par an pendant 2 ans (intérêts simples). Calcule l’intérêt, en euros.",
+   "valeur": 40,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Intérêt d’un an : 500 × 0,04 = 20 €. Sur 2 ans : 20 × 2 = 40 €.",
+   "pts": 1
+  },
+  {
+   "id": "a9",
+   "type": "qcm",
+   "enonce": "Un article coûte 110 € TTC, avec 10 % de TVA. Quel est son prix HT ?",
+   "choix": [
+    "99 €",
+    "121 €",
+    "100 €",
+    "90 €"
+   ],
+   "ok": 2,
+   "expl": "Pour retrouver le prix HT, on divise le TTC par 1,10 : 110 ÷ 1,10 = 100 €. Contrôle : 100 × 1,10 = 110 €. 99 € vient de la soustraction de 10 % de 110, ce qui est faux. 121 € vient d’une multiplication par 1,10.",
+   "pts": 1
+  },
+  {
+   "id": "a10",
+   "type": "qcm",
+   "enonce": "On place 800 € et les intérêts valent 24 €. Quelle est la valeur acquise ?",
+   "choix": [
+    "24 €",
+    "776 €",
+    "848 €",
+    "824 €"
+   ],
+   "ok": 3,
+   "expl": "La valeur acquise est le capital plus les intérêts : 800 + 24 = 824 €. 24 € est seulement l’intérêt. 776 € retire l’intérêt au lieu de l’ajouter. 848 € ajoute l’intérêt deux fois.",
+   "pts": 1
+  },
+  {
+   "id": "b1",
+   "type": "num",
+   "partie": "Partie B · Situations professionnelles",
+   "contexte": {
+    "titre": "Level Up, boutique de jeux vidéo",
+    "texte": "Chez Level Up, Inès achète des accessoires à un fournisseur et les revend. Tous les prix sont HT.",
+    "tableau": {
+     "entetes": [
+      "Article",
+      "Prix d’achat HT",
+      "Prix de vente HT"
+     ],
+     "lignes": [
+      [
+       "Manette",
+       "24,00 €",
+       "30,00 €"
+      ],
+      [
+       "Casque",
+       "40,00 €",
+       "46,00 €"
+      ],
+      [
+       "Souris",
+       "15,00 €",
+       "18,00 €"
+      ]
+     ]
+    }
+   },
+   "enonce": "Calcule la marge de Level Up sur une souris, en euros.",
+   "valeur": 3,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Marge = prix de vente HT − prix d’achat HT = 18 − 15 = 3 €.",
+   "pts": 1
+  },
+  {
+   "id": "b2",
+   "type": "qcm",
+   "enonce": "Quel est le taux de marge sur une manette ?",
+   "choix": [
+    "20 %",
+    "6 %",
+    "80 %",
+    "25 %"
+   ],
+   "ok": 3,
+   "expl": "Marge : 30 − 24 = 6 €. Taux de marge : marge ÷ prix d’achat = 6 ÷ 24 = 0,25, soit 25 %. 20 % vient d’une division par le prix de vente (6 ÷ 30). 6 % confond la marge en euros et le taux. 80 % est le quotient 24 ÷ 30.",
+   "pts": 1
+  },
+  {
+   "id": "b3",
+   "type": "num",
+   "enonce": "Calcule le taux de marge sur un casque, en pourcentage.",
+   "valeur": 15,
+   "unites": [
+    "%"
+   ],
+   "expl": "Marge : 46 − 40 = 6 €. Taux de marge : 6 ÷ 40 = 0,15, soit 15 %.",
+   "pts": 1
+  },
+  {
+   "id": "b4",
+   "type": "qcm",
+   "enonce": "Inès achète un clavier 20 € HT. Elle veut un taux de marge de 30 %. À quel prix de vente HT doit-elle le revendre ?",
+   "choix": [
+    "6 €",
+    "20,30 €",
+    "26 €",
+    "50 €"
+   ],
+   "ok": 2,
+   "expl": "Marge : 20 × 0,30 = 6 €. Prix de vente : 20 + 6 = 26 €. Contrôle : 20 × 1,30 = 26 €. 6 € est seulement la marge. 20,30 € ajoute 0,30 au lieu de 30 %. 50 € ajoute 30 € au prix d’achat.",
+   "pts": 1
+  },
+  {
+   "id": "b5",
+   "type": "num",
+   "partie": "Partie B · Situations professionnelles",
+   "contexte": {
+    "titre": "Une facture de l’atelier Vélo Express",
+    "texte": "L’atelier Vélo Express facture des pièces à une cliente : prix brut 140 € HT, remise de 10 %, TVA de 20 %.",
+    "tableau": {
+     "entetes": [
+      "Ligne de la facture",
+      "Montant"
+     ],
+     "lignes": [
+      [
+       "Prix brut HT",
+       "140,00 €"
+      ],
+      [
+       "Remise de 10 %",
+       "?"
+      ],
+      [
+       "Net commercial HT",
+       "?"
+      ],
+      [
+       "TVA de 20 %",
+       "?"
+      ],
+      [
+       "Total TTC",
+       "?"
+      ]
+     ]
+    }
+   },
+   "enonce": "Calcule la remise, en euros.",
+   "valeur": 14,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Remise = 140 × 0,10 = 14 €. Le net commercial est alors 140 − 14 = 126 € HT.",
+   "pts": 1
+  },
+  {
+   "id": "b6",
+   "type": "qcm",
+   "enonce": "Sur cette facture, la TVA de 20 % se calcule sur :",
+   "choix": [
+    "le prix brut HT",
+    "le net commercial HT",
+    "la remise",
+    "le total TTC"
+   ],
+   "ok": 1,
+   "expl": "La remise s’applique avant la TVA. On calcule donc la TVA sur le net commercial, c’est-à-dire le prix après la remise. Calculer la TVA sur le prix brut donnerait 28 € au lieu de 25,20 € : c’est faux.",
+   "pts": 1
+  },
+  {
+   "id": "b7",
+   "type": "num",
+   "enonce": "Calcule le total TTC de la facture, en euros.",
+   "valeur": 151.2,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Net commercial : 140 − 14 = 126 € HT. TVA : 126 × 0,20 = 25,20 €. Total TTC : 126 + 25,20 = 151,20 €. Contrôle : 126 × 1,20 = 151,20 €.",
+   "pts": 1
+  },
+  {
+   "id": "b8",
+   "type": "num",
+   "partie": "Partie B · Situations professionnelles",
+   "contexte": {
+    "titre": "Le placement du club de basket",
+    "texte": "Le club de basket des Aigles place 4 000 € à 1,5 % par an, à intérêts simples."
+   },
+   "enonce": "Calcule l’intérêt rapporté au bout de 3 ans, en euros.",
+   "valeur": 180,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Intérêt d’un an : 4 000 × 0,015 = 60 €. Sur 3 ans : 60 × 3 = 180 €. Avec la formule : I = 4 000 × 0,015 × 3 = 180 €.",
+   "pts": 1
+  },
+  {
+   "id": "b9",
+   "type": "qcm",
+   "enonce": "Le club retire son argent après 6 mois. Quelle durée n écrit-on dans la formule I = C × t × n, avec le taux donné par an ?",
+   "choix": [
+    "6 ans",
+    "0,6 an",
+    "12 ans",
+    "0,5 an"
+   ],
+   "ok": 3,
+   "expl": "Le taux est donné par an : la durée doit être en années. 6 mois = 6 ÷ 12 = 0,5 an, soit une demi-année. 6 ans oublie la conversion. 0,6 an divise par 10 au lieu de 12. 12 ans inverse le calcul.",
+   "pts": 1
+  },
+  {
+   "id": "b10",
+   "type": "num",
+   "enonce": "Calcule la valeur acquise du placement après 6 mois, en euros.",
+   "valeur": 4030,
+   "unites": [
+    "€",
+    "euro",
+    "euros"
+   ],
+   "expl": "Intérêt sur 6 mois : 4 000 × 0,015 × 0,5 = 30 €. Valeur acquise : 4 000 + 30 = 4 030 €.",
+   "pts": 1
+  }
+ ]
+}

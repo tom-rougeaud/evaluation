@@ -1,4 +1,4 @@
-# Évaluations de maths (version 2.8.0)
+# Évaluations de maths (version 2.9.0)
 
 Évaluations en ligne pour la voie professionnelle : **3PM**, **CAP**, **2de pro**, **1re pro**, **Tle pro**.
 
@@ -59,6 +59,12 @@ Dans les textes des évaluations : `$\dfrac{3}{4}$`, `$2^{5}\times 5^{2}$`, `$\s
 - Corrigé : exposants négatifs (10⁻²), mots accentués (côté², hypoténuse²), racines de sommes, puissances de parenthèses et polynômes écrits d’un bloc, qui s’affichaient en partie en texte ordinaire.
 - Corrigé : les tableaux des énoncés défilent maintenant sur petit écran au lieu de dépasser (la règle d’empilement des tableaux ne concerne plus que l’espace enseignant(e)).
 - Mise à jour du cache hors ligne : evaluation-v2.7.1.
+
+## Version 2.9.0 : évaluations de CAP
+- 9 évaluations de CAP (une par chapitre du manuel « Maths · CAP »), au même format que 2de : 20 questions de 1 point (10 QCM et 10 valeurs), partie A « Automatismes » puis partie B « Situations professionnelles », 25 minutes.
+- Fichiers `contenus/cap-<chapitre>.json`, listés dans `contenus/index.json` (boutons de l’admin).
+- Lien « Manuel de CAP » sur l’accueil et dans la correction (le manuel de CAP est une seule page).
+- Mise à jour du cache hors ligne : evaluation-v2.9.0.
 
 ## Version 2.8.0 : évaluations de 2de Bac Pro
 - 8 évaluations de 2de, une par chapitre du manuel « Maths et MCV · 2de » : `contenus/2de-<chapitre>.json` (prix-marges-tva, statistique, premier-degre, reductions-factures, fonctions-courbes, fluctuation-probabilites, geometrie, tableaux-double-entree).
